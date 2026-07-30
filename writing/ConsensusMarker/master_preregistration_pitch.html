@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Hening Wang">
+  <meta name="description" content="Theory-first pitch for a preregistered study of German ja and bekanntlich">
+  <title>Does German ja encode common ground?</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --csp-text: #575463;
+      --csp-text-light: #9491A1;
+      --csp-text-dark: #312F37;
+      --csp-blue: #6082B6;
+      --csp-soft-blue: #E7ECF4;
+      --csp-red: #BF4F51;
+      --csp-yellow: #E6BE8A;
+      --csp-opal: #A8C3BC;
+      --csp-green: #4F7942;
+      --white: #FFFFFF;
+      --rule: #D7D8E2;
+      --soft-red: #FAF0F0;
+      --soft-gold: #FFF6E8;
+      --soft-green: #EEF4EF;
+      --soft-opal: #EFF6F4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-snap-type: y mandatory; }
+    body {
+      margin: 0;
+      background: #EDEDF1;
+      color: var(--csp-text);
+      font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+    }
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+    }
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      padding: 30px 64px 56px;
+      background: var(--white);
+      break-after: page;
+      page-break-after: always;
+      scroll-snap-align: start;
+    }
+    .slide:not(.title-slide):not(.section-slide):not(.thank-you):not(.reference-slide)::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 0;
+      width: 4px;
+      height: 108px;
+      background: var(--csp-blue);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 0;
+      color: var(--csp-text);
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -1.1px;
+    }
+    h2 {
+      margin: 0;
+      color: var(--csp-text);
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.35px;
+    }
+    h3 {
+      margin: 0 0 10px;
+      color: var(--csp-text);
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.14;
+    }
+    p, li {
+      color: var(--csp-text);
+      font-size: 27px;
+      line-height: 1.22;
+    }
+    strong { color: var(--csp-red); font-weight: 900; }
+    em { font-style: italic; }
+    .frame-subtitle {
+      display: block;
+      margin-top: 3px;
+      color: var(--csp-blue);
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .content { margin-top: 48px; }
+    .content.compact { margin-top: 31px; }
+    .content.tight { margin-top: 22px; }
+    .accent { color: var(--csp-blue); font-weight: 900; }
+    .red { color: var(--csp-red); }
+    .green { color: var(--csp-green); }
+    .muted { color: var(--csp-text-light); }
+    .small { font-size: 20px; line-height: 1.22; }
+    .tiny { font-size: 16px; line-height: 1.18; }
+    .center { text-align: center; }
+
+    .title-slide {
+      padding: 205px 58px 64px;
+    }
+    .title-slide h1 { max-width: 1120px; }
+    .title-slide .subtitle {
+      margin: 17px 0 0;
+      color: var(--csp-blue);
+      font-size: 33px;
+      font-weight: 400;
+      line-height: 1.16;
+    }
+    .title-slide .author {
+      position: absolute;
+      left: 58px;
+      bottom: 72px;
+      margin: 0;
+      color: var(--csp-text);
+      font-size: 27px;
+      font-weight: 700;
+    }
+    .title-slide .venue {
+      position: absolute;
+      left: 58px;
+      bottom: 39px;
+      margin: 0;
+      color: var(--csp-blue);
+      font-size: 21px;
+    }
+    .title-rule {
+      position: absolute;
+      left: 58px;
+      top: 171px;
+      width: 104px;
+      height: 5px;
+      background: var(--csp-blue);
+    }
+
+    .section-slide { padding: 0; }
+    .section-mark {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+    .section-slide .octagon {
+      position: absolute;
+      left: 229px;
+      top: 147px;
+      width: 426px;
+      height: 426px;
+      background: var(--csp-soft-blue);
+      clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    }
+    .section-slide h2 {
+      position: absolute;
+      left: 482px;
+      top: 316px;
+      width: 650px;
+      font-size: 50px;
+      line-height: 1.06;
+    }
+    .section-slide .section-kicker {
+      position: absolute;
+      left: 486px;
+      top: 382px;
+      color: var(--csp-blue);
+      font-size: 24px;
+    }
+
+    .slide-num {
+      position: absolute;
+      left: 31px;
+      bottom: 24px;
+      color: var(--csp-blue);
+      font-size: 21px;
+      line-height: 1;
+    }
+    .footcite {
+      position: absolute;
+      right: 31px;
+      bottom: 24px;
+      max-width: 980px;
+      color: var(--csp-green);
+      font-size: 16px;
+      line-height: 1.16;
+      text-align: right;
+    }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px 6px;
+      background: var(--csp-soft-blue);
+      color: var(--csp-blue);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .tag.red { color: var(--csp-red); background: var(--soft-red); }
+    .tag.green { color: var(--csp-green); background: var(--soft-green); }
+    .tag.gold { color: #8B642D; background: var(--soft-gold); }
+    .tag.opal { color: #52756F; background: var(--soft-opal); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .two-col.wide-left { grid-template-columns: 1.35fr 0.85fr; }
+    .two-col.wide-right { grid-template-columns: 0.82fr 1.18fr; }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .panel {
+      padding: 19px 21px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .panel.blue { border-top: 5px solid var(--csp-blue); }
+    .panel.red { border-top: 5px solid var(--csp-red); }
+    .panel.green { border-top: 5px solid var(--csp-green); }
+    .panel.gold { border-top: 5px solid var(--csp-yellow); }
+    .panel.opal { border-top: 5px solid var(--csp-opal); }
+    .panel p:last-child { margin-bottom: 0; }
+
+    .highlight {
+      margin-top: 22px;
+      padding: 15px 20px;
+      border-left: 5px solid var(--csp-blue);
+      background: var(--csp-soft-blue);
+      font-size: 23px;
+      line-height: 1.25;
+    }
+    .highlight.warning { border-left-color: var(--csp-red); background: var(--soft-red); }
+    .highlight.success { border-left-color: var(--csp-green); background: var(--soft-green); }
+    .highlight.gold { border-left-color: var(--csp-yellow); background: var(--soft-gold); }
+
+    .assumed-chain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 27px;
+      height: 160px;
+      margin: 14px 0 19px;
+      color: var(--csp-text-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 47px;
+    }
+    .assumed-chain .arrow { color: var(--csp-text-light); font-family: Arial, sans-serif; }
+    .chain-wrap {
+      position: relative;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .chain-wrap .tag { position: absolute; left: 18px; top: 16px; }
+
+    .example-box {
+      padding: 23px 28px 20px;
+      border-left: 6px solid var(--csp-blue);
+      background: #F8FAFD;
+    }
+    .german {
+      margin: 0;
+      color: var(--csp-text-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      line-height: 1.16;
+    }
+    .translation {
+      margin: 8px 0 0;
+      color: var(--csp-text-light);
+      font-size: 21px;
+      font-style: italic;
+    }
+    .context-card {
+      min-height: 192px;
+      padding: 18px 20px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .context-card h3 { font-size: 22px; }
+    .context-card p { margin: 0; font-size: 21px; line-height: 1.26; }
+    .context-card.bad { border-top: 5px solid var(--csp-red); }
+    .context-card.good { border-top: 5px solid var(--csp-green); }
+    .diagnostic {
+      margin-top: 17px;
+      padding: 14px 18px;
+      background: var(--csp-soft-blue);
+      border-left: 5px solid var(--csp-blue);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+    }
+
+    .morph {
+      display: inline-flex;
+      gap: 2px;
+      align-items: baseline;
+      margin-bottom: 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+    }
+    .morph .know { color: var(--csp-red); font-weight: 700; }
+    .morph .open { color: var(--csp-blue); font-weight: 700; }
+    .lex-card {
+      min-height: 310px;
+      padding: 24px 22px;
+      border-top: 6px solid var(--csp-blue);
+      background: #FCFCFD;
+    }
+    .lex-card:nth-child(2) { border-color: var(--csp-yellow); }
+    .lex-card:nth-child(3) { border-color: var(--csp-opal); }
+    .lex-card p { font-size: 21px; line-height: 1.28; }
+    .transparency-line {
+      position: relative;
+      height: 42px;
+      margin: 18px 22px 0;
+      border-top: 3px solid var(--csp-blue);
+    }
+    .transparency-line::before, .transparency-line::after {
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--csp-blue);
+      content: "";
+    }
+    .transparency-line::before { left: 0; }
+    .transparency-line::after { right: 0; background: var(--csp-opal); }
+    .transparency-line span {
+      position: absolute;
+      top: 9px;
+      left: 0;
+      right: 0;
+      color: var(--csp-blue);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .branch-layout {
+      display: grid;
+      grid-template-columns: 250px 70px 1fr;
+      align-items: center;
+      height: 456px;
+    }
+    .source-node {
+      padding: 25px 18px;
+      background: var(--csp-soft-blue);
+      border: 2px solid var(--csp-blue);
+      color: var(--csp-text-dark);
+      font-size: 31px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .branch-arrow {
+      color: var(--csp-blue);
+      font-size: 47px;
+      text-align: center;
+    }
+    .dimension-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 16px;
+    }
+    .dimension {
+      min-height: 120px;
+      padding: 15px 17px;
+      border-left: 5px solid var(--csp-blue);
+      background: #F8FAFD;
+    }
+    .dimension:nth-child(2) { border-color: var(--csp-red); background: var(--soft-red); }
+    .dimension:nth-child(3) { border-color: var(--csp-yellow); background: var(--soft-gold); }
+    .dimension:nth-child(4) { border-color: var(--csp-opal); background: var(--soft-opal); }
+    .dimension:nth-child(5) { border-color: var(--csp-green); background: var(--soft-green); grid-column: 1 / span 2; min-height: 98px; }
+    .dimension .symbol {
+      display: block;
+      margin-bottom: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .dimension p { margin: 0; font-size: 19px; }
+
+    .architecture-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 21px;
+      background: var(--csp-soft-blue);
+      border-left: 5px solid var(--csp-blue);
+      font-size: 20px;
+    }
+    .architecture-strip .formula {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-style: italic;
+    }
+    .architecture-strip .shared {
+      color: var(--csp-blue);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+    }
+    .model-stack { display: grid; gap: 10px; margin-top: 15px; }
+    .model-lane {
+      display: grid;
+      grid-template-columns: 145px 385px 1fr;
+      align-items: center;
+      min-height: 84px;
+      padding: 12px 18px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .model-lane .name { font-size: 21px; font-weight: 900; }
+    .model-lane .feature {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-style: italic;
+    }
+    .model-lane .prediction { font-size: 18px; line-height: 1.22; }
+    .model-lane.know { border-left: 6px solid var(--csp-red); }
+    .model-lane.noalt { border-left: 6px solid var(--csp-yellow); }
+    .model-lane.rel { border-left: 6px solid var(--csp-green); }
+    .model-lane.hybrid { border-left: 6px solid var(--csp-blue); }
+
+    .composition {
+      display: grid;
+      grid-template-columns: 1fr 100px 1fr;
+      align-items: center;
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .component {
+      min-height: 152px;
+      padding: 20px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+      text-align: center;
+    }
+    .component .word {
+      display: block;
+      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 37px;
+      font-style: italic;
+    }
+    .component p { margin: 0; font-size: 20px; }
+    .plus { color: var(--csp-blue); font-size: 58px; text-align: center; }
+    .joint {
+      margin: 17px auto 0;
+      width: 610px;
+      padding: 14px 22px;
+      background: var(--csp-soft-blue);
+      border: 2px solid var(--csp-blue);
+      text-align: center;
+    }
+    .joint .word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-style: italic;
+    }
+    .hypothesis-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .hypothesis-pair div {
+      padding: 12px 17px;
+      background: #FCFCFD;
+      border: 1px solid var(--rule);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .state-grid > div {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      padding: 11px 15px;
+      border: 1px solid var(--rule);
+      font-size: 18px;
+      line-height: 1.18;
+    }
+    .state-grid .head {
+      min-height: 54px;
+      justify-content: center;
+      background: var(--csp-soft-blue);
+      color: var(--csp-blue);
+      font-size: 17px;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .state-grid .rowhead {
+      background: #F8F8FA;
+      color: var(--csp-text-dark);
+      font-weight: 900;
+    }
+    .state-grid .main { border-left: 5px solid var(--csp-red); }
+    .state-grid .background { border-left: 5px solid var(--csp-green); }
+    .alternatives {
+      margin-top: 13px;
+      padding: 12px 17px;
+      background: #F8FAFD;
+      color: var(--csp-text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      text-align: center;
+    }
+
+    .prediction-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 26px;
+      margin-top: 20px;
+    }
+    .prediction-bands { display: grid; gap: 9px; }
+    .prediction-band {
+      display: grid;
+      grid-template-columns: 56px 245px 1fr;
+      align-items: center;
+      min-height: 87px;
+      padding: 10px 14px;
+      border-left: 6px solid var(--csp-blue);
+      background: #F8FAFD;
+    }
+    .prediction-band:nth-child(2) { border-color: var(--csp-red); background: var(--soft-red); }
+    .prediction-band:nth-child(3) { border-color: var(--csp-yellow); background: var(--soft-gold); }
+    .prediction-band:nth-child(4) { border-color: var(--csp-opal); background: var(--soft-opal); }
+    .prediction-band .code { color: var(--csp-blue); font-size: 20px; font-weight: 900; }
+    .prediction-band .label { font-size: 18px; font-weight: 900; }
+    .prediction-band .contrast {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-style: italic;
+    }
+    .crossing {
+      position: relative;
+      min-height: 375px;
+      padding: 18px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .crossing h3 { text-align: center; }
+    .crossing svg { width: 100%; height: 230px; }
+    .crossing .cross-note {
+      margin: 3px 0 0;
+      font-size: 17px;
+      line-height: 1.18;
+      text-align: center;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr 72px 1fr;
+      align-items: center;
+      margin-top: 22px;
+    }
+    .flow-node {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 17px;
+      border: 2px solid var(--csp-blue);
+      background: #F8FAFD;
+      text-align: center;
+    }
+    .flow-node strong { color: var(--csp-text-dark); font-size: 23px; }
+    .flow-node span { margin-top: 7px; color: var(--csp-blue); font-size: 17px; }
+    .flow-arrow { color: var(--csp-blue); font-size: 45px; text-align: center; }
+    .inference-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .inference-grid div {
+      min-height: 122px;
+      padding: 14px 13px;
+      border-top: 5px solid var(--csp-blue);
+      background: #FCFCFD;
+      font-size: 17px;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .inference-grid div:nth-child(2) { border-color: var(--csp-yellow); }
+    .inference-grid div:nth-child(3) { border-color: var(--csp-red); }
+    .inference-grid div:nth-child(4) { border-color: var(--csp-green); }
+
+    .gate-flow {
+      display: grid;
+      grid-template-columns: 1fr 58px 1fr 58px 1fr;
+      align-items: center;
+      margin-top: 36px;
+    }
+    .gate {
+      min-height: 178px;
+      padding: 22px 19px;
+      border: 1px solid var(--rule);
+      background: #FCFCFD;
+    }
+    .gate .number {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--csp-blue);
+      color: white;
+      font-weight: 900;
+    }
+    .gate h3 { font-size: 21px; }
+    .gate p { margin: 0; font-size: 17px; line-height: 1.22; }
+    .gate-arrow { color: var(--csp-blue); font-size: 38px; text-align: center; }
+    .winner {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 18px;
+      margin-top: 25px;
+    }
+    .winner-rule {
+      padding: 16px 19px;
+      background: var(--soft-green);
+      border-left: 5px solid var(--csp-green);
+      font-size: 20px;
+      line-height: 1.24;
+    }
+    .inconclusive {
+      padding: 16px 14px;
+      background: var(--soft-red);
+      border-left: 5px solid var(--csp-red);
+      font-size: 18px;
+      line-height: 1.22;
+      text-align: center;
+    }
+
+    .outcome-map { display: grid; gap: 10px; margin-top: 30px; }
+    .outcome-row {
+      display: grid;
+      grid-template-columns: 190px 28px 1fr;
+      align-items: center;
+      min-height: 73px;
+      padding: 10px 17px;
+      background: #FCFCFD;
+      border-left: 6px solid var(--csp-blue);
+    }
+    .outcome-row:nth-child(2) { border-color: var(--csp-yellow); }
+    .outcome-row:nth-child(3) { border-color: var(--csp-green); }
+    .outcome-row:nth-child(4) { border-color: var(--csp-red); }
+    .outcome-row .model { font-size: 19px; font-weight: 900; }
+    .outcome-row .arrow { color: var(--csp-blue); font-size: 24px; }
+    .outcome-row .lesson { font-size: 18px; }
+    .pitch-claim {
+      margin-top: 21px;
+      color: var(--csp-text-dark);
+      font-size: 31px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .thank-you {
+      padding: 238px 58px 64px;
+      background: var(--white);
+    }
+    .thank-you h2 { font-size: 66px; }
+    .thank-you .question {
+      margin: 18px 0 0;
+      color: var(--csp-blue);
+      font-size: 31px;
+      line-height: 1.18;
+    }
+    .thank-you .author {
+      position: absolute;
+      left: 58px;
+      bottom: 52px;
+      color: var(--csp-text);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .reference-slide { padding: 42px 58px 52px; }
+    .appendix-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--csp-blue);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+    }
+    .reference-slide h2 { font-size: 38px; }
+    .reference-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 35px;
+      margin-top: 24px;
+    }
+    .reference-entry {
+      min-width: 0;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--csp-text);
+      font-size: 16px;
+      line-height: 1.21;
+      overflow-wrap: anywhere;
+    }
+    .reference-entry strong { color: var(--csp-text-dark); }
+
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body {
+        width: 1280px;
+        height: 720px;
+        margin: 0;
+        background: var(--white);
+      }
+      html { scroll-snap-type: none; }
+      .deck { display: block; padding: 0; }
+      .slide { width: 1280px; height: 720px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide title-slide">
+      <div class="title-rule" aria-hidden="true"></div>
+      <h1>Does German <em>ja</em><br>encode common ground?</h1>
+      <p class="subtitle">Lexical knowledge, public availability, and QUD-sensitive inference</p>
+      <p class="author">Hening Wang</p>
+      <p class="venue">Amsterdam Colloquium project pitch · 2026</p>
+    </section>
+
+    <section class="slide">
+      <h2>A hierarchy gives us an easy result</h2>
+      <span class="frame-subtitle">The theoretical contribution has to begin before the fit</span>
+      <div class="content compact">
+        <div class="chain-wrap">
+          <span class="tag red">assumed</span>
+          <div class="assumed-chain">
+            <em>soviel ich weiß</em><span class="arrow">‹</span><em>ja</em><span class="arrow">‹</span><em>bekanntlich</em>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:20px">
+          <div class="panel red">
+            <h3>Methodological success</h3>
+            <p style="font-size:22px;margin:0">A well-powered model can recover an ordered response space.</p>
+          </div>
+          <div class="panel blue">
+            <h3>Theoretical gap</h3>
+            <p style="font-size:22px;margin:0">The recovered order inherits its interpretation from the task.</p>
+          </div>
+        </div>
+        <div class="highlight warning"><strong>Registered target:</strong> marker preferences should cross across information states and QUD roles.</div>
+      </div>
+      <span class="slide-num">1</span>
+    </section>
+
+    <section class="slide">
+      <h2>Sharedness is insufficient</h2>
+      <span class="frame-subtitle">Diagnostic 1 · an available proposition still needs a discourse job</span>
+      <div class="content compact">
+        <div class="example-box">
+          <p class="german">Das ist <strong><em>ja</em></strong> mein Hund.</p>
+          <p class="translation">‘That is <em>ja</em> my dog.’</p>
+        </div>
+        <div class="two-col" style="margin-top:20px">
+          <div class="context-card bad">
+            <h3><span class="tag red">context A</span> Shared / visible <em>p</em></h3>
+            <p>The dog is in front of both interlocutors. The conversation supplies no further update for which ownership matters.</p>
+          </div>
+          <div class="context-card good">
+            <h3><span class="tag green">context B</span> <em>p</em> explains <em>q</em></h3>
+            <p>“Please let him inside.” Ownership of the dog supplies the background premise for the request.</p>
+          </div>
+        </div>
+        <div class="diagnostic">The common-ground status of <em>p</em> stays stable; the relation between <em>p</em> and the next discourse move changes.</div>
+      </div>
+      <div class="footcite">(Viesel, 2015)</div>
+      <span class="slide-num">2</span>
+    </section>
+
+    <section class="slide">
+      <h2>Speaker-private <em>p</em> can prepare <em>q</em></h2>
+      <span class="frame-subtitle">Diagnostic 2 · prior addressee knowledge and explanatory background separate</span>
+      <div class="content compact">
+        <div class="example-box">
+          <p class="german">Cedrick hat <strong><em>ja</em></strong> vor fünf Jahren Didi geheiratet, und jetzt …</p>
+          <p class="translation">‘Cedrick married Didi five years ago, <em>ja</em>, and now …’</p>
+        </div>
+        <div class="two-col" style="margin-top:22px">
+          <div class="panel red">
+            <span class="tag red">H-KNOW</span>
+            <h3 style="margin-top:13px">Epistemic licensing</h3>
+            <p style="font-size:21px">The speaker treats the addressee as already knowing or accepting <em>p</em>.</p>
+            <p style="font-size:19px;color:var(--csp-red);margin-bottom:0">Speaker-private <em>p</em> predicts a persistent penalty.</p>
+          </div>
+          <div class="panel green">
+            <span class="tag green">H-REL</span>
+            <h3 style="margin-top:13px">Relational licensing</h3>
+            <p style="font-size:21px"><em>p</em> enters outside the immediate QUD and supports the subsequent update <em>q</em>.</p>
+            <p style="font-size:19px;color:var(--csp-green);margin-bottom:0">Background role predicts a private-<em>p</em> rescue.</p>
+          </div>
+        </div>
+        <div class="diagnostic">The decisive item tells the speaker that the addressee has never encountered <em>p</em>.</div>
+      </div>
+      <div class="footcite">(Viesel, 2015)</div>
+      <span class="slide-num">3</span>
+    </section>
+
+    <section class="slide">
+      <h2>Availability and acceptance can diverge</h2>
+      <span class="frame-subtitle">Diagnostic 3 · public information may remain disputed</span>
+      <div class="content compact two-col wide-left">
+        <div>
+          <div class="example-box">
+            <p class="german">Das Museum ist <strong><em>ja / bekanntlich</em></strong> am Sonntag geöffnet.</p>
+            <p class="translation">‘The museum is open on Sunday, <em>ja / bekanntlich</em>.’</p>
+          </div>
+          <div class="panel opal" style="margin-top:20px">
+            <h3>Public-disputed context</h3>
+            <p style="font-size:21px;margin-bottom:9px">A public notice states <em>p</em>. The addressee read it and explicitly rejects it as outdated.</p>
+            <p style="font-size:21px;margin:0">The speaker has current confirmation from the museum director.</p>
+          </div>
+        </div>
+        <div>
+          <div class="panel blue" style="min-height:116px">
+            <span class="tag">awareness</span>
+            <p style="font-size:20px;margin:14px 0 0">Was <em>p</em> available to the relevant cognizer?</p>
+          </div>
+          <div class="panel red" style="min-height:116px;margin-top:12px">
+            <span class="tag red">acceptance</span>
+            <p style="font-size:20px;margin:14px 0 0">Did the addressee accept <em>p</em>?</p>
+          </div>
+          <div class="panel gold" style="min-height:116px;margin-top:12px">
+            <span class="tag gold">alternative</span>
+            <p style="font-size:20px;margin:14px 0 0">Is ¬<em>p</em> active in the discourse?</p>
+          </div>
+        </div>
+      </div>
+      <div class="diagnostic">One context keeps public availability high while acceptance drops and ¬<em>p</em> becomes live.</div>
+      <div class="footcite">(Simons, 2025; Triesch-Herrmann &amp; Czulo, 2024)</div>
+      <span class="slide-num">4</span>
+    </section>
+
+    <section class="slide">
+      <h2><em>bekanntlich</em> gives us a lexical anchor</h2>
+      <span class="frame-subtitle">The expressions differ in lexical transparency</span>
+      <div class="content tight">
+        <div class="three-col">
+          <div class="lex-card">
+            <span class="tag">overt cognizer</span>
+            <div class="morph" style="margin-top:20px"><span class="know">wie du weißt</span></div>
+            <div class="morph"><span class="know">wie wir wissen</span></div>
+            <p><strong>KNOW relation:</strong> overt</p>
+            <p><strong>Cognizer:</strong> overt and compositionally fixed</p>
+          </div>
+          <div class="lex-card">
+            <span class="tag gold">implicit cognizer</span>
+            <div class="morph" style="margin-top:20px"><span class="know">bekannt</span><span class="open">lich</span></div>
+            <p><strong>KNOW / awareness root:</strong> visible</p>
+            <p><strong>Cognizer:</strong> inferred from speaker, addressee, group, or public context</p>
+          </div>
+          <div class="lex-card">
+            <span class="tag opal">modal particle</span>
+            <div class="morph" style="margin-top:20px"><span class="open">ja</span></div>
+            <p><strong>KNOW morphology:</strong> absent</p>
+            <p><strong>Diagnostics:</strong> QUD role, discourse relation, alternatives, and epistemic inference</p>
+          </div>
+        </div>
+        <div class="transparency-line"><span>lexical transparency</span></div>
+        <div class="highlight warning" style="margin-top:2px">Transparency supplies an experimental anchor. It supplies no marker-strength order.</div>
+      </div>
+      <div class="footcite">(Triesch-Herrmann &amp; Czulo, 2024)</div>
+      <span class="slide-num">5</span>
+    </section>
+
+    <section class="slide section-slide">
+      <svg class="section-mark" viewBox="0 0 1280 720" aria-hidden="true">
+        <line x1="170" y1="0" x2="725" y2="720" stroke="#6082B6" stroke-width="4"></line>
+      </svg>
+      <div class="octagon" aria-hidden="true"></div>
+      <h2>A source question</h2>
+      <div class="section-kicker">Where do the common-ground effects come from?</div>
+    </section>
+
+    <section class="slide">
+      <h2>“Sharedness” bundles several variables</h2>
+      <span class="frame-subtitle">The preregistration separates them before fitting a model</span>
+      <div class="content tight branch-layout">
+        <div class="source-node">apparent<br>sharedness</div>
+        <div class="branch-arrow">→</div>
+        <div class="dimension-list">
+          <div class="dimension">
+            <span class="symbol">K<sub>H</sub>(p)</span>
+            <p>speaker attributes prior access to the addressee</p>
+          </div>
+          <div class="dimension">
+            <span class="symbol">A<sub>H</sub>(p)</span>
+            <p>speaker attributes acceptance to the addressee</p>
+          </div>
+          <div class="dimension">
+            <span class="symbol">Pub(p)</span>
+            <p>public or community source makes <em>p</em> available</p>
+          </div>
+          <div class="dimension">
+            <span class="symbol">Alt<sub>¬p</sub></span>
+            <p>¬<em>p</em> is active as a live alternative</p>
+          </div>
+          <div class="dimension">
+            <span class="symbol">Rel(p,q,Q)</span>
+            <p><em>p</em> backgrounds, explains, or justifies a subsequent update <em>q</em> relative to the QUD</p>
+          </div>
+        </div>
+      </div>
+      <div class="diagnostic">Each variable can move while the others remain fixed.</div>
+      <div class="footcite">(Roberts, 2012; Simons, 2025)</div>
+      <span class="slide-num">6</span>
+    </section>
+
+    <section class="slide">
+      <h2>Four accounts compete inside one RSA architecture</h2>
+      <span class="frame-subtitle">Only the feature licensed for <em>ja</em> changes</span>
+      <div class="content tight">
+        <div class="architecture-strip">
+          <span class="formula">S(u | z,C,Q) ∝ exp α [ I<sub>Q</sub> + F<sub>m</sub> − cost(u) ]</span>
+          <span class="shared">same alternatives · costs · priors · response layer</span>
+        </div>
+        <div class="model-stack">
+          <div class="model-lane know">
+            <div class="name">H-KNOW</div>
+            <div class="feature">F<sub>ja</sub> = θ<sub>K</sub>K<sub>H</sub>(p) + θ<sub>A</sub>A<sub>H</sub>(p)</div>
+            <div class="prediction">A stable epistemic use condition; private <em>p</em> remains costly.</div>
+          </div>
+          <div class="model-lane noalt">
+            <div class="name">H-NOALT</div>
+            <div class="feature">F<sub>ja</sub> = θ<sub>N</sub>[1 − Alt<sub>¬p</sub>]</div>
+            <div class="prediction">Explicit dispute is decisive because ¬<em>p</em> stays live.</div>
+          </div>
+          <div class="model-lane rel">
+            <div class="name">H-REL</div>
+            <div class="feature">F<sub>ja</sub> = θ<sub>R</sub>Rel(p,q,Q)</div>
+            <div class="prediction">Background relation rescues speaker-private <em>p</em>.</div>
+          </div>
+          <div class="model-lane hybrid">
+            <div class="name">H-HYBRID</div>
+            <div class="feature">F<sub>ja</sub> = θ<sub>K</sub>K<sub>H</sub> + θ<sub>A</sub>A<sub>H</sub> + θ<sub>N</sub>(1−Alt) + θ<sub>R</sub>Rel</div>
+            <div class="prediction">Multiple sources earn support through recoverable held-out gain.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footcite">(Scontras &amp; Tonhauser, 2025; Viesel, 2015)</div>
+      <span class="slide-num">7</span>
+    </section>
+
+    <section class="slide">
+      <h2>The combination tests composition</h2>
+      <span class="frame-subtitle"><em>ja bekanntlich</em> can express two compatible discourse instructions</span>
+      <div class="content tight">
+        <div class="example-box center">
+          <p class="german">Zeit ist <strong><em>ja bekanntlich</em></strong> relativ.</p>
+          <p class="translation">‘Time is, <em>ja bekanntlich</em>, relative.’</p>
+        </div>
+        <div class="composition">
+          <div class="component">
+            <span class="word"><em>ja</em></span>
+            <p>relate <em>p</em> to the current QUD and the next discourse move</p>
+          </div>
+          <div class="plus">+</div>
+          <div class="component">
+            <span class="word"><em>bekanntlich</em></span>
+            <p>locate awareness of <em>p</em> in an inferred cognizer domain <em>C</em></p>
+          </div>
+        </div>
+        <div class="joint"><span class="word"><em>ja bekanntlich</em></span> → predicted concentration in <strong>public-background</strong> contexts</div>
+        <div class="hypothesis-pair">
+          <div><span class="tag red">scalar</span> redundancy or blocking between neighboring strengths</div>
+          <div><span class="tag green">multidimensional</span> a cell-specific joint advantage</div>
+        </div>
+      </div>
+      <span class="slide-num">8</span>
+    </section>
+
+    <section class="slide section-slide">
+      <svg class="section-mark" viewBox="0 0 1280 720" aria-hidden="true">
+        <line x1="170" y1="0" x2="725" y2="720" stroke="#6082B6" stroke-width="4"></line>
+      </svg>
+      <div class="octagon" aria-hidden="true"></div>
+      <h2>A preregistered contest</h2>
+      <div class="section-kicker">Build the contexts that force the accounts apart</div>
+    </section>
+
+    <section class="slide">
+      <h2>Core design: information state × QUD role</h2>
+      <span class="frame-subtitle">Every item family appears in all eight cells across lists</span>
+      <div class="content tight">
+        <div class="state-grid">
+          <div class="head"><span>information state</span></div>
+          <div class="head"><span>MAIN · <em>p</em> answers Q</span></div>
+          <div class="head"><span>BACKGROUND · <em>p</em> supports <em>q</em></span></div>
+
+          <div class="rowhead">speaker-only</div>
+          <div class="main"><span>Speaker knows <em>p</em>; addressee explicitly lacks prior access.</span></div>
+          <div class="background"><span>Same epistemic state; <em>p</em> becomes an explanatory premise.</span></div>
+
+          <div class="rowhead">dyadic-shared</div>
+          <div class="main"><span>Speaker and addressee mutually encountered and accept <em>p</em>.</span></div>
+          <div class="background"><span>Shared <em>p</em> supports the subsequent update.</span></div>
+
+          <div class="rowhead">public-accepted</div>
+          <div class="main"><span>Public source available; addressee acknowledges and accepts <em>p</em>.</span></div>
+          <div class="background"><span>Publicly accepted <em>p</em> provides the premise for <em>q</em>.</span></div>
+
+          <div class="rowhead">public-disputed</div>
+          <div class="main"><span>Public source available; addressee explicitly disputes <em>p</em>.</span></div>
+          <div class="background"><span>Disputed <em>p</em> is used to support a further update.</span></div>
+        </div>
+        <div class="alternatives">Ø &nbsp;·&nbsp; <em>ja</em> &nbsp;·&nbsp; <em>bekanntlich</em> &nbsp;·&nbsp; <em>ja bekanntlich</em> &nbsp;·&nbsp; reformulate</div>
+      </div>
+      <div class="footcite">32 item families · fully crossed within items · exact N selected by preregistered simulation</div>
+      <span class="slide-num">9</span>
+    </section>
+
+    <section class="slide">
+      <h2>The decisive outcome is a crossing</h2>
+      <span class="frame-subtitle">Four production contrasts diagnose four theoretical sources</span>
+      <div class="prediction-layout">
+        <div class="prediction-bands">
+          <div class="prediction-band">
+            <div class="code">C1</div>
+            <div class="label">private-background rescue</div>
+            <div class="contrast">ℓ<sub>ja</sub>(S,B) − ℓ<sub>ja</sub>(S,M) &gt; 0</div>
+          </div>
+          <div class="prediction-band">
+            <div class="code">C2</div>
+            <div class="label">dispute sensitivity</div>
+            <div class="contrast">ℓ<sub>ja</sub>(PD,B) − ℓ<sub>ja</sub>(PA,B) &lt; 0</div>
+          </div>
+          <div class="prediction-band">
+            <div class="code">C3</div>
+            <div class="label">awareness or acceptance</div>
+            <div class="contrast">ℓ<sub>bek</sub>(PD,·) − ℓ<sub>bek</sub>(PA,·) ≈ 0 or &lt; 0</div>
+          </div>
+          <div class="prediction-band">
+            <div class="code">C4</div>
+            <div class="label">joint concentration</div>
+            <div class="contrast">[ℓ<sub>ja+bek</sub> − ℓ<sub>bek</sub>]<sub>PA,B</sub> is maximal</div>
+          </div>
+        </div>
+        <div class="crossing">
+          <h3>Preference crossing</h3>
+          <svg viewBox="0 0 360 230" role="img" aria-labelledby="crossing-title">
+            <title id="crossing-title">Predicted crossing between ja and bekanntlich across two contexts</title>
+            <line x1="45" y1="192" x2="330" y2="192" stroke="#D7D8E2" stroke-width="2"/>
+            <line x1="45" y1="34" x2="45" y2="192" stroke="#D7D8E2" stroke-width="2"/>
+            <line x1="82" y1="61" x2="294" y2="164" stroke="#6082B6" stroke-width="7"/>
+            <line x1="82" y1="163" x2="294" y2="64" stroke="#E6BE8A" stroke-width="7"/>
+            <circle cx="82" cy="61" r="8" fill="#6082B6"/>
+            <circle cx="294" cy="164" r="8" fill="#6082B6"/>
+            <circle cx="82" cy="163" r="8" fill="#E6BE8A"/>
+            <circle cx="294" cy="64" r="8" fill="#E6BE8A"/>
+            <text x="76" y="27" fill="#6082B6" font-size="18" font-weight="700">ja</text>
+            <text x="232" y="42" fill="#8B642D" font-size="18" font-weight="700">bekanntlich</text>
+            <text x="82" y="217" fill="#575463" font-size="14" text-anchor="middle">S-only</text>
+            <text x="294" y="217" fill="#575463" font-size="14" text-anchor="middle">public</text>
+          </svg>
+          <p class="cross-note"><strong><em>ja</em></strong> favored for speaker-only background;<br><strong style="color:#8B642D"><em>bekanntlich</em></strong> favored for public availability.</p>
+        </div>
+      </div>
+      <span class="slide-num">10</span>
+    </section>
+
+    <section class="slide">
+      <h2>Experiment 2 reverses the inference</h2>
+      <span class="frame-subtitle">The listener observes a form and infers the latent information state</span>
+      <div class="content tight">
+        <div class="flow">
+          <div class="flow-node"><strong>prior state</strong><span>P(z,Q)</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>speaker chooses</strong><span>Ø · ja · bekanntlich · both</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>listener infers</strong><span>L(z,C | u,Q)</span></div>
+        </div>
+        <div class="inference-grid">
+          <div><span class="tag">access</span><br><br>Did the speaker think the addressee already knew <em>p</em>?</div>
+          <div><span class="tag gold">public</span><br><br>Was <em>p</em> publicly available before the utterance?</div>
+          <div><span class="tag red">acceptance</span><br><br>Did the addressee accept <em>p</em>?</div>
+          <div><span class="tag green">commitment</span><br><br>How strongly does the speaker commit to <em>p</em>?</div>
+        </div>
+        <div class="diagnostic">The same marker can support different inferences under MAIN and BACKGROUND QUDs.</div>
+      </div>
+      <div class="footcite">(Degen &amp; Tonhauser, 2021; Scontras &amp; Tonhauser, 2025)</div>
+      <span class="slide-num">11</span>
+    </section>
+
+    <section class="slide">
+      <h2>Model comparison has three gates</h2>
+      <span class="frame-subtitle">A richer story earns its interpretation through recovery and generalization</span>
+      <div class="content tight">
+        <div class="gate-flow">
+          <div class="gate">
+            <div class="number">1</div>
+            <h3>Recovery before data</h3>
+            <p>Simulation-based calibration, parameter recovery, and model recovery for every candidate.</p>
+          </div>
+          <div class="gate-arrow">→</div>
+          <div class="gate">
+            <div class="number">2</div>
+            <h3>Held-out prediction</h3>
+            <p>Common participant-held-out folds and complete item-family-held-out folds.</p>
+          </div>
+          <div class="gate-arrow">→</div>
+          <div class="gate">
+            <div class="number">3</div>
+            <h3>Linguistic adequacy</h3>
+            <p>Posterior predictions must reproduce C1–C4 and the listener-inference profiles.</p>
+          </div>
+        </div>
+        <div class="winner">
+          <div class="winner-rule"><strong style="color:var(--csp-green)">Preferred account:</strong> predictive gain + same direction in item holdout + recovered theory parameter.</div>
+          <div class="inconclusive"><strong>Inconclusive</strong><br>failed separation or failed calibration</div>
+        </div>
+      </div>
+      <span class="slide-num">12</span>
+    </section>
+
+    <section class="slide">
+      <h2>Every outcome changes the theory</h2>
+      <span class="frame-subtitle">The project diagnoses the source of the inference</span>
+      <div class="content tight">
+        <div class="outcome-map">
+          <div class="outcome-row">
+            <div class="model">H-KNOW wins</div><div class="arrow">→</div>
+            <div class="lesson"><em>ja</em> carries a stable addressee-epistemic use condition.</div>
+          </div>
+          <div class="outcome-row">
+            <div class="model">H-NOALT wins</div><div class="arrow">→</div>
+            <div class="lesson">Disagreement and the live ¬<em>p</em> alternative determine licensing.</div>
+          </div>
+          <div class="outcome-row">
+            <div class="model">H-REL wins</div><div class="arrow">→</div>
+            <div class="lesson">Sharedness effects emerge from QUD-sensitive discourse use.</div>
+          </div>
+          <div class="outcome-row">
+            <div class="model">H-HYBRID wins</div><div class="arrow">→</div>
+            <div class="lesson">Multiple recoverable sources jointly shape particle choice.</div>
+          </div>
+        </div>
+        <div class="pitch-claim">The contribution is a <span class="accent">source diagnosis</span> for common-ground effects.</div>
+        <div class="highlight gold center" style="font-size:19px">German provides the crucial interaction: a special modal particle, a lexical KNOW anchor, and their composition.</div>
+      </div>
+      <span class="slide-num">13</span>
+    </section>
+
+    <section class="slide thank-you">
+      <h2>Thank you</h2>
+      <p class="question">Where do the apparent common-ground effects of <em>ja</em> come from?</p>
+      <p class="author">Hening Wang</p>
+    </section>
+
+    <section class="slide reference-slide">
+      <span class="appendix-label">Appendix · References 1/2</span>
+      <h2>References</h2>
+      <div class="reference-grid">
+        <div>
+          <div class="reference-entry"><strong>Degen, J. &amp; Tonhauser, J. (2021).</strong> Prior beliefs modulate projection. <em>Open Mind, 5</em>, 59–70.</div>
+          <div class="reference-entry"><strong>Döring, S. &amp; Repp, S. (2019).</strong> The modal particles <em>ja</em> and <em>doch</em> and their interaction with discourse structure. In <em>Information Structure and Semantic Processing</em>.</div>
+          <div class="reference-entry"><strong>Grosz, P. (2021).</strong> Discourse particles. In <em>The Wiley Blackwell Companion to Semantics</em>.</div>
+          <div class="reference-entry"><strong>Gutzmann, D. (2015).</strong> <em>Use-Conditional Meaning: Studies in Multidimensional Semantics</em>. Oxford University Press.</div>
+          <div class="reference-entry"><strong>Repp, S. (2013).</strong> Common ground management: Modal particles, illocutionary negation and verum. In <em>Beyond Expressives</em>.</div>
+          <div class="reference-entry"><strong>Roberts, C. (2012).</strong> Information structure in discourse: Towards an integrated formal theory of pragmatics. <em>Semantics and Pragmatics, 5</em>, 1–69.</div>
+        </div>
+        <div>
+          <div class="reference-entry"><strong>Scontras, G. &amp; Tonhauser, J. (2025).</strong> Projection without lexically-specified presupposition: A model for <em>know</em>. <em>Proceedings of Sinn und Bedeutung 29</em>, 1431–1448.</div>
+          <div class="reference-entry"><strong>Seemann, H. &amp; Scheffler, T. (2025).</strong> German modal particles as discourse signals. <em>Dialogue &amp; Discourse, 16</em>, 1–30.</div>
+          <div class="reference-entry"><strong>Simons, M. (2025).</strong> Availability without common ground. <em>Linguistics and Philosophy, 48</em>, 179–211.</div>
+          <div class="reference-entry"><strong>Tonhauser, J., Beaver, D. I. &amp; Degen, J. (2018).</strong> How projective is projective content? <em>Journal of Semantics, 35</em>, 495–542.</div>
+          <div class="reference-entry"><strong>Triesch-Herrmann, S. &amp; Czulo, O. (2024).</strong> A frame-based analysis of the pragmatics and semantics of <em>bekanntlich</em>. <em>trans-kom, 17</em>, 130–146.</div>
+          <div class="reference-entry"><strong>Viesel, Y. (2015).</strong> Discourse structure and syntactic embedding: The German discourse particle <em>ja</em>. <em>Proceedings of the 20th Amsterdam Colloquium</em>, 418–427.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide reference-slide">
+      <span class="appendix-label">Appendix · References 2/2</span>
+      <h2>Registered contrasts and notation</h2>
+      <div class="content tight two-col">
+        <div class="panel blue">
+          <h3>State abbreviations</h3>
+          <p class="small"><strong>S</strong> · speaker-only</p>
+          <p class="small"><strong>D</strong> · dyadic-shared</p>
+          <p class="small"><strong>PA</strong> · public-accepted</p>
+          <p class="small"><strong>PD</strong> · public-disputed</p>
+          <p class="small"><strong>M / B</strong> · main / background QUD role</p>
+        </div>
+        <div class="panel opal">
+          <h3>Choice log odds</h3>
+          <p style="font-family:Georgia,serif;font-size:24px;font-style:italic">ℓ<sub>m</sub>(s,r) = log P(U=m | s,r) / P(U=Ø | s,r)</p>
+          <p class="small"><strong>C1</strong> private-background rescue</p>
+          <p class="small"><strong>C2</strong> dispute sensitivity</p>
+          <p class="small"><strong>C3</strong> awareness–acceptance separation</p>
+          <p class="small"><strong>C4</strong> compositional concentration</p>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:25px">Master preregistration: <strong style="color:var(--csp-text-dark)">Lexical Knowledge, Public Availability, and QUD-Sensitive Inference with German <em>ja</em> and <em>bekanntlich</em></strong> (Version 1.0, 30 July 2026).</div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      let index = 0;
+
+      function show(next) {
+        index = Math.max(0, Math.min(slides.length - 1, next));
+        slides[index].scrollIntoView({ behavior: "instant", block: "start" });
+      }
+
+      document.addEventListener("keydown", event => {
+        if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+          event.preventDefault();
+          show(index + 1);
+        }
+        if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          show(index - 1);
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          show(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          show(slides.length - 1);
+        }
+      });
+
+      document.addEventListener("click", event => {
+        show(index + (event.clientX >= window.innerWidth / 2 ? 1 : -1));
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) index = slides.indexOf(visible.target);
+      }, { threshold: [0.6, 0.9] });
+
+      slides.forEach(slide => observer.observe(slide));
+    })();
+  </script>
+</body>
+</html>
