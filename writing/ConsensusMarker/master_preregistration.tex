@@ -1,0 +1,1057 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{darkblue}{RGB}{26,66,104}
+\definecolor{lightblue}{RGB}{235,243,250}
+\definecolor{darkred}{RGB}{132,37,41}
+
+\newcommand{\ja}{\textit{ja}}
+\newcommand{\bek}{\textit{bekanntlich}}
+\newcommand{\jabek}{\textit{ja bekanntlich}}
+\newcommand{\knowyou}{\textit{wie du wei\ss t}}
+\newcommand{\knowwe}{\textit{wie wir wissen}}
+\newcommand{\Ja}{\textit{Ja}}
+\newcommand{\Bek}{\textit{Bekanntlich}}
+\newcommand{\Jabek}{\textit{Ja bekanntlich}}
+\newcommand{\Knowyou}{\textit{Wie du wei\ss t}}
+\newcommand{\Knowwe}{\textit{Wie wir wissen}}
+\newcommand{\zeroform}{\ensuremath{\varnothing}}
+\newcommand{\given}{\,|\,}
+\newcommand{\stateS}{\textsc{speaker-only}}
+\newcommand{\stateD}{\textsc{dyadic-shared}}
+\newcommand{\statePA}{\textsc{public-accepted}}
+\newcommand{\statePD}{\textsc{public-disputed}}
+\newcommand{\roleM}{\textsc{main}}
+\newcommand{\roleB}{\textsc{background}}
+
+\title{\textbf{Master Preregistration}\\[0.4em]
+\large Lexical Knowledge, Public Availability, and QUD-Sensitive Inference\\
+with German \ja\ and \bek}
+\author{Hening Wang}
+\date{Version 1.0 --- 30 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{darkblue}{lightblue}{
+\begin{minipage}{0.91\textwidth}
+\textbf{Registration status.}
+This document is the master protocol for a linked development study, speaker-choice
+experiment, and listener-inference experiment. It freezes the theoretical alternatives,
+factorial manipulations, primary contrasts, exclusion rules, model family, simulation-based
+sample-size rule, and decision criteria. A timestamped locked addendum will supply the final
+German materials, independently normed utterance costs, randomization files, simulation
+report, and exact sample sizes before the first confirmatory response is inspected. Existing
+project data and all development data are classified as exploratory or design data.
+\end{minipage}}
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section{Executive summary}
+
+The project uses the German modal particle \ja\ and the adverb \bek\ as a paired diagnostic
+for theories of common-ground management. The comparison gains leverage from a lexical
+asymmetry. \Bek\ contains the recognizable root \textit{bekannt} `known' and leaves the
+cognizer implicit. Expressions such as \knowyou\ and \knowwe\ make both the knowledge
+relation and its cognizer overt. The modal particle \ja\ contains no overt \textsc{know}
+material. Its common-ground effects may therefore arise from a lexical use condition,
+from the absence of a live alternative, from its relation to the current Question Under
+Discussion (QUD), or from a combination of these sources.
+
+The marker inventory is represented categorically. The protocol contains no global
+ordering such as \(\ja < \bek\). Marker preferences may cross across information states
+and discourse roles. This crossing is one of the central empirical targets.
+
+The core manipulation crosses four information states with two discourse roles:
+
+\begin{enumerate}[label=(\alph*)]
+    \item the speaker alone has access to \(p\);
+    \item speaker and addressee mutually have access to and accept \(p\);
+    \item \(p\) is publicly available and the addressee accepts it;
+    \item \(p\) is publicly available and the addressee explicitly disputes it;
+    \item \(p\) directly answers the current QUD; or
+    \item \(p\) provides background, evidence, or justification for a subsequent update \(q\).
+\end{enumerate}
+
+Experiment~1 measures a speaker's choice among an unmarked assertion, \ja, \bek,
+\jabek, and reformulation. Experiment~2 reverses the inference: listeners observe a form
+and QUD configuration, then infer the addressee's prior knowledge, public availability,
+addressee acceptance, or speaker commitment. A shared probabilistic model links production
+and interpretation. Four preregistered accounts compete through participant-held-out and
+item-held-out prediction: a knowledge-use-condition model, an inactive-alternative model,
+a discourse-relation model, and a regularized hybrid.
+
+\section{Theoretical motivation}
+
+\subsection{The gap}
+
+Descriptions of German \ja\ often appeal to knowledge, common knowledge,
+uncontroversiality, or a proposition that the addressee cannot reasonably reject
+\citep{jacobs_semantics_1991,karagjosova2004meaning,zimmermann2011discourse,
+gutzmann2015use,grosz2021discourse,repp2013common}. These descriptions identify an important intuition.
+They leave open where the intuition enters the grammar and pragmatic reasoning system.
+
+Three observations sharpen this open issue.
+
+\begin{enumerate}
+    \item \textbf{QUD and discourse relation.}
+    \citet{viesel2015} argues that \ja\ marks its prejacent \(p\) as outside the current
+    QUD and related to another update \(q\), often through an explanatory relation.
+    QUDs organize discourse relevance and constrain felicitous updates
+    \citep{roberts2012}.
+    Experimental work also finds that \ja\ is sensitive to discourse relations and can
+    signal causal relations \citep{doring2019modal,seemannscheffler2025}.
+
+    \item \textbf{Private assumptions can support apparently backgrounded inferences.}
+    \citet{scontras2025projection} derive projection effects for \textit{know} through
+    QUD-sensitive RSA reasoning about private speaker assumptions, lexical entailments,
+    priors, and utterance alternatives. This result makes a direct lexical common-ground
+    constraint an empirical hypothesis.
+
+    \item \textbf{Availability, awareness, and acceptance can diverge.}
+    Public information can remain available while an interlocutor rejects it
+    \citep{simons2025availability}. Corpus evidence further indicates that the implicit
+    cognizer of \bek\ can vary with context, including speaker-oriented awareness uses
+    \citep{trieschherrmannczulo2024}. A single scalar ``sharedness'' value collapses
+    theoretically distinct dimensions.
+\end{enumerate}
+
+The resulting gap concerns the source and dimensionality of the inference. Current theories
+do not yet determine whether \ja\ and \bek\ encode points on a common scale, lexicalize
+different epistemic relations, or recruit different contextual reasoning processes. The
+experiments target this choice directly.
+
+\subsection{\Bek\ as a lexical anchor for \ja}
+
+The design treats \bek\ as an anchor whose lexical form visibly evokes knowledge or
+awareness. Its implicit cognizer introduces a controlled inference problem: the cognizer
+may be the speaker, the addressee, an inclusive group, or a broader public. The expressions
+\knowyou\ and \knowwe\ provide overt-cognizer calibration points.
+
+\Ja\ supplies a complementary diagnostic. It lacks overt knowledge morphology and has
+independent QUD and discourse-relation diagnostics. A stable addressee-knowledge effect
+for \ja\ across discourse roles would support a lexical epistemic use condition. Licensing
+of \ja\ with speaker-private \(p\) specifically when \(p\) explains or prepares \(q\)
+would support a relational source. Sensitivity to explicit dispute would support an
+inactive-alternative source.
+
+The combination \jabek\ provides a composition test. An ordered-scale account predicts
+competition or redundancy between two markers that express adjacent degrees of the same
+property. A multidimensional account predicts a concentrated use when the discourse needs
+both a QUD/discourse-relation cue and an inference about a public cognizer domain.
+
+\subsection{Central linguistic diagnostics}
+
+The following examples motivate the registered contrasts. They will guide item construction;
+the final confirmatory items will use new lexical content.
+
+\paragraph{Shared or perceptually obvious \(p\) without an established \(q\).}
+\begin{quote}
+\textit{Das ist ja mein Hund.}\\
+`That is \ja\ my dog.'
+\end{quote}
+The particle improves when a continuation supplies an update for which ownership of the dog
+serves as an explanation or premise. Sharedness alone therefore gives an incomplete
+felicity prediction \citep{viesel2015}.
+
+\paragraph{Speaker-private \(p\) that prepares a subsequent update.}
+\begin{quote}
+\textit{Cedrick hat ja vor f\"unf Jahren Didi geheiratet, und jetzt \ldots}\\
+`Cedrick married Didi five years ago, \ja, and now \ldots'
+\end{quote}
+The context can make clear that the addressee has never heard \(p\). A discourse-relation
+account licenses the particle when \(p\) supplies background for the continuation. A strict
+addressee-knowledge condition predicts a marked penalty.
+
+\paragraph{Public availability with explicit disagreement.}
+\begin{quote}
+\textit{Der Bericht ist ja / bekanntlich am Montag erschienen, aber Lea bezweifelt seine
+Schlussfolgerung.}\\
+`The report appeared on Monday \ja\ / \bek, but Lea doubts its conclusion.'
+\end{quote}
+Careful item construction will distinguish awareness of the proposition from acceptance of
+its truth. Public-disputed contexts separate these dimensions.
+
+\paragraph{Novel perceptual recognition.}
+\begin{quote}
+\textit{Da ist ja ein Zeppelin!}\\
+`There is \ja\ a zeppelin!'
+\end{quote}
+Recognition uses create a boundary condition for knowledge-based accounts because the
+prejacent becomes available at utterance time. A matched sentence with \bek\ is expected to
+require a prior cognizer domain. These cases form a separately registered diagnostic module.
+
+\paragraph{Composition.}
+\begin{quote}
+\textit{Zeit ist ja bekanntlich relativ.}\\
+`Time is, \ja\ \bek, relative.'
+\end{quote}
+The combination is compatible with a division of labor: \ja\ relates \(p\) to the current
+discourse move, while \bek\ locates awareness of \(p\) in an implicit cognizer domain.
+
+\section{Registered theories}
+\label{sec:theories}
+
+\subsection{State representation}
+
+For each proposition \(p\), context \(c\), and QUD \(Q\), the analysis distinguishes:
+
+\begin{itemize}
+    \item \(K_S(p)\): the speaker has epistemic access to and accepts \(p\);
+    \item \(K_H(p)\): the speaker attributes prior epistemic access to the addressee;
+    \item \(A_H(p)\): the speaker attributes acceptance of \(p\) to the addressee;
+    \item \(\mathrm{Pub}(p)\): \(p\) is available from a public or community source;
+    \item \(\mathrm{Alt}_{\neg p}\): \(\neg p\) is active as a live alternative;
+    \item \(\mathrm{Rel}(p,q,Q)\): \(p\) backgrounds, explains, or justifies a subsequent
+    update \(q\) relative to \(Q\);
+    \item \(C\): the contextually inferred cognizer of \bek.
+\end{itemize}
+
+These dimensions are manipulated or measured separately. Mutual knowledge, public
+availability, and acceptance receive distinct variables.
+
+\subsection{H-KNOW: lexical addressee-knowledge use condition}
+
+\textbf{Claim.} The conventional contribution of modal-particle \ja\ favors contexts in
+which the speaker treats \(p\) as already known or accepted by the addressee.
+
+\textbf{Critical prediction.} \Ja\ remains strongly penalized in \stateS\ contexts,
+including contexts where \(p\) explains \(q\). QUD role may contribute a general
+discourse benefit, while prior addressee knowledge remains necessary for strong licensing.
+
+\subsection{H-NOALT: inactive-alternative use condition}
+
+\textbf{Claim.} \Ja\ favors contexts in which the speaker assumes that the addressee does
+not actively entertain \(\neg p\).
+
+\textbf{Critical prediction.} Public-disputed contexts strongly penalize \ja\ because
+\(\neg p\) is active. Speaker-private contexts can license \ja\ when the context makes
+\(\neg p\) inactive, even when the addressee lacked prior access to \(p\).
+
+\subsection{H-REL: QUD and discourse-relation account}
+
+\textbf{Claim.} \Ja\ signals that \(p\) is outside the immediate QUD and bears a licensed
+relation to a subsequent or superordinate update \(q\), typically evidence or justification
+\citep{viesel2015,seemannscheffler2025}.
+
+\textbf{Critical prediction.} The background/explanatory role rescues \ja\ in
+\stateS\ contexts. Knowledge-state effects arise through priors and pragmatic inference,
+so their size varies with QUD role.
+
+\subsection{H-HYBRID: regularized multi-source account}
+
+\textbf{Claim.} \Ja\ receives contributions from discourse relation, alternative
+activation, and attributed addressee knowledge. Each contribution has a separately
+estimated, shrinkage-regularized weight.
+
+\textbf{Critical prediction.} The hybrid earns support only through improved held-out
+prediction and recoverable nonzero contributions. Parameter count alone supplies no
+evidence for this account.
+
+\subsection{Registered account of \bek}
+
+All four candidate accounts share a lexical analysis of \bek: it evokes an awareness or
+knowledge relation while leaving cognizer \(C\) implicit
+\citep{trieschherrmannczulo2024}. Context and pragmatic reasoning determine whether
+\(C\) is the speaker, addressee, inclusive group, or public. Two versions are compared
+within every candidate model:
+
+\begin{enumerate}
+    \item \textbf{Awareness version:} \bek\ requires availability to \(C\), allowing
+    public-disputed \(p\).
+    \item \textbf{Acceptance version:} \bek\ additionally favors acceptance by \(C\),
+    creating a penalty under explicit dispute.
+\end{enumerate}
+
+The public-disputed condition discriminates these versions. The comparison is orthogonal
+to the four accounts of \ja.
+
+\section{Research questions and confirmatory predictions}
+
+\subsection{Primary research questions}
+
+\begin{enumerate}[label=RQ\arabic*.]
+    \item Does the information-state effect on \ja\ remain stable across QUD roles, or
+    does a background/explanatory role license speaker-private \(p\)?
+    \item Does explicit disagreement affect \ja\ through alternative activation,
+    independently of public availability?
+    \item Does \bek\ track public awareness, addressee acceptance, or an inferred
+    cognizer domain?
+    \item Does \jabek\ show a cell-specific compositional advantage when public
+    availability and background discourse role coincide?
+    \item Can one probabilistic production--interpretation system predict both speaker
+    choices and listener inferences?
+\end{enumerate}
+
+\subsection{Primary confirmatory contrasts}
+\label{sec:contrasts}
+
+Let
+\[
+\ell_m(s,r)=\log
+\frac{P(U=m\given S=s,R=r)}
+     {P(U=\zeroform\given S=s,R=r)}
+\]
+denote the log choice odds for marker \(m\) relative to an unmarked assertion. The
+confirmatory contrasts are computed from posterior population predictions, averaging over
+items and participants. In the table, \(S,D,PA,PD\) abbreviate the four information states,
+and \(M,B\) abbreviate the two discourse roles.
+
+\begin{longtable}{p{1.2cm} p{6.3cm} p{6.3cm}}
+\toprule
+& \textbf{Contrast} & \textbf{Theoretical leverage}\\
+\midrule
+\endhead
+C1 &
+\(\ell_{\ja}(S,B)-\ell_{\ja}(S,M)>0\) &
+Private-\(p\) QUD rescue. H-REL predicts the largest positive value; strict H-KNOW
+predicts a residual floor for \ja.\\
+\addlinespace
+C2 &
+\(\ell_{\ja}(PD,B)-\ell_{\ja}(PA,B)<0\) &
+Disagreement sensitivity while public availability stays constant. H-NOALT predicts a
+large negative value.\\
+\addlinespace
+C3a &
+\(\ell_{\bek}(PD,\cdot)-\ell_{\bek}(PA,\cdot)\) &
+Awareness predicts equivalence within the preregistered region of practical equivalence;
+acceptance predicts a negative value.\\
+\addlinespace
+C3b &
+\(\ell_{\bek}(PA,\cdot)\) and
+\(\ell_{\bek}(PD,\cdot)\) relative to
+\(\ell_{\bek}(D,\cdot)\) &
+Tests whether public availability supplies information beyond dyadic sharedness.\\
+\addlinespace
+C4 &
+\(\left[\ell_{\jabek}-\ell_{\bek}\right]_{PA,B}\), relative to its
+mean in the other seven cells &
+Tests whether adding \ja\ to \bek\ has a concentrated benefit in the public-background
+configuration. A parallel contrast using \ja\ as the baseline must have the same sign.\\
+\addlinespace
+C5 &
+\(\ell_{\ja}-\ell_{\bek}>0\) in \(S,B\), together with
+\(\ell_{\bek}-\ell_{\ja}>0\) in \(PA,M\) &
+Tests a predicted preference crossing and directly evaluates the global-hierarchy
+assumption. This is secondary-confirmatory because the second cell is sensitive to
+register costs.\\
+\bottomrule
+\end{longtable}
+
+For C1, C2, and C4, the smallest theoretically relevant production effect is
+\(0.35\) log odds. For the C3a equivalence test, the region of practical equivalence
+is \([-0.20,0.20]\) log odds. These values are design targets and remain fixed through
+the locked addendum.
+
+\section{Registration architecture and data firewall}
+
+\subsection{Stages}
+
+\begin{enumerate}
+    \item \textbf{Stage A: preregistered development and norming.}
+    Candidate items, manipulation checks, prosodic checks, register costs, and model
+    recovery are evaluated. Stage A participants never enter a confirmatory sample.
+
+    \item \textbf{Locked addendum.}
+    The addendum contains final item texts, audio files if used, exclusion-time threshold,
+    fixed randomization lists, independently estimated cost priors, executable analysis
+    code, simulation results, and exact target sample sizes. Its timestamp precedes
+    confirmatory recruitment.
+
+    \item \textbf{Stage B: confirmatory Experiment 1.}
+    The speaker-choice study is collected to its fixed analyzable sample size.
+
+    \item \textbf{Stage C: confirmatory Experiment 2.}
+    The two-session listener-inference study is collected to its fixed analyzable sample
+    size. Its materials and analysis remain frozen after the addendum.
+
+    \item \textbf{Stage D: boundary diagnostics.}
+    An independent sample evaluates overt \textsc{know} anchors and recognitional \ja.
+    These tests calibrate the interpretation of the core experiments.
+\end{enumerate}
+
+\subsection{Existing data}
+
+The repository contains previous norming, production, and comprehension data developed
+under an ordered consensus-marker analysis. Those observations motivated the current
+theoretical audit. They are excluded from confirmatory estimation, sample-size calibration,
+prior construction, item selection, and model comparison. Any reuse appears in a clearly
+labeled exploratory appendix.
+
+\subsection{Access control}
+
+Confirmatory outcome files will remain inaccessible to the analysis team until recruitment
+and preregistered exclusions are complete. A script using only recruitment metadata and
+attention-check fields will create the frozen inclusion set. Condition labels remain encoded
+during this step. Any unavoidable access incident will be logged with date, file, person,
+and scope.
+
+\section{Stage A: stimulus development and norming}
+\label{sec:norming}
+
+\subsection{Item domain}
+
+The project will generate 48--64 German item families and retain 32 confirmatory families.
+Items will use neutral episodic propositions and ordinary social situations. Political,
+ideological, moralized, and strongly evaluative propositions are excluded. Each family
+contains:
+
+\begin{itemize}
+    \item a proposition \(p\) with stable truth conditions;
+    \item a subsequent update or recommendation \(q\);
+    \item a main-QUD context in which \(p\) directly resolves the displayed question;
+    \item a background-QUD context in which \(p\) supplies evidence or justification for
+    \(q\);
+    \item four matched information-state contexts;
+    \item natural sentence frames for \zeroform, \ja, \bek, and \jabek.
+\end{itemize}
+
+The syntactic position of \ja\ will be an unaccented modal-particle position in the
+Mittelfeld. Uses of stressed answer-particle \textit{ja} are excluded. The order in the
+combination is fixed as \jabek. The final addendum documents particle placement and the
+information-structural rationale for every item.
+
+\subsection{Information-state manipulation}
+
+\begin{longtable}{p{3.3cm} p{10.4cm}}
+\toprule
+\textbf{State} & \textbf{Contextual commitments}\\
+\midrule
+\endhead
+\stateS &
+The speaker has reliable access to \(p\), accepts \(p\), and has explicit evidence that the
+addressee has not previously encountered \(p\). Broader public availability is absent.\\
+\addlinespace
+\stateD &
+Speaker and addressee previously witnessed or discussed \(p\), mutually recognize this
+episode, and accept \(p\). A broader public source is absent.\\
+\addlinespace
+\statePA &
+\(p\) appears in a public, reliable, and mutually identifiable source. The addressee has
+acknowledged the source and accepts \(p\).\\
+\addlinespace
+\statePD &
+The same type of public source makes \(p\) available. The addressee has encountered the
+source and explicitly doubts or rejects \(p\). The story establishes \(p\) for the speaker.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Discourse-role manipulation}
+
+Each vignette explicitly displays the active question.
+
+\begin{itemize}
+    \item In \roleM, the question asks whether \(p\), and the target assertion directly
+    resolves it.
+    \item In \roleB, the question concerns \(q\) or the reason for \(q\); \(p\) serves as a
+    premise, explanation, or justification for the following update.
+\end{itemize}
+
+Lexical content, speaker goal, truth of \(p\), and the form of the target clause remain
+matched across roles. Independent normers must identify the intended QUD and rate the
+\(p\)-to-\(q\) relation.
+
+\subsection{Independent norming panels}
+
+Four non-overlapping panels of native German speakers will be recruited. The base,
+QUD, and cost panels each have a fixed target of 120 analyzable participants. The
+information-state panel has 360 participants, with 120 assigned to each epistemic response
+family. Balanced incomplete blocks provide at least 30 judgments per item-condition cell
+and response family.
+
+\begin{enumerate}
+    \item \textbf{Base naturalness and register.}
+    Participants rate unmarked target clauses in both discourse roles on a seven-point
+    scale. This panel contains no critical marker comparison.
+
+    \item \textbf{Information-state validation.}
+    Participants answer separate questions about prior addressee access, public availability,
+    and addressee acceptance. Each participant answers only one epistemic question family.
+
+    \item \textbf{QUD and relation validation.}
+    Participants select the active question and rate whether \(p\) answers that question or
+    supports the subsequent \(q\).
+
+    \item \textbf{Utterance-cost calibration.}
+    Participants rate length/effort, register, repetition, and production naturalness for the
+    four forms in neutral carrier contexts that do not reuse critical propositions or
+    information-state manipulations. These judgments define measurement-informed cost
+    priors in the formal models.
+\end{enumerate}
+
+\subsection{Item-freezing criteria}
+
+Item selection uses the following ordered rules:
+
+\begin{enumerate}
+    \item Median base-clause naturalness is at least 5 on the seven-point scale in both roles.
+    \item At least 80\% of QUD normers select the intended QUD.
+    \item The mean intended relation rating is at least 5, and the mean role difference is at
+    least one scale point.
+    \item The three epistemic checks show the intended ordering: public availability is high
+    in both public conditions; acceptance separates \statePA\ and \statePD; prior addressee
+    access separates \stateS\ from the other states.
+    \item Every final sentence frame passes review by two native German linguists for
+    particle position and constructional compatibility. Disagreements are repaired and
+    renormed; condition-specific marker preferences never determine item exclusion.
+    \item Lexical diversity, proposition prior, and register costs are balanced across the
+    final lists.
+\end{enumerate}
+
+Selection is conducted without access to the main \ja-versus-\bek\ theoretical contrasts.
+When more than 32 families pass, a seeded optimization chooses the set that minimizes
+imbalance in normed naturalness, proposition prior, sentence length, and register. The
+seed and code appear in the addendum. Failed families, exclusion reasons, and replacement
+families remain in the public design log.
+
+\section{Experiment 1: speaker choice}
+
+\subsection{Aim}
+
+Experiment~1 measures how speakers distribute forms across information state and QUD role.
+It provides the production side of the linked RSA analysis and directly tests C1--C5.
+
+\subsection{Design}
+
+The design is \(4 \times 2\), fully crossed within items and between trials:
+
+\begin{itemize}
+    \item Information state: \stateS, \stateD, \statePA, \statePD;
+    \item Discourse role: \roleM, \roleB.
+\end{itemize}
+
+Each participant sees all 32 item families once, with four critical items per cell, plus
+16 fillers. Eight Latin-square lists rotate item families through all cells. Assignment to
+lists is uniform. Trial order is randomized separately for each participant with no more
+than three trials of the same role in succession.
+
+\subsection{Procedure}
+
+Participants read a short dialogue that establishes the information state and displays the
+active QUD. They adopt the speaker's role and select the continuation they would most
+naturally produce:
+
+\begin{enumerate}[label=(\alph*)]
+    \item unmarked \(p\) (\zeroform);
+    \item \(p\) with Mittelfeld \ja;
+    \item \(p\) with \bek;
+    \item \(p\) with \jabek;
+    \item ``I would formulate this differently.''
+\end{enumerate}
+
+The first four response strings are otherwise identical. Their display positions are
+randomized trial by trial and recorded. Selecting reformulation opens an optional text box.
+Free text supports stimulus diagnosis and remains outside the primary categorical model.
+Participants then answer one factual context check on a random 25\% of trials. The study
+ends with demographic and language-background questions.
+
+\subsection{Outcome and confirmatory analysis}
+
+The primary outcome is the five-category response. A Bayesian hierarchical multinomial
+logistic model uses \zeroform\ as the reference. Fixed effects include information state,
+role, and their interaction for every response category. The model contains participant
+intercepts and role slopes, plus item intercepts and information-state and role slopes.
+Random effects are noncentered and correlated where recovery permits.
+
+Population coefficients receive \(\mathcal{N}(0,1)\) priors on the log-odds scale;
+intercepts receive \(\mathcal{N}(0,1.5)\); group-level standard deviations receive
+half-normal \(\mathcal{N}^{+}(0,0.7)\); correlation matrices receive
+\(\mathrm{LKJ}(2)\). Prior predictive checks must show support across the full response
+simplex. C1--C5 are computed from posterior predicted probabilities.
+
+The primary analysis includes reformulation as a response category. A registered
+robustness model conditions on the four supplied forms. Agreement between these analyses
+increases interpretive confidence; divergence will be reported and the five-category
+analysis retains primary status.
+
+\section{Experiment 2: listener inference}
+
+\subsection{Aim}
+
+Experiment~2 tests whether listeners invert marker choice to recover distinct components
+of the information state. It also measures participant-specific proposition priors,
+following evidence that priors modulate projection and speaker-commitment inferences
+\citep{tonhauser2018projective,degen2021prior,scontras2025projection}.
+
+\subsection{Two-session design}
+
+\paragraph{Session A: prior elicitation.}
+Participants read minimally informative contexts for the 32 propositions plus fillers.
+They rate the probability that each \(p\) is true on a seven-point scale. Marker forms,
+QUDs, and information-state descriptions are absent. Session A precedes Session B by
+24--72 hours.
+
+\paragraph{Session B: inverse inference.}
+The design crosses four observed forms---\zeroform, \ja, \bek, and \jabek---with the
+\roleM\ and \roleB\ discourse roles. Information state is left underspecified because it
+is the inference target. Each participant sees every family once, with four items per cell,
+plus 16 fillers. Eight Latin-square lists rotate item and form-role condition. No more than
+three trials with the same form or role occur consecutively.
+
+\subsection{Response-family assignment}
+
+Participants are assigned between subjects to one response family and answer the same
+epistemic question throughout Session B:
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Prior addressee access:} How likely is it that the speaker thought the
+    addressee already knew \(p\) before this utterance?
+    \item \textbf{Public availability:} How likely is it that \(p\) was available from a
+    public or community source before this utterance?
+    \item \textbf{Addressee acceptance:} How likely is it that the addressee accepted
+    \(p\) before this utterance?
+    \item \textbf{Speaker commitment:} How strongly does the speaker commit to \(p\)?
+\end{enumerate}
+
+Responses use seven ordered categories with fully verbalized endpoints. The between-subject
+assignment limits repetitive metalinguistic comparison. A factual context check appears on
+25\% of trials.
+
+\subsection{Listener-side predictions}
+
+\begin{enumerate}[label=L\arabic*.]
+    \item The \ja-minus-\zeroform\ increase in inferred prior addressee access is larger
+    in \roleB\ than \roleM\ under H-REL. H-KNOW predicts a more stable marker offset.
+    \item \Bek\ produces a larger increase in public-availability inference than in
+    dyadic prior-access inference. A single sharedness scale predicts aligned shifts.
+    \item \Ja\ produces a stronger dispute/acceptance profile than \bek\ if inactive
+    alternatives determine its use.
+    \item \Jabek\ yields the joint profile of high public availability and a background
+    discourse role. The combined profile is evaluated through the joint model, with no
+    assumption that it is globally strongest.
+    \item Participant-specific prior belief positively moderates the inferences licensed
+    by backgrounded forms. The model comparison determines whether this moderation follows
+    from pragmatic inversion or requires a form-specific lexical parameter.
+\end{enumerate}
+
+\subsection{Ordinal analysis}
+
+Each response family receives a Bayesian cumulative-logit mixed model. Fixed effects are
+form, role, their interaction, centered participant-specific prior, and all form-by-prior
+interactions. Participant and item intercepts and the design-supported slopes mirror
+Experiment~1. Thresholds are ordered parameters with weakly informative priors. Primary
+form-role effects use a minimum relevant latent-scale effect of \(0.30\). Posterior
+predictions on the observed seven-point scale accompany all latent-scale estimates.
+
+\section{Stage D: overt-cognizer and recognition diagnostics}
+
+An independent confirmatory sample completes two short blocks after the core materials have
+been frozen.
+
+\subsection{Overt-cognizer calibration}
+
+Naturalness judgments compare \knowyou, \knowwe, \bek, and an unmarked assertion in
+\stateS, \stateD, and public contexts. The registered calibration criteria are:
+
+\begin{enumerate}
+    \item \Knowyou\ receives a large penalty in \stateS\ and improves in \stateD.
+    \item \Knowwe\ favors an inclusive group context over a speaker-only context.
+    \item \Bek\ shows a smaller mismatch penalty than the overt-cognizer expressions when
+    context supports accommodation of a public or speaker cognizer.
+\end{enumerate}
+
+Failure of criteria 1 or 2 indicates an ineffective epistemic-state manipulation and blocks
+strong interpretation of the corresponding core contrast.
+
+\subsection{Recognitional boundary}
+
+Matched visual-search vignettes compare \zeroform, \ja, and \bek\ when \(p\) becomes
+perceptually available at utterance time and when it was established earlier. The primary
+boundary interaction is:
+\[
+\bigl[\mathrm{Nat}(\ja)-\mathrm{Nat}(\bek)\bigr]_{\text{new recognition}}
+-
+\bigl[\mathrm{Nat}(\ja)-\mathrm{Nat}(\bek)\bigr]_{\text{prior public}}>0.
+\]
+This module determines whether the core model needs a distinct recognition update. Its data
+cannot retroactively alter the core contrasts or candidate definitions.
+
+\section{Formal production--interpretation models}
+\label{sec:formal}
+
+\subsection{Shared architecture}
+
+The supplied utterance set is
+\[
+\mathcal{U}=\{\zeroform,\ja,\bek,\jabek\}.
+\]
+Every supplied form asserts the same prejacent \(p\). Marker contributions enter a
+form-sensitive felicity term. For latent information state \(z\), cognizer \(C\), and QUD
+\(Q\), the pragmatic speaker is:
+\[
+S_M(u\mid z,C,Q)
+\propto
+\exp\left\{
+\alpha\left[
+I_Q(u;z)+F_M(u;z,C,Q)-c_u
+\right]\right\}.
+\]
+\(I_Q\) is the expected informativity of the at-issue content relative to \(Q\).
+\(F_M\) is the account-specific marker contribution, \(c_u\) is an independently measured
+utterance cost, and \(\alpha\) is speaker optimality. The listener jointly infers state and
+cognizer:
+\[
+L_M(z,C\mid u,Q)
+\propto S_M(u\mid z,C,Q)P(z\mid Q)P(C\mid z,Q).
+\]
+Participant-specific proposition priors inform \(P(z\mid Q)\). Cost estimates from Stage A
+enter as distributions, which propagates norming uncertainty.
+
+\subsection{Candidate feature systems}
+
+All models use
+\[
+F_{\bek}(z,C)=\theta_{\bek}\,\mathrm{Aware}_{C}(p),
+\]
+with the acceptance variant adding
+\(\theta_{\mathrm{acc}}\,\mathrm{Accept}_{C}(p)\).
+The combination \jabek\ initially receives the sum of its component features and a separately
+normed combination cost. A registered compositional-extension parameter is included only
+in the hybrid model and receives strong shrinkage.
+
+The candidate accounts differ in the contribution assigned to \ja:
+
+\begin{align*}
+M_{\textsc{know}}:\quad
+F_{\ja} &= \theta_K K_H(p)+\theta_A A_H(p),\\
+M_{\textsc{noalt}}:\quad
+F_{\ja} &= \theta_N\left[1-\mathrm{Alt}_{\neg p}(z,Q)\right],\\
+M_{\textsc{rel}}:\quad
+F_{\ja} &= \theta_R\mathrm{Rel}(p,q,Q),\\
+M_{\textsc{hybrid}}:\quad
+F_{\ja} &= \theta_K K_H(p)+\theta_A A_H(p)
++\theta_N[1-\mathrm{Alt}_{\neg p}(z,Q)]
++\theta_R\mathrm{Rel}(p,q,Q).
+\end{align*}
+
+The hybrid weights use a regularized horseshoe prior whose global scale is fixed in the
+locked simulation addendum. All models have the same observation layers, participant and
+item variation, cost inputs, and prior family. This isolates their theoretical feature
+systems.
+
+\subsection{Alternative activation and relation coding}
+
+\(\mathrm{Rel}(p,q,Q)\) is fixed by the normed discourse-role manipulation. The
+\roleB\ condition receives its item-specific normed relation score, while \roleM\ receives
+the corresponding direct-answer score. \(\mathrm{Alt}_{\neg p}\) receives independent
+evidence from the public-disputed manipulation and QUD structure. The coding rule is frozen
+before confirmatory data and does not use marker choices.
+
+\subsection{Observation layers}
+
+Experiment~1 uses a two-part observation layer. A logistic gate predicts selection of
+reformulation from state, role, participant, and item. Conditional on selecting a supplied
+form, the softmax speaker predicts the four-way choice. This preserves reformulation as
+data about the adequacy of the alternative set while leaving its unobserved linguistic
+content outside \(\mathcal{U}\). Experiment~2 ordinal responses are generated from the
+listener's posterior expectation for the queried latent variable through a task-specific
+monotonic response link. Response thresholds and participant response-scale variation are
+estimated hierarchically. Semantic/felicity parameters are shared across experiments;
+response-link parameters are task-specific.
+
+\subsection{Validation before confirmatory fitting}
+
+Executable implementations must pass:
+
+\begin{enumerate}
+    \item unit tests for state, QUD, cognizer, and form mappings;
+    \item prior predictive checks;
+    \item simulation-based calibration for continuous parameters;
+    \item parameter-recovery tests at the minimum target effect;
+    \item model-recovery tests with every candidate as data generator;
+    \item recovery tests under unequal item and participant variance;
+    \item recovery tests with reformulation rates from 5\% to 25\%.
+\end{enumerate}
+
+The addendum reports every failed check and repair. Candidate definitions remain unchanged
+after confirmatory recruitment begins.
+
+\section{Model comparison and theoretical decisions}
+
+\subsection{Held-out prediction}
+
+All candidates use common, seeded folds:
+
+\begin{enumerate}
+    \item ten-fold participant-held-out prediction, preserving participant-joint responses;
+    \item eight-fold item-family-held-out prediction, with four complete item families per
+    fold;
+    \item a cross-task transfer analysis in which production parameters from Experiment~1
+    predict listener data through a response link estimated on the training folds of
+    Experiment~2.
+\end{enumerate}
+
+The primary score is the natural-log posterior predictive density summed jointly within
+participant. Item-held-out scores are summed within complete item family. Paired score
+differences use the same observations and folds for every model. Pareto diagnostics,
+effective sample sizes, divergences, and calibration plots accompany ELPD.
+
+\subsection{Winner rule}
+
+A candidate is designated the preferred account when:
+
+\begin{enumerate}
+    \item its participant-held-out ELPD exceeds every simpler competitor with a 95\%
+    paired uncertainty interval above zero;
+    \item its item-held-out difference has the same direction;
+    \item posterior predictive checks reproduce C1--C4 within their uncertainty;
+    \item its theory-specific parameters pass the preregistered recovery criterion.
+\end{enumerate}
+
+The hybrid additionally requires positive held-out improvement over its best nested
+single-source competitor in both holdout schemes. When these conditions yield no unique
+candidate, the result is classified as model-comparison inconclusive. Stacking weights and
+in-sample fit are reported descriptively.
+
+\subsection{Theory decision table}
+
+\begin{longtable}{p{3.0cm} p{10.8cm}}
+\toprule
+\textbf{Outcome} & \textbf{Registered interpretation}\\
+\midrule
+\endhead
+H-KNOW supported &
+\(M_{\textsc{know}}\) wins held-out prediction; \stateS--\roleB\ leaves a substantial
+penalty for \ja; the marker's inferred addressee-knowledge effect is stable across roles.\\
+\addlinespace
+H-NOALT supported &
+\(M_{\textsc{noalt}}\) wins; public dispute yields the decisive \ja\ penalty; speaker-private
+\(p\) is licensed when \(\neg p\) remains inactive.\\
+\addlinespace
+H-REL supported &
+\(M_{\textsc{rel}}\) wins; C1 exceeds the minimum relevant effect; listener inferences about
+sharedness vary strongly with role.\\
+\addlinespace
+H-HYBRID supported &
+\(M_{\textsc{hybrid}}\) wins both holdout schemes; at least two feature weights are
+recoverable and each improves held-out prediction.\\
+\addlinespace
+\Bek-awareness supported &
+C3a lies inside the equivalence region and public-disputed contexts retain an advantage over
+dyadic contexts.\\
+\addlinespace
+\Bek-acceptance supported &
+C3a is credibly below \(-0.20\) log odds and the acceptance variant wins held-out
+prediction.\\
+\addlinespace
+Multidimensional composition supported &
+C4 exceeds \(0.35\) log odds, the parallel constituent contrast has the same sign, and the
+joint model predicts the \jabek\ listener profile.\\
+\addlinespace
+Inconclusive &
+Critical intervals overlap the practical-equivalence boundary, manipulation calibration
+fails, or predictive criteria separate no unique model. Claims will remain correspondingly
+limited.\\
+\bottomrule
+\end{longtable}
+
+\section{Sampling plan}
+
+\subsection{Population and recruitment}
+
+Participants will be adults recruited through Prolific or an equivalent panel. Inclusion
+requires:
+
+\begin{itemize}
+    \item age 18 or older;
+    \item German acquired from birth or by age six and used as a primary home language
+    during childhood;
+    \item current residence in Germany, Austria, or German-speaking Switzerland;
+    \item platform approval rate of at least 95\%;
+    \item no participation in any earlier stage of this project.
+\end{itemize}
+
+Recruitment quotas will balance the German-speaking regions as far as the panel permits.
+Dialect background is recorded and retained as a descriptive moderator. Stage A, Experiment
+1, Experiment 2, and Stage D use non-overlapping participants, apart from the linked sessions
+within Experiment 2.
+
+\subsection{Simulation-based sample size}
+
+Exact confirmatory sample sizes are determined before recruitment by the following frozen
+algorithm.
+
+\begin{enumerate}
+    \item Simulate 1,000 datasets at each candidate \(N\).
+    The grids are:
+    \begin{itemize}
+        \item Experiment~1: \(N=160,240,320,400,480,560\);
+        \item Experiment~2: \(N=100,150,200,250,300,350,400\) per response family;
+        \item Stage D: \(N=120,160,200,240,280,320\).
+    \end{itemize}
+    \item Cross the minimum target effects with the upper quartile of participant and item
+    variance observed in Stage A.
+    \item Select the smallest \(N\) for which:
+    \begin{enumerate}[label=(\alph*)]
+        \item at least 90\% of datasets recover the direction and practical-effect decision
+        for every primary contrast assigned to that experiment;
+        \item at least 80\% recover the data-generating account against its strongest
+        competitor in participant and item holdout;
+        \item at least 95\% pass all computational diagnostics;
+        \item the worst-cell expected analyzable count is at least 30 per item across the
+        full sample.
+    \end{enumerate}
+    \item If no candidate \(N\) passes, the team revises materials or reduces the registered
+    claim scope, timestamps an amendment, and repeats Stage A validation before collecting
+    confirmatory data.
+\end{enumerate}
+
+The addendum records the chosen analyzable \(N\) for every experiment and response family.
+Recruitment continues until that number remains after preregistered participant exclusions.
+No confirmatory outcome is analyzed during recruitment.
+
+\subsection{Stopping}
+
+Each experiment has a fixed analyzable-\(N\) stopping rule. Replacements are recruited for
+preregistered exclusions. Recruitment stops after the target is met and all responses
+submitted before the closure timestamp are retained, producing a possible small overrun.
+The overrun rule is implemented automatically and applies equally across lists.
+
+\section{Exclusions, missingness, and data quality}
+
+\subsection{Participant exclusions}
+
+The following rules apply in order:
+
+\begin{enumerate}
+    \item remove duplicate platform identifiers, retaining the first complete eligible
+    record;
+    \item remove participants who do not complete the study;
+    \item remove participants who fail the preregistered German-language eligibility check;
+    \item remove participants who fail at least two of three factual attention checks;
+    \item remove participants below the absolute minimum-duration threshold frozen from
+    Stage A timing distributions in the addendum;
+    \item in Experiment~2, remove participants who complete neither session in the required
+    24--72-hour window; Session B is required for inclusion, and Session A supplies the
+    participant-specific prior.
+\end{enumerate}
+
+The exclusion script runs before condition decoding. Exclusions based on marker preference,
+rating distribution, model residuals, or theoretical contrast are prohibited.
+
+\subsection{Trial handling}
+
+Critical responses are required, so item-level missingness should be absent among completed
+records. Technical duplicate trials retain the first response. Response time is retained as
+a diagnostic and does not trigger trial trimming. Participants who always select the same
+response remain in the primary data when they pass the attention and eligibility rules.
+
+\subsection{Protocol deviations}
+
+Every deviation is logged with rationale, date, affected sample, and whether it was decided
+before outcome access. Registered analyses remain reported alongside any amended analysis.
+
+\section{Computation and reporting}
+
+\subsection{Estimation}
+
+Models will be fitted in Stan or NumPyro using four or more chains, split
+\(\widehat{R}\leq1.01\), bulk and tail effective sample sizes of at least 400 for every
+reported scalar, zero unresolved divergences, and no saturated tree-depth warnings.
+Failure triggers longer runs, reparameterization, or stronger computation-neutral priors.
+Scientific comparisons proceed only after the same diagnostic contract is met by all
+candidates.
+
+\subsection{Posterior decision rules}
+
+For directional contrasts, support requires posterior probability at least .95 in the
+registered direction and a 95\% credible interval beyond zero. A practically meaningful
+effect additionally requires posterior probability at least .90 beyond the registered
+minimum effect. Equivalence requires at least .95 posterior mass inside the registered
+equivalence interval. Every other outcome is inconclusive for that contrast.
+
+\subsection{Posterior predictive checks}
+
+Checks include:
+
+\begin{itemize}
+    \item choice proportions for every state-by-role cell;
+    \item reformulation rates by item and condition;
+    \item participant-level response entropy;
+    \item item-level preference crossings;
+    \item ordinal endpoint use and within-participant dispersion;
+    \item the full matrix of listener inferences across form and role;
+    \item C1--C5 replicated on posterior predictive draws;
+    \item residuals by region, dialect background, register norm, and proposition prior.
+\end{itemize}
+
+\subsection{Multiplicity and scope}
+
+C1--C4 and L1--L4 constitute the confirmatory family. Bayesian joint estimation propagates
+their dependence. Decisions use the fixed posterior thresholds above, and all contrasts are
+reported. C5, L5, regional moderators, free-text reformulations, response times, and
+recognition-model extensions are secondary or exploratory as labeled.
+
+\subsection{Open-science outputs}
+
+The public repository will contain:
+
+\begin{itemize}
+    \item this master registration and all timestamped addenda;
+    \item the full candidate-item ledger and norming exclusions;
+    \item final German materials and randomization lists;
+    \item experiment source code and deployment version;
+    \item de-identified raw data and a data dictionary;
+    \item exclusion, preprocessing, simulation, fitting, and plotting scripts;
+    \item frozen software environment and random seeds;
+    \item a computational appendix with recovery and predictive diagnostics.
+\end{itemize}
+
+\section{Claims licensed by the design}
+
+The strongest licensed claim concerns the source of epistemic and common-ground effects:
+whether they follow a direct lexical use condition for \ja, alternative inactivity,
+QUD-sensitive discourse relation, or a recoverable combination. A second licensed claim
+concerns the lexical division between an overtly knowledge-related expression with an
+implicit cognizer and a modal particle whose epistemic effects may emerge through discourse
+reasoning. A third concerns the composition of \jabek.
+
+The design is confined to German, the selected modal-particle position, the registered
+discourse relations, and the normed episodic item domain. Typological extension to
+expressions such as English \textit{as you know} or other lexical knowledge markers will
+be presented as a future test of the architecture. Broad claims about a universal marker
+hierarchy fall outside the registered evidence.
+
+\section{Checklist for the locked addendum}
+
+The confirmatory program begins only after the addendum contains every item below.
+
+\begin{enumerate}[label=\(\square\)]
+    \item final 32 item families, 16 fillers, and Stage D materials;
+    \item English translations and linguistic annotations for \(p\), \(q\), QUD, relation,
+    particle position, and cognizer;
+    \item Stage A recruitment report and all item-freezing decisions;
+    \item normed register, naturalness, state, QUD, relation, and cost estimates;
+    \item exact sample size per study and Experiment~2 response family;
+    \item randomization seed, Latin-square files, and list-balance verification;
+    \item full participant instructions and attention checks;
+    \item absolute minimum-duration cutoff;
+    \item executable exclusion and preprocessing scripts;
+    \item unit-tested model implementations and prior predictive figures;
+    \item simulation-based calibration, parameter recovery, and model recovery;
+    \item common participant and item folds;
+    \item a mock report generated from simulated data;
+    \item repository commit hash and timestamped registration link.
+\end{enumerate}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

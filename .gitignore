@@ -49,12 +49,9 @@ writing/ConsensusMarker/build/
 # Keep compiled PDFs tracked; uncomment to ignore them too:
 # *.pdf
 .vscode/settings.json
-writing/.DS_Store
 
 ## ── Local working files ─────────────────────────────────────────────────────
 paper/memos/
 tmp/
 *.Rhistory
 shiny_app/.posit/
-writing/.DS_Store
-writing/.DS_Store
