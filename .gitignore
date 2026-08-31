@@ -54,5 +54,7 @@ writing/.DS_Store
 ## ── Local working files ─────────────────────────────────────────────────────
 paper/memos/
 tmp/
+*.Rhistory
+shiny_app/.posit/
 writing/.DS_Store
 writing/.DS_Store
