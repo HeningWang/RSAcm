@@ -38,7 +38,7 @@ Saved confirmatory fits:
 
 ## Relation to the preregistration
 
-The current pipeline remains broadly aligned with the preregistered comprehension analysis in [writing/preregistration.tex](writing/preregistration.tex#L303-L345).
+The current pipeline remains broadly aligned with the preregistered comprehension analysis in [the archived preregistration](../../writing/ConsensusMarker/archive/preregistration-before-master/preregistration.tex#L303-L345).
 
 What is preserved:
 

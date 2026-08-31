@@ -10,6 +10,8 @@ consensus-marker project.
 - `references.bib`: shared bibliography.
 - `figures/`: reusable model figures.
 - `archive/abstracts-before-LE2026/`: superseded abstract versions retained for provenance.
+- `archive/preregistration-before-master/`: superseded anonymous preregistration.
+- `archive/figures-before-LE2026/`: legacy figure exports retained for provenance.
 
 ## Building the abstract
 
