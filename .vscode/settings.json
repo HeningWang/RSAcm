@@ -1,6 +1,6 @@
 {
   // LaTeX Workshop: PDF lives next to the .tex file (out_dir = . in .latexmkrc)
-  // aux/cache files are routed to writing/ConsensusMarker/build/ by .latexmkrc
+  // aux/cache files are routed to each writing subfolder's build/ by .latexmkrc
   "latex-workshop.latex.outDir": "%DIR%",
 
   // Use latexmk (respects .latexmkrc automatically)

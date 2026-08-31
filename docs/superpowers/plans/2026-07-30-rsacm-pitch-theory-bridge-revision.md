@@ -13,17 +13,17 @@
 ### Task 1: Freeze the approved deck and create the revision
 
 **Files:**
-- Preserve: `writing/ConsensusMarker/master_preregistration_pitch.html`
-- Preserve: `writing/ConsensusMarker/master_preregistration_pitch.pdf`
-- Create: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
-- Create: `writing/ConsensusMarker/master_preregistration_pitch_v2.pdf`
+- Preserve: `writing/pre-registration/master_preregistration_pitch.html`
+- Preserve: `writing/pre-registration/master_preregistration_pitch.pdf`
+- Create: `writing/pre-registration/master_preregistration_pitch_v2.html`
+- Create: `writing/pre-registration/master_preregistration_pitch_v2.pdf`
 
 - [ ] **Step 1: Record hashes of the approved pair**
 
 Run:
 
 ```bash
-shasum -a 256 writing/ConsensusMarker/master_preregistration_pitch.html writing/ConsensusMarker/master_preregistration_pitch.pdf
+shasum -a 256 writing/pre-registration/master_preregistration_pitch.html writing/pre-registration/master_preregistration_pitch.pdf
 ```
 
 Expected: two hashes recorded for the final preservation check.
@@ -33,7 +33,7 @@ Expected: two hashes recorded for the final preservation check.
 Run:
 
 ```bash
-cp writing/ConsensusMarker/master_preregistration_pitch.html writing/ConsensusMarker/master_preregistration_pitch_v2.html
+cp writing/pre-registration/master_preregistration_pitch.html writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: the two HTML files are byte-identical before revision.
@@ -43,7 +43,7 @@ Expected: the two HTML files are byte-identical before revision.
 Run:
 
 ```bash
-cmp writing/ConsensusMarker/master_preregistration_pitch.html writing/ConsensusMarker/master_preregistration_pitch_v2.html
+cmp writing/pre-registration/master_preregistration_pitch.html writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: exit code 0.
@@ -51,7 +51,7 @@ Expected: exit code 0.
 ### Task 2: Replace the hierarchy summary with an empirical bridge
 
 **Files:**
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch_v2.html`
 
 - [ ] **Step 1: Add compact empirical-bridge components**
 
@@ -94,7 +94,7 @@ epistemic-community anchoring, or QUD relation?
 Run:
 
 ```bash
-rg -n "Production, N=80|0.28|0.49|overpredicted|source question" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n "Production, N=80|0.28|0.49|overpredicted|source question" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: every bridge component appears.
@@ -102,7 +102,7 @@ Expected: every bridge component appears.
 ### Task 3: Add the Zeppelin diagnostic and epistemic-community analysis
 
 **Files:**
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch_v2.html`
 
 - [ ] **Step 1: Insert the neutral-discovery versus contrary-position slide**
 
@@ -140,7 +140,7 @@ S(u | z,G,Q) ∝ exp α [ I_Q + F_m − cost(u) ]
 Run:
 
 ```bash
-rg -n -i "cognizer" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n -i "cognizer" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: no matches.
@@ -148,7 +148,7 @@ Expected: no matches.
 Run:
 
 ```bash
-rg -n "epistemic community|z,G,Q" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n "epistemic community|z,G,Q" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: the lexical anchor, composition, and model architecture use the revised terminology.
@@ -156,7 +156,7 @@ Expected: the lexical anchor, composition, and model architecture use the revise
 ### Task 4: Replace H-NOALT with the referenced uncontroversiality account
 
 **Files:**
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch_v2.html`
 
 - [ ] **Step 1: Replace the state feature**
 
@@ -203,7 +203,7 @@ Use these citations on the uncontroversiality and Zeppelin slides.
 Run:
 
 ```bash
-rg -n "H-NOALT|Alt<sub>|Alt¬|Alt_" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n "H-NOALT|Alt<sub>|Alt¬|Alt_" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: no matches.
@@ -211,7 +211,7 @@ Expected: no matches.
 Run:
 
 ```bash
-rg -n "H-UC|U<sub>H</sub>|Live<sub>H</sub>|Jacobs|Karagjosova|Zimmermann" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n "H-UC|U<sub>H</sub>|Live<sub>H</sub>|Jacobs|Karagjosova|Zimmermann" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: the definition, candidate, predictions, and citations all appear.
@@ -219,7 +219,7 @@ Expected: the definition, candidate, predictions, and citations all appear.
 ### Task 5: Restore narrative numbering and static integrity
 
 **Files:**
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch_v2.html`
 
 - [ ] **Step 1: Renumber narrative frames**
 
@@ -230,7 +230,7 @@ Number content slides consecutively. Leave the title, section slides, thank-you 
 Run:
 
 ```bash
-rg -c '<section class="slide' writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -c '<section class="slide' writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: 21 physical pages after the empirical bridge and Zeppelin diagnostic add two net pages.
@@ -244,7 +244,7 @@ Expected: 15 visible narrative frames numbered 1 through 15.
 Run:
 
 ```bash
-rg -n "TODO|TBD|FIXME|Placeholder|https?://" writing/ConsensusMarker/master_preregistration_pitch_v2.html
+rg -n "TODO|TBD|FIXME|Placeholder|https?://" writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: no placeholders or remote dependencies.
@@ -252,15 +252,15 @@ Expected: no placeholders or remote dependencies.
 ### Task 6: Refresh and verify the deliverables
 
 **Files:**
-- Create: `writing/ConsensusMarker/master_preregistration_pitch_v2.pdf`
-- Verify: `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
+- Create: `writing/pre-registration/master_preregistration_pitch_v2.pdf`
+- Verify: `writing/pre-registration/master_preregistration_pitch_v2.html`
 
 - [ ] **Step 1: Refresh the sibling PDF**
 
 Run:
 
 ```bash
-bash /Users/heningwang/.codex/skills/csp-html-presentation/scripts/refresh-pdfs.sh writing/ConsensusMarker/master_preregistration_pitch_v2.html
+bash /Users/heningwang/.codex/skills/csp-html-presentation/scripts/refresh-pdfs.sh writing/pre-registration/master_preregistration_pitch_v2.html
 ```
 
 Expected: `master_preregistration_pitch_v2.pdf` is regenerated.
@@ -283,7 +283,7 @@ ArrowLeft returns one slide
 Run:
 
 ```bash
-pdfinfo writing/ConsensusMarker/master_preregistration_pitch_v2.pdf
+pdfinfo writing/pre-registration/master_preregistration_pitch_v2.pdf
 ```
 
 Expected: 21 pages at 960×540 points.
@@ -310,7 +310,7 @@ Expected: the original HTML and PDF hashes are unchanged.
 Run:
 
 ```bash
-git add docs/superpowers/plans/2026-07-30-rsacm-pitch-theory-bridge-revision.md writing/ConsensusMarker/master_preregistration_pitch_v2.html writing/ConsensusMarker/master_preregistration_pitch_v2.pdf
+git add docs/superpowers/plans/2026-07-30-rsacm-pitch-theory-bridge-revision.md writing/pre-registration/master_preregistration_pitch_v2.html writing/pre-registration/master_preregistration_pitch_v2.pdf
 git diff --cached --check
 git commit -m "feat: deepen RSAcm pitch theory bridge"
 ```

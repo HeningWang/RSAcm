@@ -14,8 +14,9 @@ CLAUDE.md
 .DS_Store
 
 ## ── LaTeX auxiliary / build files ──────────────────────────────────────────
-# latexmk routes aux files to writing/ConsensusMarker/build/ via .latexmkrc
-writing/ConsensusMarker/build/
+# latexmk routes aux files to each writing subfolder's build/ directory.
+writing/abstract/build/
+writing/pre-registration/build/
 # Fallback globs catch any aux files that land outside build/
 *.aux
 *.bbl

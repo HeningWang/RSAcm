@@ -5,8 +5,8 @@ Audience: Amsterdam Colloquium / formal semantics and pragmatics researchers
 Format: 12–15 minute project pitch  
 Outputs:
 
-- `writing/ConsensusMarker/master_preregistration_pitch.html`
-- `writing/ConsensusMarker/master_preregistration_pitch.pdf`
+- `writing/pre-registration/master_preregistration_pitch.html`
+- `writing/pre-registration/master_preregistration_pitch.pdf`
 
 ## Summary
 

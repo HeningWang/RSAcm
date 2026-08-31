@@ -101,13 +101,13 @@ The experimental design, held-out comparison gates, CSP visual system, thank-you
 
 The preserved original remains:
 
-- `writing/ConsensusMarker/master_preregistration_pitch.html`
-- `writing/ConsensusMarker/master_preregistration_pitch.pdf`
+- `writing/pre-registration/master_preregistration_pitch.html`
+- `writing/pre-registration/master_preregistration_pitch.pdf`
 
 The revision will be:
 
-- `writing/ConsensusMarker/master_preregistration_pitch_v2.html`
-- `writing/ConsensusMarker/master_preregistration_pitch_v2.pdf`
+- `writing/pre-registration/master_preregistration_pitch_v2.html`
+- `writing/pre-registration/master_preregistration_pitch_v2.pdf`
 
 Verification requires:
 

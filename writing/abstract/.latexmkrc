@@ -17,3 +17,8 @@ $pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
 # biber for biblatex (as used in this project).
 # latexmk 4.83 handles aux_dir paths for biber automatically.
 $bibtex_use = 2;
+
+# BibTeX runs from build/, so add the shared bibliography's absolute directory
+# to its search path while keeping the source path readable from this folder.
+use Cwd qw(abs_path);
+$ENV{'BIBINPUTS'} = abs_path('../pre-registration') . ':' . ($ENV{'BIBINPUTS'} // '');

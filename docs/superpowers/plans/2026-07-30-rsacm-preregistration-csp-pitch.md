@@ -12,13 +12,13 @@
 
 ## File map
 
-- Create `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Create `writing/pre-registration/master_preregistration_pitch.html`
   - self-contained deck source, styles, slide content, references, and navigation.
-- Create `writing/ConsensusMarker/master_preregistration_pitch.pdf`
+- Create `writing/pre-registration/master_preregistration_pitch.pdf`
   - synchronized print export generated from the HTML.
-- Reference `writing/ConsensusMarker/master_preregistration.tex`
+- Reference `writing/pre-registration/master_preregistration.tex`
   - source of registered theories, examples, experiments, formal model, and predictions.
-- Reference `writing/ConsensusMarker/references.bib`
+- Reference `writing/pre-registration/references.bib`
   - source of citation metadata.
 - Reference `docs/superpowers/specs/2026-07-30-rsacm-preregistration-csp-pitch-design.md`
   - approved deck architecture and QA contract.
@@ -27,7 +27,7 @@
 
 **Files:**
 
-- Create: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Create: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Add document metadata and CSP variables**
 
@@ -126,8 +126,8 @@ Assign visible numbers 1–13 to content slides only.
 Run:
 
 ```bash
-rg -c '<section class="slide' writing/ConsensusMarker/master_preregistration_pitch.html
-rg -o 'class="slide-num">[0-9]+' writing/ConsensusMarker/master_preregistration_pitch.html
+rg -c '<section class="slide' writing/pre-registration/master_preregistration_pitch.html
+rg -o 'class="slide-num">[0-9]+' writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected:
@@ -139,7 +139,7 @@ Expected:
 
 **Files:**
 
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Write the title and problem slides**
 
@@ -263,7 +263,7 @@ Transparency supplies an experimental anchor; it supplies no strength order.
 Run:
 
 ```bash
-rg -n 'Das ist ja mein Hund|Cedrick hat ja|Der Bericht ist|Viesel, 2015|Simons, 2025|Triesch-Herrmann' writing/ConsensusMarker/master_preregistration_pitch.html
+rg -n 'Das ist ja mein Hund|Cedrick hat ja|Der Bericht ist|Viesel, 2015|Simons, 2025|Triesch-Herrmann' writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected: every example and its cited source appears.
@@ -272,7 +272,7 @@ Expected: every example and its cited source appears.
 
 **Files:**
 
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Build the “A source question” section slide**
 
@@ -356,7 +356,7 @@ List the two competing predictions:
 Run:
 
 ```bash
-rg -n 'H-KNOW|H-NOALT|H-REL|H-HYBRID|F<sub>ja|Zeit ist ja bekanntlich' writing/ConsensusMarker/master_preregistration_pitch.html
+rg -n 'H-KNOW|H-NOALT|H-REL|H-HYBRID|F<sub>ja|Zeit ist ja bekanntlich' writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected: all candidate labels, feature definitions, and the composition example appear.
@@ -365,7 +365,7 @@ Expected: all candidate labels, feature definitions, and the composition example
 
 **Files:**
 
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Build the “A preregistered contest” section slide**
 
@@ -491,7 +491,7 @@ The contribution is a source diagnosis for common-ground effects.
 Run:
 
 ```bash
-rg -n 'speaker-only|public-disputed|C1|C2|C3|C4|participant-held-out|item-held-out|source diagnosis' writing/ConsensusMarker/master_preregistration_pitch.html
+rg -n 'speaker-only|public-disputed|C1|C2|C3|C4|participant-held-out|item-held-out|source diagnosis' writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected: all core cells, contrasts, evaluation schemes, and contribution language appear.
@@ -500,7 +500,7 @@ Expected: all core cells, contrasts, evaluation schemes, and contribution langua
 
 **Files:**
 
-- Modify: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Modify: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Add the thank-you slide**
 
@@ -567,7 +567,7 @@ navigation target.
 Run:
 
 ```bash
-rg 'TODO|Your Name|Placeholder|lorem|FIXME|TBD' writing/ConsensusMarker/master_preregistration_pitch.html
+rg 'TODO|Your Name|Placeholder|lorem|FIXME|TBD' writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected: no output.
@@ -579,8 +579,8 @@ author-year footer to have an appendix entry.
 
 **Files:**
 
-- Create: `writing/ConsensusMarker/master_preregistration_pitch.pdf`
-- Modify if required: `writing/ConsensusMarker/master_preregistration_pitch.html`
+- Create: `writing/pre-registration/master_preregistration_pitch.pdf`
+- Modify if required: `writing/pre-registration/master_preregistration_pitch.html`
 
 - [ ] **Step 1: Export the PDF**
 
@@ -588,7 +588,7 @@ Run:
 
 ```bash
 bash /Users/heningwang/.codex/skills/csp-html-presentation/scripts/refresh-pdfs.sh \
-  writing/ConsensusMarker/master_preregistration_pitch.html
+  writing/pre-registration/master_preregistration_pitch.html
 ```
 
 Expected: `Refreshing PDF: .../master_preregistration_pitch.pdf` and exit status 0.
@@ -598,8 +598,8 @@ Expected: `Refreshing PDF: .../master_preregistration_pitch.pdf` and exit status
 Run:
 
 ```bash
-pdfinfo writing/ConsensusMarker/master_preregistration_pitch.pdf
-pdftotext writing/ConsensusMarker/master_preregistration_pitch.pdf -
+pdfinfo writing/pre-registration/master_preregistration_pitch.pdf
+pdftotext writing/pre-registration/master_preregistration_pitch.pdf -
 ```
 
 Require:
@@ -649,7 +649,7 @@ Run:
 
 ```bash
 mkdir -p /private/tmp/rsacm-prereg-pitch-pages
-pdftoppm -png -r 96 writing/ConsensusMarker/master_preregistration_pitch.pdf \
+pdftoppm -png -r 96 writing/pre-registration/master_preregistration_pitch.pdf \
   /private/tmp/rsacm-prereg-pitch-pages/slide
 magick montage /private/tmp/rsacm-prereg-pitch-pages/slide-*.png \
   -thumbnail 320x180 -tile 4x -geometry +8+8 -background white \
@@ -666,8 +666,8 @@ Run:
 
 ```bash
 git diff --check -- \
-  writing/ConsensusMarker/master_preregistration_pitch.html \
-  writing/ConsensusMarker/master_preregistration_pitch.pdf
+  writing/pre-registration/master_preregistration_pitch.html \
+  writing/pre-registration/master_preregistration_pitch.pdf
 git status --short
 ```
 
@@ -683,8 +683,8 @@ Stage only:
 
 ```bash
 git add \
-  writing/ConsensusMarker/master_preregistration_pitch.html \
-  writing/ConsensusMarker/master_preregistration_pitch.pdf \
+  writing/pre-registration/master_preregistration_pitch.html \
+  writing/pre-registration/master_preregistration_pitch.pdf \
   docs/superpowers/plans/2026-07-30-rsacm-preregistration-csp-pitch.md
 git commit -m "feat: add RSAcm preregistration CSP pitch"
 ```
