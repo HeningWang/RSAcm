@@ -227,11 +227,69 @@ RSA soft-threshold summary:
 - `threshold_bekanntlich = -0.002`, 95% CI [$-0.175$, $0.520$]
 - `sigma = 0.410`, 95% CI [$0.190$, $0.902$]
 
-Interpretation:
+Original in-sample interpretation (qualified by the 2026-10-16 follow-up below):
 - thresholds are ordered
 - boundaries are soft rather than hard
 - stronger markers incur nonzero costs
 - the fitted utility landscape is consistent with weakest-sufficient behavior
+
+The follow-up qualifies these earlier statements: positive costs and threshold order are imposed by the parameterization; the noise parameter is scale-confounded; the lowest boundary remains weakly identified after simplification. These fitted properties alone do not establish the corresponding cognitive mechanisms.
+
+## Topic-held-out simplification and parameter identification (2026-10-16)
+
+Removing marker costs and shared threshold noise together preserves a small predictive advantage over the specified ordinal MAP baselines. The resulting seven-parameter model retains the utility interaction, but the production choices provide weak information about some parameter combinations, especially the lowest threshold.
+
+### Leave-one-topic-out comparison
+
+Each fold withheld all 80 critical choices from one topic and fitted on the 560 choices from the other seven topics. The eight folds cover the same 640 critical choices. Independent propositional norming values remained available for the held-out topic. All remaining model parameters were estimated within each training fold; the original priors, bounds, fixed `lambda = 6`, and 20 initialization vectors were retained. Both marker costs and `sigma` were fixed exactly to zero, and their coordinates and priors were removed. The utility interaction remained free. Finite-lambda boundary smoothing remains present when `sigma = 0`.
+
+The ordinary cumulative-probit comparators used additive or full-interaction predictors, with Normal(0, 1.5) priors on slopes and ordered natural-scale thresholds. Propositional controversy was standardized using training topics only. All compared models were population-level fits without participant random effects. These follow-up MAP comparisons are separate from the primary Bayesian mixed-model analyses above.
+
+| Model | Held-out log loss | Summed log predictive density | Brier score | Ranked probability score |
+|---|---:|---:|---:|---:|
+| Full utility-threshold model | 1.075551 | -688.3527 | 0.652446 | 0.425776 |
+| No marker costs or threshold noise | 1.076919 | -689.2279 | 0.653427 | 0.426658 |
+| Ordinal additive MAP | 1.080601 | -691.5846 | 0.655325 | 0.429208 |
+| Ordinal interactions MAP | 1.081334 | -692.0536 | 0.655235 | 0.429267 |
+
+Lower log loss, Brier score and ranked probability score indicate better prediction; higher log predictive density indicates better prediction. The simplified model improves average log loss over additive ordinal MAP by 0.003682 nats per response and over interaction ordinal MAP by 0.004415, with respective topic wins of 6/8 and 5/8. Its summed log-density gains are 2.36 and 2.83 nats. Relative to the full utility-threshold model, its log loss increases by 0.001368, corresponding to a total log-density loss of 0.88 nats; it improves prediction in 2/8 topics. The predictive differences are small.
+
+Earlier single-component ablations gave log losses of 1.074296 without marker costs, 1.077721 without threshold noise, and 1.076841 without the utility interaction. These are conditional drop-one effects after refitting the remaining parameters. They do not provide an additive decomposition of the model's advantage over ordinal regression.
+
+### Parameter identification
+
+The full model's shared threshold-noise parameter is confounded with the common utility/threshold scale in the implemented likelihood. With `C = sqrt(pi/8)`, define
+
+$$
+a = \frac{1}{\sqrt{1+(\lambda\sigma C)^2}}.
+$$
+
+Setting `sigma = 0` and multiplying all utility weights and thresholds by `a` leaves the choice probabilities unchanged. A numerical check over 2121 perceived-controversy/goal settings gave a maximum probability discrepancy of $3.33\times10^{-16}$. Priors and hard parameter bounds can change MAP predictions under this transformation. Thus, the noise ablation's score difference cannot independently identify a psychological noise mechanism.
+
+Fixing both `sigma = 0` and `lambda = 6` removes this scale ambiguity from the simplified model. Its seven-coordinate probability Jacobian has numerical rank seven in all training folds and at a prior-centered parameter vector on a broader hypothetical design. This supplies local evidence against an exact redundant direction at those points; global structural identification remains unestablished.
+
+Practical identification remains weak. In coordinates standardized by prior SDs, the training-design Jacobian condition numbers range from $1.68\times10^4$ to $3.79\times10^4$. The smallest eigenvalues of the expected likelihood Fisher information range from $2.68\times10^{-6}$ to $1.29\times10^{-5}$; each fold has at least two directions below the unit curvature contributed by the independent Normal priors in these coordinates. These are likelihood-information diagnostics, rather than posterior Hessian estimates.
+
+The weakest direction mainly changes the lowest threshold and its gap to the second threshold. Moving the lowest threshold down by 0.5 while holding the other physical thresholds and weights fixed changes any training-input choice probability by at most 0.000112. The corresponding changes in total training log likelihood range from -0.000453 to +0.002192, with all shifted parameter vectors inside the original bounds. This sensitivity check shows that the observed choices provide little information about the lowest boundary. Stable MAP estimates can therefore reflect prior and boundary constraints along weak directions.
+
+### Interpretation and reproducibility
+
+The simplified utility-threshold model retains a small descriptive topic-held-out advantage over the ordinary ordinal MAP baselines. Precise psychological interpretations of all seven parameters remain unsupported, especially for the lowest threshold. The positive cost parameterization, shared-noise estimate and in-sample threshold ordering in the original fit do not independently establish that costs or threshold noise are required by the data, or that speakers implement a weakest-sufficient algorithm.
+
+This is retrospective validation of an author-requested simplification following earlier ablations. Model development had already used these topics, and the participants overlap across training and test topics. Scores use point-estimate predictive probabilities. The comparison therefore provides a diagnostic of the current model family within these materials; it does not establish a general model ranking or a cognitive mechanism.
+
+All 160 simplified-model optimization starts converged. Fixed-zero components, disjoint topic folds, complete held-out coverage, probability normalization and numerical derivative stability were checked. The full and ordinal results were reused after verifying unchanged input fingerprints. No stochastic inference was rerun.
+
+Evidence and reproduction:
+
+- [Detailed results and limitations](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_results.md)
+- [Pooled comparison data](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_comparison.csv)
+- [Topic-paired differences](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_paired_differences.csv)
+- [Identification diagnostics](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_identifiability.csv)
+- [Lowest-threshold sensitivity](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_theta1_sensitivity.csv)
+- [Analysis specification](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_specification.md)
+- [Reproduction script](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_loto.R)
+- [Comparison figure](/Users/heningwang/Documents/GitHub/Dissertation/subprojects/sub4-rsacm/drafts/goal-prediction-comparison/production_simplified_comparison.pdf)
 
 ## Final write-up
 
@@ -241,4 +299,4 @@ Posterior pairwise comparisons clarified this interaction on the prediction scal
 
 A stricter Bayesian sensitivity model with topic random intercepts and by-participant random slopes for pragmatic controversy and goal strength preserved this qualitative pattern. In that model, the interaction remained negative, `pc_prag_c:g_c = -0.360`, 95% CrI [$-0.717$, $0.000$], with $P(<0)=0.975$, suggesting that the attenuation effect is robust as a directional pattern even under a more conservative random-effects structure. Frequentist cumulative-link mixed models converged on the same overall conclusions: propositional controversy negatively predicted marker strength, goal strength positively predicted marker strength, and the `pc_prag × g` interaction was suggestive but not definitive.
 
-Finally, the noisy-threshold RSA analysis recovered ordered marker thresholds and nonzero marker costs, supporting the interpretation that the three markers occupy partially overlapping regions on a latent utility scale and are chosen under a weakest-sufficient trade-off. Overall, the production data show that stronger consensus markers are favored in lower-controversy contexts and under stronger speaker goals, while pragmatic controversy dampens the influence of speaker goal on marker choice.
+Finally, the complementary utility-threshold analysis provides a structured description of marker choice, with a small descriptive advantage over ordinary ordinal MAP regression in retrospective topic-held-out prediction. Removing marker costs and shared threshold noise preserves most of this predictive performance. Parameter diagnostics show that shared noise is scale-confounded in the full model and that the lowest threshold remains weakly constrained in the simplified model. These results limit psychological interpretations of the fitted costs, noise and threshold locations. Overall, the production data support effects of propositional controversy and speaker goal on marker choice, together with directional evidence that pragmatic controversy attenuates the goal effect.
