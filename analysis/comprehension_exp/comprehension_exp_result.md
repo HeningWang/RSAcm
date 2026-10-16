@@ -371,11 +371,57 @@ The categorical model reveals that `ja` drives the strongest adoption effect, wh
 
 Interpretation: `bekanntlich` may trigger pragmatic reactance — listeners infer strong speaker intent but resist adopting the action when the claim is presented as beyond dispute.
 
+The leave-one-topic-out check below shows that the overall `bekanntlich` < `ja` adoption difference is robust, but its localisation to low pragmatic controversy is not.
+
+### Leave-one-topic-out robustness of the bekanntlich vs ja contrast
+
+Scripts:
+
+- [analysis/comprehension_exp/12_marker_contrast_loto.R](analysis/comprehension_exp/12_marker_contrast_loto.R)
+- [analysis/comprehension_exp/12b_adoption_topic_fe_check.R](analysis/comprehension_exp/12b_adoption_topic_fe_check.R)
+
+Motivation: in this design each topic × pc_prag combination is a single stimulus text. `ja` and `bekanntlich` meet in the same topic and pc_prag cell in only three topics (digitalisierung, klimawandel, sport). The one cell with extreme adoption (klimawandel, low pc_prag, `bekanntlich`, mean 29.9, $n = 18$) could therefore drive the contrast.
+
+Procedure:
+
+- The categorical beta model from 08 (same priors, likelihood and random effects) is refitted on the full data and with each topic dropped in turn.
+- Contrasts are population-level posterior expected values ($pc_{prop,c} = 0$) on the 0-100 scale, as in 09.
+- Two sensitivity variants are reported:
+  - adding an item random intercept `(1 | topic:pc_prag)`;
+  - replacing the topic random intercept by topic fixed effects, so that the contrast is identified within topics only (full data and without klimawandel).
+- All fits have $\hat R \le 1.006$, with at most 5 divergent transitions per fit.
+
+Adoption, `bekanntlich` − `ja`, main specification, from [analysis/comprehension_exp/data/marker_contrast_loto.csv](analysis/comprehension_exp/data/marker_contrast_loto.csv):
+
+| Dropped topic | low pc_prag | high pc_prag | averaged over pc_prag |
+|---|---|---|---|
+| none (full data) | $-8.8$ [$-16.2$, $-1.1$] | $-2.9$ [$-10.9$, $5.1$] | $-5.8$ [$-10.9$, $-0.9$] |
+| klimawandel | $+1.6$ [$-7.6$, $11.2$] | $-10.3$ [$-18.9$, $-1.5$] | $-4.3$ [$-10.2$, $1.7$] |
+| range over the other 7 folds | $-14.7$ to $-8.4$ | $-3.4$ to $+2.2$ | $-6.2$ to $-5.1$ |
+
+Results:
+
+- The averaged difference is robust: `bekanntlich` is below `ja` in all 8 folds (about 4-6 points, $P(<0) \ge 0.92$). The 95% CrI excludes 0 in 5 of 8 folds under the main specification.
+- The localisation to low pragmatic controversy is not robust. Dropping klimawandel flips the low-pc_prag contrast to $+1.6$ and moves the difference to high pc_prag ($-10.3$). The two klimawandel cells point in opposite directions: low pc_prag `ja` 60.5 vs `bekanntlich` 29.9, high pc_prag `ja` 39.1 vs `bekanntlich` 51.7.
+- Item random intercepts leave the estimates practically unchanged (full data: low $-8.9$, averaged $-5.8$).
+- Topic fixed effects give the same picture ([analysis/comprehension_exp/data/adoption_topic_fe_check.csv](analysis/comprehension_exp/data/adoption_topic_fe_check.csv)): full data averaged $-5.7$ [$-10.5$, $-0.9$]; without klimawandel low $+2.9$, high $-11.3$, averaged $-4.2$ [$-10.1$, $1.8$].
+- For inferred goal strength, `bekanntlich` − `ja` stays near zero in every fold (averaged $-1.9$ to $+0.8$, never credible), while both markers stay about 7-13 points above `soviel ich weiß`.
+
+Conclusion:
+
+- The goal/adoption dissociation itself holds: the two markers signal equally strong speaker goals, but `bekanntlich` yields about 5 points less adoption than `ja`.
+- Any claim that ties the dissociation to a particular pragmatic-controversy level is not supported. This includes the low-pc_prag `bek_vs_ja_low` contrast and the "ja credibility discount" interaction, which depend on a single topic.
+- The participant random effects matter for this conclusion. A topic fixed-effects OLS on raw ratings without participant effects gives a much smaller difference (about 3 points), because each participant contributes trials from several topics.
+
+Figure: [analysis/comprehension_exp/plots/fig12_marker_contrast_loto.png](analysis/comprehension_exp/plots/fig12_marker_contrast_loto.png)
+
 ## Paper-ready summary
 
 The primary analysis uses the preregistered ZOIB model with ordinal-linear marker strength (scripts 05–06). The improved categorical beta analysis (scripts 08–09) serves as a supplementary analysis that addresses two limitations: the equal-spacing assumption and ZOIB overparameterisation.
 
 The central confirmatory result is that both `ja` and `bekanntlich` reliably increase inferred speaker goal strength relative to `soviel ich weiß` (H4). The categorical model further reveals a non-monotonic adoption pattern (H5): `ja` drives the strongest adoption boost, while `bekanntlich` does not reliably exceed `soviel ich weiß` on adoption. This dissociation between goal inference and action uptake suggests that consensus markers function primarily as epistemic signals, and that `bekanntlich` may trigger pragmatic reactance. High pragmatic controversy reliably reduces adoption across markers (H6 partial), and the ja-specific adoption advantage is attenuated under high pragmatic controversy (P(<0)=0.92), providing marginally credible evidence for credibility discounting.
+
+Caveat from the leave-one-topic-out check: the overall `bekanntlich` < `ja` adoption difference (about 5 points) is robust to dropping any topic, but its concentration under low pragmatic controversy, and hence the credibility-discounting interaction, depends on the single topic klimawandel. Paper claims should be restricted to the main dissociation.
 
 ## Key files
 
@@ -400,6 +446,9 @@ Key outputs:
 - [analysis/comprehension_exp/data/rsa_loto_summary.csv](analysis/comprehension_exp/data/rsa_loto_summary.csv)
 - [analysis/comprehension_exp/data/rsa_loto_fold_metrics.csv](analysis/comprehension_exp/data/rsa_loto_fold_metrics.csv)
 - [analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png](analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png)
+- [analysis/comprehension_exp/data/marker_contrast_loto.csv](analysis/comprehension_exp/data/marker_contrast_loto.csv)
+- [analysis/comprehension_exp/data/adoption_topic_fe_check.csv](analysis/comprehension_exp/data/adoption_topic_fe_check.csv)
+- [analysis/comprehension_exp/plots/fig12_marker_contrast_loto.png](analysis/comprehension_exp/plots/fig12_marker_contrast_loto.png)
 - [analysis/comprehension_exp/data/brms_goal_cat_beta_fixef.csv](analysis/comprehension_exp/data/brms_goal_cat_beta_fixef.csv)
 - [analysis/comprehension_exp/data/brms_adoption_cat_beta_fixef.csv](analysis/comprehension_exp/data/brms_adoption_cat_beta_fixef.csv)
 - [analysis/comprehension_exp/data/cat_beta_posterior_contrasts.csv](analysis/comprehension_exp/data/cat_beta_posterior_contrasts.csv)
