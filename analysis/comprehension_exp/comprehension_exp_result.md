@@ -246,6 +246,8 @@ Fit improvement:
 
 This suggests that the production-fitted RSA transfer was indeed overweighting propositional controversy in comprehension, and that listeners treat markers, especially `ja`, with extra marker-specific structure beyond the original transported latent-goal model.
 
+Note that these are in-sample fits, and the in-sample RSA slope in the enhanced goal model is negative ($-1.20$). The leave-one-topic-out comparison below shows that the RSA term in the enhanced model does not improve out-of-topic prediction over the marker offsets alone.
+
 Condition-level summaries from [analysis/comprehension_exp/data/comprehension_rsa_listener_condition_summary.csv](analysis/comprehension_exp/data/comprehension_rsa_listener_condition_summary.csv):
 
 - low pragmatic controversy, `soviel ich weiß`:
@@ -266,6 +268,59 @@ Condition-level summaries from [analysis/comprehension_exp/data/comprehension_rs
 - high pragmatic controversy, `bekanntlich`:
   - observed goal = 71.0, RSA goal = 52.4
   - observed adoption = 51.8, RSA adoption = 56.4
+
+### Leave-one-topic-out comparison
+
+Script:
+
+- [analysis/comprehension_exp/11_rsa_loto_comparison.R](analysis/comprehension_exp/11_rsa_loto_comparison.R)
+
+Question: does the Bayesian inversion $E[g \mid u, pc]$ improve predictions for an unseen topic beyond what plain marker and controversy regressors already provide?
+
+Design:
+
+- 32 cells (8 topics × 4 conditions), 8 folds; in each fold, all comprehension-side parameters (including `k_pc_prop`) are fitted on 7 topics and evaluated on the held-out topic
+- the production RSA parameters stay fixed
+- loss is the $n$-weighted squared error on cell means; pooled held-out RMSE is reported on the 0-100 scale
+- `marker_only` is the enhanced goal model with the RSA term removed, so the comparison `enhanced` vs `marker_only` isolates the contribution of the inversion
+
+Inferred goal strength, from [analysis/comprehension_exp/data/rsa_loto_summary.csv](analysis/comprehension_exp/data/rsa_loto_summary.csv):
+
+| Model | Comp. params | LOTO RMSE | In-sample RMSE | LOTO $R^2$ vs intercept |
+|---|---|---|---|---|
+| marker only ($a$ + `ja` + `bekanntlich`) | 3 | **4.49** | 4.10 | 0.65 |
+| linear additive (marker + pc_prag + pc_prop) | 5 | 4.82 | 4.01 | 0.60 |
+| enhanced ($k$, $a + b \cdot$ RSA$_k$ + marker offsets) | 5 | 4.87 | 4.03 | 0.59 |
+| linear full (marker × pc_prag + pc_prop) | 7 | 5.05 | 3.77 | 0.56 |
+| calibrated ($a + b \cdot$ RSA) | 2 | 7.34 | 6.76 | 0.07 |
+| intercept only | 1 | 7.63 | 7.23 | 0 |
+| production only ($100 \cdot E[g \mid u, pc]$) | 0 | 20.26 | 20.26 | $-6.06$ |
+
+Adoption likelihood:
+
+| Model | LOTO RMSE | In-sample RMSE |
+|---|---|---|
+| intercept only | **8.53** | 8.10 |
+| base link (preregistered $\eta$ link) | 9.02 | 7.54 |
+| linear additive | 9.03 | 7.42 |
+| linear full | 9.74 | 7.41 |
+| enhanced | 9.98 | 7.47 |
+
+Results:
+
+- the best goal model for new topics contains no RSA term: the enhanced model is worse than `marker_only` on 6 of 8 held-out topics
+- the fold-wise RSA slope in the enhanced goal model is negative in 7 of 8 folds (range $-2.36$ to $-0.65$; only `lokalkauf` gives $+0.64$; [analysis/comprehension_exp/data/rsa_loto_enhanced_fold_parameters.csv](analysis/comprehension_exp/data/rsa_loto_enhanced_fold_parameters.csv)), so the term absorbs topic-level noise rather than carrying the predicted inference
+- the calibrated RSA goal barely beats a constant ($R^2 = 0.07$): the RSA posterior means are too compressed across markers (about 47-53) relative to the observed ratings (about 59-75)
+- for adoption, no model transfers to a new topic better than the training mean; `klimawandel` alone yields held-out RMSE of 15-20 for every model
+
+Notes:
+
+- `k_pc_prop` is weakly identified: across $k \in [0.36, 0.56]$ the goal SSE changes by about 0.2%, and $k$ is set almost entirely by the ill-conditioned adoption link ($\eta_{pc}$ and $\eta_{int}$ trade off). The LOTO script therefore searches $k$ on a log grid with a Brent refinement instead of the 1-D BFGS used in `07_rsa_listener_fit.R`. The full-data refit reproduces the goal RMSE of 4.03 with $k = 0.37$ (07: $k = 0.47$); fold-wise $k$ ranges from 0.35 to 0.58.
+- the production RSA parameters were fitted on data that include the same 8 topics, which favours the RSA models; the null result for the inversion is therefore conservative
+- with 8 folds, per-topic differences are too few for a formal test. The safe claim is that the RSA term gives no held-out advantage and that its sign is unstable, not that it is demonstrably harmful
+- in this design, the RSA goal prediction is almost entirely determined by the marker. Once marker offsets are included, the inversion only contributes a small modulation by $pc$, and that modulation does not generalise. This is consistent with the absent `pc_prag` effect on goal strength in the confirmatory ZOIB model
+
+Figure: [analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png](analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png) (held-out RMSE per topic and model; red diamonds are fold means).
 
 ## Improved analysis: categorical beta model
 
@@ -342,6 +397,9 @@ Key outputs:
 - [analysis/comprehension_exp/plots/fig6_zoib_sensitivity_coefficients.png](analysis/comprehension_exp/plots/fig6_zoib_sensitivity_coefficients.png)
 - [analysis/comprehension_exp/plots/fig6_rsa_listener_predictions.png](analysis/comprehension_exp/plots/fig6_rsa_listener_predictions.png)
 - [analysis/comprehension_exp/plots/fig7_rsa_base_vs_enhanced.png](analysis/comprehension_exp/plots/fig7_rsa_base_vs_enhanced.png)
+- [analysis/comprehension_exp/data/rsa_loto_summary.csv](analysis/comprehension_exp/data/rsa_loto_summary.csv)
+- [analysis/comprehension_exp/data/rsa_loto_fold_metrics.csv](analysis/comprehension_exp/data/rsa_loto_fold_metrics.csv)
+- [analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png](analysis/comprehension_exp/plots/fig11_rsa_loto_comparison.png)
 - [analysis/comprehension_exp/data/brms_goal_cat_beta_fixef.csv](analysis/comprehension_exp/data/brms_goal_cat_beta_fixef.csv)
 - [analysis/comprehension_exp/data/brms_adoption_cat_beta_fixef.csv](analysis/comprehension_exp/data/brms_adoption_cat_beta_fixef.csv)
 - [analysis/comprehension_exp/data/cat_beta_posterior_contrasts.csv](analysis/comprehension_exp/data/cat_beta_posterior_contrasts.csv)
