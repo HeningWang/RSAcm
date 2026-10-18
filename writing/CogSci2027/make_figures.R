@@ -7,7 +7,9 @@
 #
 # Outputs (writing/CogSci2027/):
 #   figures/fig_heldout.pdf        Figure 1, full width
-#   tables/tab_production.tex      Table 2: production effects, observed vs predicted
+#   tables/tab_production.tex      production effects, observed vs predicted
+#   tables/tab_ablation.tex        reasoning ablations; needs results/ablation/samples.csv.gz
+#                                  (git-ignored; regenerate with run_ablation.py, about 20 s)
 #
 # Run from the repository root:  Rscript writing/CogSci2027/make_figures.R
 
@@ -19,7 +21,8 @@ library(aida)
 OUT_DIR <- file.path("writing", "CogSci2027")
 RESULTS <- file.path("modeling", "cg_rsa_prototype", "results")
 stopifnot(file.exists(file.path(RESULTS, "protocol", "heldout.csv")),
-          file.exists(file.path(RESULTS, "q1", "production_predictions.csv")))
+          file.exists(file.path(RESULTS, "q1", "production_predictions.csv")),
+          file.exists(file.path(RESULTS, "ablation", "samples.csv.gz")))
 
 CSP_colors <- c("#7581B3", "#99C2C2", "#C65353", "#E2BA78", "#5C7457", "#575463",
                 "#B0B7D4", "#66A3A3", "#DB9494", "#D49735", "#9BB096", "#D4D3D9",
@@ -99,3 +102,53 @@ writeLines(c(
 ), file.path(OUT_DIR, "tables", "tab_production.tex"))
 
 print(effects |> mutate(across(where(is.numeric), ~ round(.x, 3))))
+
+# ── Table: reasoning ablations (share of all 400 draws) ─────────────────
+# "--": the ablated model draws no such inference (statistic constant across draws);
+# "=": a speaker-side phenomenon, unaffected by replacing the listener.
+TOL <- 1e-9
+abl <- read.csv(file.path(RESULTS, "ablation", "samples.csv.gz"))
+share <- function(d, col, f = function(x) x == "True" | x == TRUE) mean(f(d[[col]]))
+constant <- function(d, cols) all(sapply(cols, function(c) sd(d[[c]]) < TOL))
+ablation_rows <- list(
+  list("D1 adoption: \\ja $>$ \\bek", "D1_own_comprehension.belief_ja_minus_bek", "gt", "L"),
+  list("D1 goal: \\ja $\\approx$ \\bek", "D1_own_comprehension.goal_ja_minus_bek", "abs", "L"),
+  list("H9 goal: \\sviw lowest", "H9_sviw_goal.goal_margin", "met:H9_sviw_goal", "L"),
+  list("D2 presupposition, new content", "D2_thoma.interaction", "met:D2_thoma", "L"),
+  list("D3 detection, by reliability", "D3_giunta.gap_shrinks", "met:D3_giunta", "L"),
+  list("D4 accountability", c("D4_mazzarella.trust_presup_minus_bare", "D4_mazzarella.implicate_advantage"), "met:D4_mazzarella", "L"),
+  list("H3 rejection of \\ja", "H3_rejection_target.ja_claim_doubt", "met:H3_rejection_target", "L"),
+  list("N2 denial of \\bek", "N2_bek_deniable.bek_claim_doubt", "met:N2_bek_deniable", "L"),
+  list("H7 consensus messaging", "H7_consensus_messaging.consensus_shift", "met:H7_consensus_messaging", "L"),
+  list("H8 production", "H8_production.goal_effect", "met:H8_production", "S"),
+  list("H5 bare redundancy", "H5_bare_redundancy.bare_shared_minus_new", "met:H5_bare_redundancy", "S"),
+  list("H1 wh-answers", "H1_wh_answer.ja_answer", "met:H1_wh_answer", "S"),
+  list("H4 supporting units", "H4_supporting_unit.ja_evidence", "met:H4_supporting_unit", "S"),
+  list("H2 perceivable content", "H2_perceivable_vs_news.ja_perceivable", "met:H2_perceivable_vs_news", "S"),
+  list("H6 manipulative use", "H6_manipulative_use.ja_excess", "met:H6_manipulative_use", "S")
+)
+cell <- function(variant, row) {
+  d <- abl[abl$variant == variant, ]
+  if (variant == "literal_listener" && row[[4]] == "S") return("=")
+  if (variant != "full" && constant(d, row[[2]])) return("--")
+  rule <- row[[3]]
+  value <- if (rule == "gt") mean(d[[row[[2]]]] > TOL)
+           else if (rule == "abs") mean(abs(d[[row[[2]]]]) < 0.05)
+           else share(d, paste0(sub("met:", "", rule), ".met"))
+  sprintf("%.0f", 100 * value)
+}
+ablation_lines <- vapply(ablation_rows, function(row)
+  sprintf("%s & %s & %s & %s \\\\", row[[1]], cell("full", row), cell("literal_speaker", row),
+          cell("literal_listener", row)), character(1))
+writeLines(c(
+  "\\begin{tabular}{lrrr}",
+  "\\toprule",
+  " & Full & Literal & Literal \\\\",
+  " & model & speaker & listener \\\\",
+  "\\midrule",
+  ablation_lines[1:9],
+  "\\midrule",
+  ablation_lines[10:15],
+  "\\bottomrule",
+  "\\end{tabular}"
+), file.path(OUT_DIR, "tables", "tab_ablation.tex"))

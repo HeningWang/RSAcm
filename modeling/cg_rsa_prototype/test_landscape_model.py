@@ -79,3 +79,36 @@ def test_v2_equals_v1_on_ja_paradigms():
     d1 = ph.d1_own_comprehension(m.Params())
     assert d1["goal_ja_minus_bek"] == pytest.approx(-0.026, abs=1e-3)
     assert d1["belief_ja_minus_bek"] == pytest.approx(0.116, abs=1e-3)
+
+
+# ── Reasoning ablations (literal speaker, literal listener) ─────────────────
+
+
+@pytest.mark.parametrize("variant", m.ABLATIONS)
+def test_ablation_posterior_quantities_are_probabilities(variant):
+    out = m.posterior(m.Params(variant=variant), hearer_knew=0)
+    for name in ("belief_p", "trust", "goal", "consensus", "strong_lexicon", "weak_evidence"):
+        assert np.all((out[name] >= -1e-9) & (out[name] <= 1 + 1e-9)), name
+
+
+def test_literal_speaker_ignores_goal_and_stays_truthful():
+    s = m.speaker(m.Params(variant="literal_speaker"), "strong", hearer_belief=0.9)
+    np.testing.assert_allclose(s[..., 0, :], s[..., -1, :])  # same choice for every goal weight
+    unlikely = m.speaker(m.Params(variant="literal_speaker"), "strong", hearer_belief=0.1)
+    honest = (1, slice(None), slice(None), 1, 0, m.JA)  # b = 1, honest, beta = 0
+    assert np.all(s[honest] > unlikely[honest])  # strong ja tracks the belief that the hearer knows p
+
+
+def test_literal_listener_returns_l0_and_prior_speaker_latents():
+    params = m.Params(variant="literal_listener")
+    post = m.posterior(params)
+    lex = m._lexicon_prior(params)
+    l0 = sum(w * m.literal_listener(params, name) for w, name in zip(lex, m.LEXICA))
+    np.testing.assert_allclose(post["belief_p"][list(m.JA_ALTERNATIVES[1:])], l0[list(m.JA_ALTERNATIVES[1:]), 1].sum(axis=(1, 2, 3)))
+    np.testing.assert_allclose(post["trust"][list(m.JA_ALTERNATIVES)], params.reliability)
+    np.testing.assert_allclose(post["goal"][list(m.JA_ALTERNATIVES)], m.BETA_GRID.mean())
+
+
+def test_ablations_leave_frozen_variants_unchanged():
+    assert set(m.ABLATIONS).isdisjoint(m.VARIANTS)
+    assert m.VARIANTS == ("full", "no_self_sampling", "no_reliability", "ja_weak_only", "ja_strong_only")

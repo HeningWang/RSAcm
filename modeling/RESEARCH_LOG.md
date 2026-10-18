@@ -165,3 +165,17 @@ Figure: `results/protocol/fig_heldout_overview.png` (D1-consistent region). Tabl
   - weak only: *ja* > bare (75% positive).
   - This decides whether the weak reading of *ja* is needed; test it in CogSci design A.
 - **Freeze:** v2 is frozen at commit `7aeb1cca`.
+
+## Reasoning ablations and tie correction (2026-10-18)
+
+- **Ablations** (`run_ablation.py`, `results/ablation/`; same 400 draws as the protocol). Two variants were added after the v2 freeze; the frozen variants are unchanged:
+  - `literal_speaker`: true utterances at least cost, with no informativeness or goal term;
+  - `literal_listener`: the listener is L0 (fallible testimony) and draws no inference about the speaker's type, goal or reading.
+- **Result: a division of labour.**
+  - **Literal consequences of the lexical entries:** H5, H1, H4 and H2 hold for a literal speaker (100%). H3, N2 and H7 hold for a literal listener (90–100%). D2 (Thoma) holds at L0 in 99% of draws (full model: 54%).
+  - **Needs reasoning:** goal inference (D1 goal, H9) and production (H8) need a goal-directed speaker. D3 and D4 need inference about reliability. The D1 persuasion asymmetry needs listener inference about honesty: a literal listener gives 57% of draws, median +.003 (full model +.113). It does not need a goal-directed speaker: with a literal speaker it holds in 100% of draws.
+- **Tie correction.** The sign criteria in `phenomena.py` now use a tolerance (`TOL = 1e-9`). Before, float noise around exactly-zero differences counted as passes. This changed three frozen-variant numbers; full and strong-only are unchanged:
+  - no_self_sampling: D2 41% → 0%, so its D1–D4 region goes from 45 to 0. Self-sampling is necessary for D2.
+  - no_reliability: D4 27% → 0% (its region was already empty because of D3).
+  - ja_weak_only: H4 in the D1–D4 region 71% → 51%.
+- **Paper:** the CogSci draft has a new "What pragmatic reasoning adds" section, and the title now names common ground management.

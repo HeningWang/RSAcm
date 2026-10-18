@@ -47,6 +47,11 @@ C_GRID = np.linspace(0.05, 0.95, 10)
 BETA_GRID = np.linspace(0.0, 1.0, 5)
 LEXICA: tuple[str, ...] = ("weak", "strong")
 VARIANTS: tuple[str, ...] = ("full", "no_self_sampling", "no_reliability", "ja_weak_only", "ja_strong_only")
+# Reasoning ablations (added after the v2 freeze; frozen variants are unchanged):
+#   literal_speaker   the speaker says true things at least cost, with no informativeness or goal term
+#   literal_listener  the listener updates on the utterance as fallible testimony (L0) and draws
+#                     no inference about the speaker's type, goal or reading of ja
+ABLATIONS: tuple[str, ...] = ("literal_speaker", "literal_listener")
 LOG_FLOOR = np.log(1e-12)
 WEAK, STRONG = 0, 1  # evidence index
 
@@ -79,8 +84,8 @@ class Params:
 
 
 def _check_variant(params: Params) -> None:
-    if params.variant not in VARIANTS:
-        raise ValueError(f"variant must be one of {VARIANTS}, got {params.variant!r}")
+    if params.variant not in VARIANTS + ABLATIONS:
+        raise ValueError(f"variant must be one of {VARIANTS + ABLATIONS}, got {params.variant!r}")
 
 
 def consensus_prior(params: Params) -> np.ndarray:
@@ -127,8 +132,8 @@ def conjuncts(params: Params, lexicon: str) -> list[list[tuple[str, np.ndarray]]
     ]
 
 
-def literal_listener(params: Params, lexicon: str, known_consensus: int | None = None) -> np.ndarray:
-    """L0(p, c, h, e | u), shape (U, 2, C, 2, 2)."""
+def _soft_truth(params: Params, lexicon: str) -> np.ndarray:
+    """Fallible-testimony factor of each utterance over (p, c, h, e), shape (U, 2, C, 2, 2)."""
     g = _grids()
     rho_p = np.where(g["weak_evidence"], params.rho_weak, params.rho_strong)
     soft = []
@@ -138,9 +143,19 @@ def literal_listener(params: Params, lexicon: str, known_consensus: int | None =
             rho = rho_p if kind == "p" else params.rho_strong
             factor = factor * (rho * truth + (1.0 - rho))
         soft.append(factor)
-    joint = np.stack(soft) * world_prior(params, known_consensus)[None]
-    totals = joint.sum(axis=(1, 2, 3, 4), keepdims=True)
-    return joint / np.where(totals > 0, totals, 1.0)
+    return np.stack(soft)
+
+
+def _literal_likelihood(params: Params, lexicon: str, known_consensus: int | None = None) -> np.ndarray:
+    """Factor f_u(w) / Z_u with Z_u = sum_w P(w) f_u(w), so that P(w) times it is L0(w | u)."""
+    soft = _soft_truth(params, lexicon)
+    totals = (soft * world_prior(params, known_consensus)[None]).sum(axis=(1, 2, 3, 4), keepdims=True)
+    return soft / np.where(totals > 0, totals, 1.0)
+
+
+def literal_listener(params: Params, lexicon: str, known_consensus: int | None = None) -> np.ndarray:
+    """L0(p, c, h, e | u), shape (U, 2, C, 2, 2)."""
+    return _literal_likelihood(params, lexicon, known_consensus) * world_prior(params, known_consensus)[None]
 
 
 def truth_table(params: Params, lexicon: str) -> np.ndarray:
@@ -177,9 +192,11 @@ def speaker(params: Params, lexicon: str, hearer_belief: float | None = None,
     h_given = np.stack([1.0 - h_prob, h_prob])  # (h, C)
     sincerity = np.einsum("upche,hc->upce", truth, h_given)  # (U, b, C, e)
 
+    pragmatic = 0.0 if params.variant == "literal_speaker" else 1.0
     out = np.zeros((2, 2, C_GRID.size, 2, BETA_GRID.size, len(UTTERANCES)))
     for bi, beta in enumerate(BETA_GRID):
-        utility = (1.0 - beta) * inform + beta * persuade[:, None, None, None] - cost[:, None, None, None]
+        gain = (1.0 - beta) * inform + beta * persuade[:, None, None, None]
+        utility = pragmatic * gain - cost[:, None, None, None]
         scores = params.alpha * utility
         base = available * np.exp(scores - scores.max(axis=0, keepdims=True))  # (U, b, C, e)
         honest = (params.eps_sincerity + (1.0 - params.eps_sincerity) * sincerity) * base
@@ -221,10 +238,15 @@ def listener_joint(params: Params, known_consensus: int | None = None,
     beta_prior = np.full(BETA_GRID.size, 1.0 / BETA_GRID.size)
     lex_prior = _lexicon_prior(params)
 
-    s1 = np.stack([speaker(params, lex, known_consensus=known_consensus, alternatives=alternatives)
-                   for lex in LEXICA])  # (L, b, e, C, tau, B, U)
-    # -> (C, e, b, tau, B, L, U), then align to (p, C, h, e, b, tau, B, L, U)
-    s1 = np.transpose(s1, (3, 2, 1, 4, 5, 0, 6))[None, :, None]  # (1, C, 1, e, b, tau, B, L, U)
+    if params.variant == "literal_listener":
+        # L0 per reading of ja, mixed by the lexicon prior; speaker latents keep their priors
+        lik = np.stack([_literal_likelihood(params, lex, known_consensus) for lex in LEXICA])  # (L, U, p, C, h, e)
+        s1 = np.transpose(lik, (2, 3, 4, 5, 0, 1))[:, :, :, :, None, None, None]  # (p, C, h, e, 1, 1, 1, L, U)
+    else:
+        s1 = np.stack([speaker(params, lex, known_consensus=known_consensus, alternatives=alternatives)
+                       for lex in LEXICA])  # (L, b, e, C, tau, B, U)
+        # -> (C, e, b, tau, B, L, U), then align to (p, C, h, e, b, tau, B, L, U)
+        s1 = np.transpose(s1, (3, 2, 1, 4, 5, 0, 6))[None, :, None]  # (1, C, 1, e, b, tau, B, L, U)
     joint = (
         prior[:, :, :, :, None, None, None, None, None]
         * b_given[:, None, None, :, :, None, None, None, None]

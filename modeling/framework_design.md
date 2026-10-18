@@ -185,6 +185,14 @@ The data now favour a strong reading of *ja* (Karagjosova, Döring, Gutzmann: p 
 
 Design A of the planned experiment (bare / *ja* × hearer knowledge) tests this directly.
 
+### 7.3 Reasoning ablations (2026-10-18, after the v2 freeze)
+
+`literal_speaker` and `literal_listener` (see `RESEARCH_LOG.md`) separate the phenomena that follow from the lexical entries from those that need pragmatic reasoning:
+- **Literal consequences:** the diagnostics (H1, H2, H4, H5 for the speaker; H3, N2, H7 for the listener) and D2.
+- **Need reasoning:** goal inference, production, vigilance (D3, D4) and the *ja*/*bek* persuasion asymmetry.
+
+A float-tie correction of the sign criteria makes self-sampling necessary for D2 (the no-self-sampling region is now empty).
+
 ## 8 Immediate next steps
 
 1. **Quantitative held-out test of H8.**

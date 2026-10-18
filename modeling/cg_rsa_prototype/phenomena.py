@@ -28,6 +28,13 @@ GOAL_LOW = np.array([0.5, 0.5, 0.0, 0.0, 0.0])  # weights over BETA_GRID
 GOAL_HIGH = np.array([0.0, 0.0, 0.0, 0.5, 0.5])
 PRODUCTION_OPTIONS = (m.SVIW, m.JA, m.BEK)
 STRENGTH = np.array([1.0, 2.0, 3.0])
+# Sign criteria ignore floating-point noise: under the reasoning ablations some statistics
+# (inferred goal, trust) are exactly constant, and differences of order 1e-16 must not count.
+TOL = 1e-9
+
+
+def _gt(a: float, b: float) -> bool:
+    return a - b > TOL
 
 
 def d1_own_comprehension(params: m.Params) -> dict[str, float]:
@@ -35,7 +42,7 @@ def d1_own_comprehension(params: m.Params) -> dict[str, float]:
     goal_diff = post["goal"][m.JA] - post["goal"][m.BEK]
     belief_diff = post["belief_p"][m.JA] - post["belief_p"][m.BEK]
     return {"goal_ja_minus_bek": goal_diff, "belief_ja_minus_bek": belief_diff,
-            "met": abs(goal_diff) < 0.05 and belief_diff > 0}
+            "met": abs(goal_diff) < 0.05 and _gt(belief_diff, 0)}
 
 
 PRESUP_PARADIGM = {"alternatives": m.PRESUP_ALTERNATIVES}  # v2: presupposition triggers, weak reading
@@ -48,7 +55,7 @@ def d2_thoma(params: m.Params) -> dict[str, float]:
     adv_new = new["belief_p"][m.PRESUP] - new["belief_p"][m.BARE]
     adv_supp = supp["belief_p"][m.PRESUP] - supp["belief_p"][m.BARE]
     return {"advantage_new": adv_new, "interaction": adv_new - adv_supp,
-            "met": adv_new > 0 and adv_new > adv_supp}
+            "met": _gt(adv_new, 0) and _gt(adv_new, adv_supp)}
 
 
 def d3_giunta(params: m.Params) -> dict[str, float]:
@@ -57,7 +64,7 @@ def d3_giunta(params: m.Params) -> dict[str, float]:
         return (1.0 - post["belief_p"][m.BARE]) - (1.0 - post["belief_p"][m.PRESUP])
     reliable, unreliable = gap(NEUTRAL), gap(UNRELIABLE)
     return {"gap_reliable": reliable, "gap_shrinks": reliable - unreliable,
-            "met": reliable > 0 and reliable > unreliable}
+            "met": _gt(reliable, 0) and _gt(reliable, unreliable)}
 
 
 def d4_mazzarella(params: m.Params) -> dict[str, float]:
@@ -65,7 +72,7 @@ def d4_mazzarella(params: m.Params) -> dict[str, float]:
     diff = trust[m.PRESUP] - trust[m.BARE]
     implicate = trust[m.MANY] - max(trust[m.PRESUP], trust[m.BARE])
     return {"trust_presup_minus_bare": diff, "implicate_advantage": implicate,
-            "met": abs(diff) < 0.10 and implicate > 0}
+            "met": abs(diff) < 0.10 and _gt(implicate, 0)}
 
 
 def h8_production(params: m.Params) -> dict[str, float]:
@@ -81,16 +88,16 @@ def h8_production(params: m.Params) -> dict[str, float]:
     goal_effect = 0.5 * (goal_at_high_consensus + goal_at_low_consensus)
     attenuation = goal_at_high_consensus - goal_at_low_consensus
     return {"goal_effect": goal_effect, "consensus_effect": consensus_effect, "attenuation": attenuation,
-            "met_goal": goal_effect > 0, "met_consensus": consensus_effect > 0,
-            "met_attenuation": attenuation > 0,
-            "met": goal_effect > 0 and consensus_effect > 0 and attenuation > 0}
+            "met_goal": _gt(goal_effect, 0), "met_consensus": _gt(consensus_effect, 0),
+            "met_attenuation": _gt(attenuation, 0),
+            "met": _gt(goal_effect, 0) and _gt(consensus_effect, 0) and _gt(attenuation, 0)}
 
 
 def h9_sviw_goal(params: m.Params) -> dict[str, float]:
     """Own comprehension data, soviel ich weiß condition: lower inferred goal than ja and bek."""
     goal = m.posterior(replace(params, reliability=DISCUSSANT), hearer_knew=0)["goal"]
     margin = min(goal[m.JA], goal[m.BEK]) - goal[m.SVIW]
-    return {"goal_margin": margin, "met": margin > 0}
+    return {"goal_margin": margin, "met": _gt(margin, 0)}
 
 
 def h5_bare_redundancy(params: m.Params) -> dict[str, float]:
@@ -98,7 +105,7 @@ def h5_bare_redundancy(params: m.Params) -> dict[str, float]:
     goal = np.full(m.BETA_GRID.size, 1.0 / m.BETA_GRID.size)
     shared = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.95)[0]
     new = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.1)[0]
-    return {"bare_shared_minus_new": shared - new, "met": shared < new}
+    return {"bare_shared_minus_new": shared - new, "met": _gt(new, shared)}
 
 
 def h7_consensus_messaging(params: m.Params) -> dict[str, float]:
@@ -110,7 +117,7 @@ def h7_consensus_messaging(params: m.Params) -> dict[str, float]:
     d_consensus = post["consensus"][m.MANY] - post["consensus"][m.NULL]
     d_belief = post["belief_p"][m.MANY] - post["belief_p"][m.NULL]
     return {"consensus_shift": d_consensus, "belief_shift": d_belief,
-            "met": d_consensus > d_belief > 0}
+            "met": _gt(d_consensus, d_belief) and _gt(d_belief, 0)}
 
 
 def h1_wh_answer(params: m.Params) -> dict[str, float]:
@@ -120,7 +127,7 @@ def h1_wh_answer(params: m.Params) -> dict[str, float]:
     goal = GOAL_LOW
     answer = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.02, consensus_in_cg=False)[1]
     statement = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=None, consensus_in_cg=False)[1]
-    return {"ja_answer": answer, "ja_statement": statement, "met": answer < statement}
+    return {"ja_answer": answer, "ja_statement": statement, "met": _gt(statement, answer)}
 
 
 def h4_supporting_unit(params: m.Params) -> dict[str, float]:
@@ -130,7 +137,7 @@ def h4_supporting_unit(params: m.Params) -> dict[str, float]:
     goal = np.full(m.BETA_GRID.size, 1.0 / m.BETA_GRID.size)
     evidence = m.production(params, 0.8, goal, (m.BARE, m.JA), consensus_in_cg=False)[1]
     claim = m.production(params, 0.3, goal, (m.BARE, m.JA), consensus_in_cg=False)[1]
-    return {"ja_evidence": evidence, "ja_claim": claim, "met": evidence > claim}
+    return {"ja_evidence": evidence, "ja_claim": claim, "met": _gt(evidence, claim)}
 
 
 def _doubt(params: m.Params, utterance: int) -> dict[str, float]:
@@ -155,7 +162,7 @@ def h3_rejection_target(params: m.Params) -> dict[str, float]:
     the conjunct most likely false. Met if ja's CG claim is doubted more than p."""
     d = _doubt(params, m.JA)
     return {"ja_claim_doubt": d["ja_claim_false"], "p_doubt_after_ja": d["p_false"],
-            "met": d["ja_claim_false"] > d["p_false"]}
+            "met": _gt(d["ja_claim_false"], d["p_false"])}
 
 
 def n2_bek_deniable(params: m.Params) -> dict[str, float]:
@@ -163,7 +170,7 @@ def n2_bek_deniable(params: m.Params) -> dict[str, float]:
     allgemein bekannt") by a hearer who did not know p, more than p itself."""
     d = _doubt(params, m.BEK)
     return {"bek_claim_doubt": d["bek_claim_false"], "p_doubt_after_bek": d["p_false"],
-            "met": d["bek_claim_false"] > d["p_false"]}
+            "met": _gt(d["bek_claim_false"], d["p_false"])}
 
 
 def h2_perceivable_vs_news(params: m.Params) -> dict[str, float]:
@@ -173,7 +180,7 @@ def h2_perceivable_vs_news(params: m.Params) -> dict[str, float]:
     goal = GOAL_LOW
     perceivable = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.95, consensus_in_cg=False)[1]
     news = m.production(params, 0.05, goal, (m.BARE, m.JA), hearer_belief=0.02, consensus_in_cg=False)[1]
-    return {"ja_perceivable": perceivable, "ja_news": news, "met": perceivable > news}
+    return {"ja_perceivable": perceivable, "ja_news": news, "met": _gt(perceivable, news)}
 
 
 def _speaker_choice(params: m.Params, tau: int, consensus: float, hearer_belief: float,
@@ -201,7 +208,7 @@ def h6_manipulative_use(params: m.Params) -> dict[str, float]:
     honest = _speaker_choice(params, 1, 0.3, 0.05, GOAL_HIGH, options)
     ja_excess = deceptive[1] - honest[1]
     sviw_excess = deceptive[3] - honest[3]
-    return {"ja_excess": ja_excess, "sviw_excess": sviw_excess, "met": ja_excess > 0 >= sviw_excess}
+    return {"ja_excess": ja_excess, "sviw_excess": sviw_excess, "met": _gt(ja_excess, 0) and not _gt(sviw_excess, 0)}
 
 
 DEVELOPMENT: dict[str, Callable[[m.Params], dict[str, float]]] = {
