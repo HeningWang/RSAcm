@@ -1,0 +1,101 @@
+# make_figures.R
+#
+# Figure and table for the CogSci 2027 draft, built from framework v2 results
+# (modeling/cg_rsa_prototype/results/protocol/heldout.csv, frozen at commit 7aeb1cca)
+# and the production transfer test (results/q1/; labelled "v1" in that file, but v2 is
+# identical on all ja paradigms, as checked by test_v2_equals_v1_on_ja_paradigms).
+#
+# Outputs (writing/CogSci2027/):
+#   figures/fig_heldout.pdf        Figure 1, full width
+#   tables/tab_production.tex      Table 2: production effects, observed vs predicted
+#
+# Run from the repository root:  Rscript writing/CogSci2027/make_figures.R
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(aida)
+
+OUT_DIR <- file.path("writing", "CogSci2027")
+RESULTS <- file.path("modeling", "cg_rsa_prototype", "results")
+stopifnot(file.exists(file.path(RESULTS, "protocol", "heldout.csv")),
+          file.exists(file.path(RESULTS, "q1", "production_predictions.csv")))
+
+CSP_colors <- c("#7581B3", "#99C2C2", "#C65353", "#E2BA78", "#5C7457", "#575463",
+                "#B0B7D4", "#66A3A3", "#DB9494", "#D49735", "#9BB096", "#D4D3D9",
+                "#414C76", "#993333")
+
+# ── Figure 1: held-out phenomena by variant ─────────────────────────────
+phenomena <- c(
+  H8_production = "H8\nproduct.", H9_sviw_goal = "H9\nsviw",
+  H5_bare_redundancy = "H5\nbare", H1_wh_answer = "H1\nwh-ans.",
+  H3_rejection_target = "H3\nreject.", H4_supporting_unit = "H4\nsupport",
+  H2_perceivable_vs_news = "H2\nperceiv.", H7_consensus_messaging = "H7\nconsens.",
+  H6_manipulative_use = "H6\nmanip.", N2_bek_deniable = "N2\nbek deny"
+)
+variants <- c(full = "lexical uncertainty", ja_strong_only = "ja: strong only",
+              ja_weak_only = "ja: weak only", no_self_sampling = "no self-sampling",
+              no_reliability = "no reliability")
+
+heldout <- read.csv(file.path(RESULTS, "protocol", "heldout.csv")) |>
+  filter(region == "D1-D4 consistent") |>
+  select(variant, n, all_of(names(phenomena))) |>
+  pivot_longer(all_of(names(phenomena)), names_to = "phenomenon", values_to = "share") |>
+  mutate(phenomenon = factor(phenomena[phenomenon], levels = phenomena),
+         variant = factor(sprintf("%s (n = %d)", variants[variant], n),
+                          levels = sprintf("%s (n = %d)", variants, n[match(names(variants), variant)])),
+         label = ifelse(is.na(share), "", sprintf("%.0f", 100 * share)))
+
+p <- ggplot(heldout, aes(x = phenomenon, y = variant, fill = share)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = label), size = 2.4) +
+  scale_fill_gradient(low = "white", high = CSP_colors[1], limits = c(0, 1),
+                      labels = scales::percent, na.value = "grey90") +
+  scale_y_discrete(limits = rev) +
+  labs(x = NULL, y = NULL, fill = NULL) +
+  theme_aida() +
+  theme(axis.text.x = element_text(size = 6.5, lineheight = 0.85),
+        axis.text.y = element_text(size = 7),
+        legend.text = element_text(size = 6.5),
+        legend.key.height = unit(0.35, "cm"),
+        legend.position = "right",
+        plot.margin = margin(1, 1, 1, 1))
+
+ggsave(file.path(OUT_DIR, "figures", "fig_heldout.pdf"), p, width = 7, height = 2.1)
+
+# ── Table 2: production effects on mean marker strength ─────────────────
+strength <- read.csv(file.path(RESULTS, "q1", "production_predictions.csv"), check.names = FALSE) |>
+  mutate(strength = 1 * `soviel ich weiß` + 2 * ja + 3 * bekanntlich) |>
+  select(source, pc_prag, g, strength) |>
+  pivot_wider(names_from = c(pc_prag, g), values_from = strength)
+
+effects <- strength |>
+  transmute(
+    source,
+    goal_low_controversy = low_high - low_low,
+    goal_high_controversy = high_high - high_low,
+    controversy = ((low_low + low_high) - (high_low + high_high)) / 2,
+    attenuation = goal_low_controversy - goal_high_controversy
+  )
+
+labels <- c(observed = "Observed", `framework v1, top 5% ensemble` = "Model, fitted to comprehension",
+            `framework v1, default parameters (no fit)` = "Model, default parameters")
+rows <- effects |>
+  filter(source %in% names(labels)) |>
+  mutate(source = factor(labels[source], levels = labels)) |>
+  arrange(source) |>
+  mutate(row = sprintf("%s & %+.2f & %+.2f & %+.2f & %+.2f \\\\",
+                       source, goal_low_controversy, goal_high_controversy, controversy, attenuation))
+
+writeLines(c(
+  "\\begin{tabular}{lrrrr}",
+  "\\toprule",
+  " & \\multicolumn{2}{c}{Goal effect} & Consensus & Atten- \\\\",
+  " & low contr. & high contr. & effect & uation \\\\",
+  "\\midrule",
+  rows$row,
+  "\\bottomrule",
+  "\\end{tabular}"
+), file.path(OUT_DIR, "tables", "tab_production.tex"))
+
+print(effects |> mutate(across(where(is.numeric), ~ round(.x, 3))))
