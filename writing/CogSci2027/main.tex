@@ -18,6 +18,7 @@
 \usepackage{float}
 \usepackage[final]{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath}
 \usepackage{url}
 \usepackage{gb4e}
@@ -45,26 +46,34 @@
 \maketitle
 
 \begin{abstract}
-German speakers can present a claim as already shared with the particle \ja, or state that it is generally known with \bek.
-Formal semantics struggles with both: their contribution is not part of the truth conditions of the claim, and use-conditional analyses do not say how listeners reason with it.
-We propose a probabilistic model in which the common ground is a distribution over epistemic landscapes, recording what is true, who knows it and how widely it is accepted, and in which consensus markers are ordinary truth-conditional claims about different parts of that landscape.
-Four standard principles of pragmatic reasoning, applied to these meanings, are fixed before evaluation.
-Theoretical assumptions are implemented as model variants and compared on four development phenomena and ten held-out phenomena, including a separate production experiment.
-The model predicts most held-out phenomena without being fit to them, and three independent phenomena require a strong reading of \ja as a claim about what speaker and hearer share.
-A quantitative transfer from comprehension to production captures the goal-by-controversy interaction but fails on base rates.
+Speakers who want to persuade often present a premise as already shared with the listener, or state that it is generally known.
+German lexicalises the two strategies with the particle \ja and the adverb \bek.
+In a comprehension experiment, both markers revealed a similar persuasive goal, yet \ja persuaded more.
+We propose a probabilistic model in which consensus markers make truth-conditional claims about an epistemic landscape, which records who knows a proposition, how widely it is accepted and how good the speaker's evidence is, and in which listeners reason about these claims with general principles of rational communication.
+Two assumptions carry the explanation: the listener is a sample of the community, and testimony is fallible.
+A claim that $p$ is generally known can therefore be checked against the listener's own ignorance, whereas a claim that the listener shares $p$ can fail through an honest misjudgement of the listener.
+Competing semantic assumptions are implemented as model variants and evaluated on ten phenomena held out from model development, including a separate production experiment.
+The model predicts eight of them, and three require a strong reading of \ja as a claim about what the listener knows.
+A quantitative transfer from comprehension to production captures the goal-by-controversy interaction but misses overall choice rates.
 
 \textbf{Keywords:}
 common ground;
 discourse particles;
 Rational Speech Act;
 epistemic vigilance;
+consensus;
 model comparison
 \end{abstract}
 
 \section{Introduction}
 
-Advocates often present the premise of an argument as something the listener already accepts.
-German offers a minimal pair that holds the premise fixed and varies only how its shared status is presented.
+Listeners evaluate what a speaker says about the world, and also what the speaker says about what others believe.
+Information about consensus is evidence in its own right \citep{bovens2003bayesian}, and messages that report a scientific consensus shift both perceived consensus and personal belief \citep{vanstekelenburg2022consensus}.
+A related persuasive device presents a claim as something the listener already shares.
+Presupposed content is more persuasive than asserted content when it is new to the listener \citep{thoma2023presuppositions}, and false presupposed content is detected less often than false asserted content \citep{giunta2025accepted}.
+How listeners evaluate such claims about the common ground is therefore a question about social reasoning as much as about meaning.
+
+German lexicalises both strategies, which allows us to hold a premise fixed and vary only how its shared status is presented.
 
 \begin{exe}
   \ex \label{ex:pair}
@@ -77,21 +86,42 @@ German offers a minimal pair that holds the premise fixed and varies only how it
   \trans `Climate change is (\textsc{ja} / as is known / --) caused by human activity.'
 \end{exe}
 
-In (\ref{ex:ja}) the claim that the premise is shared is backgrounded, and a listener who disputes it does not say ``Nein'' but ``Woher soll ich das wissen?'' (`How should I know that?'; \citealp{doring2016modal}).
-In (\ref{ex:bek}) the same claim is made explicitly.
-In a comprehension study with 80 participants, both markers raised the speaker goal that listeners inferred to the same degree, but \bek lowered listeners' willingness to adopt the recommendation by about six points on a 100-point scale.
-Presenting a claim as shared thus reveals as much persuasive intent as stating that it is generally known, yet persuades more.
+The particle \ja in (\ref{ex:ja}) presents the premise as shared between speaker and listener, and the adverb \bek in (\ref{ex:bek}) states that it is generally known.
+In a comprehension study with 80 participants, the two markers raised the persuasive goal that listeners attributed to the speaker to a similar degree, but \bek lowered listeners' willingness to adopt the recommendation by about six points on a 100-point scale.
+Presenting a claim as shared thus reveals as much persuasive intent as stating that it is generally known, and it persuades more.
 
-Explaining this observation requires a semantics for the markers, and that is where the theoretical difficulty lies.
-The truth conditions of (\ref{ex:ja}) and (\ref{ex:bare}) concerning the world are the same, yet the two differ in felicity, in how they can be rejected and in what they do to belief.
-Use-conditional analyses capture these differences by placing the particle's meaning on a separate dimension of appropriateness \citep{kratzer1999beyond,gutzmann2015use}.
-They leave open how listeners reason with this meaning, and they disagree on its content.
+The contrast bears on a debate about backgrounded content.
+On one influential view, content that is presented as given is accepted without the epistemic vigilance that listeners direct at assertions \citep{sperber2010epistemic}, which would explain its persuasive force.
+Experimental work qualifies this view.
+The detection advantage of backgrounded falsehoods shrinks when the source is unreliable \citep{giunta2025atissue}, and speakers are held as accountable for a false presupposition as for a false assertion \citep{mazzarella2018saying}.
+Listeners thus weigh backgrounded content by the speaker's reliability.
+The \ja--\bek contrast sharpens the question, because both markers are claims about shared status and both reveal persuasive intent.
+An account of their difference has to say what each marker claims and how a vigilant listener evaluates that claim.
+
+This requires a semantics of the markers that can enter belief update.
+Sentences (\ref{ex:ja}) and (\ref{ex:bare}) have the same truth conditions concerning the world, yet they differ in felicity, in how they can be rejected and in their persuasive effect.
+A listener who disputes what \ja contributes does not say ``Nein'' but ``Woher soll ich das wissen?'' (`How should I know that?'; \citealp{doring2016modal}).
+Use-conditional analyses capture these differences by placing the particle's contribution on a separate dimension of appropriateness \citep{kratzer1999beyond,gutzmann2015use}.
+They specify when the particle is appropriate, and they differ on what the condition is.
 For \citet{kratzer1999beyond}, \ja signals that the addressee might already know $p$; for \citet{karagjosova2004meaning}, \citet{gutzmann2015use} and \citet{doring2016modal} it signals that $p$ is shared or verifiable on the spot; \citet{viesel2015} adds a discourse-relational condition.
+How listeners reason with the use condition, and how it affects their beliefs, lies outside the scope of these analyses.
+Probabilistic models of the common ground supply the inferential side, since they treat the common ground as an object of inference \citep{qing2016rational,anderson2021tell,scontras2025projection}.
+In these models, utterances update the common ground, but no utterance makes a claim about it.
 
-We propose that the contribution of consensus markers is an ordinary truth-conditional claim about the epistemic landscape: who knows $p$ and how widely $p$ is accepted.
-Probabilistic models of the common ground already treat it as an object of inference \citep{qing2016rational,anderson2021tell,scontras2025projection}.
-We extend this view so that utterances can be \emph{about} the common ground, and we let the familiar diagnostics of use-conditional meaning follow from rational pragmatic reasoning in the tradition of the Rational Speech Act framework \citep{FrankGoodman2012:Predicting-Prag,FrankeJager2015:Probabilistic-p,Degen2023:The-Rational-Sp}.
-Rather than fitting one observation, we fix four general principles, implement competing semantic assumptions as model variants, and ask which variants predict phenomena that were not used to build the model.
+We propose that consensus markers make ordinary truth-conditional claims about the epistemic landscape: whether the listener knows $p$, how widely $p$ is accepted and how good the speaker's evidence is.
+Two general assumptions then derive the persuasive contrast.
+First, the listener is a member of the community, so the listener's own ignorance of $p$ is evidence that $p$ is less widely known, in the way that people estimate the views of a population from their own social sample \citep{galesic2012social}.
+Second, testimony is fallible, so a false claim is evidence about the speaker.
+A claim that the listener shares $p$ concerns the listener's mind, which an honest speaker can misjudge.
+A claim that $p$ is generally known concerns a public fact that the speaker is expected to know and that the listener can check.
+A listener who did not know $p$ therefore discounts a speaker who uses \bek more than one who uses \ja.
+
+We implement the proposal in the Rational Speech Act framework \citep{FrankGoodman2012:Predicting-Prag,FrankeJager2015:Probabilistic-p,Degen2023:The-Rational-Sp} with four principles that are fixed before evaluation and contain no component specific to particles or to at-issue content.
+Competing theoretical assumptions are implemented as model variants: the two readings of \ja proposed in the literature, a listener who does not reason about speaker reliability, and a listener who does not treat her own knowledge as a sample.
+RSA models are usually evaluated on the data they were designed for.
+We instead let four phenomena inform modelling decisions and test the variants on ten phenomena that were not used to build them, drawn from the literature on \ja, from work on consensus messaging and from a separate production experiment.
+The full model predicts eight of the ten held-out phenomena, three phenomena from different sources require a strong reading of \ja, and a quantitative transfer from comprehension to production captures the structure of marker choice but misses its base rates.
+The variants make opposite predictions for an untested case, which identifies the experiment that decides whether \ja also has a weak reading.
 
 \section{Model}
 
@@ -100,7 +130,7 @@ Rather than fitting one observation, we fix four general principles, implement c
 A state of the epistemic landscape is a tuple $w = \langle p, c, h, e \rangle$.
 $p$ is the truth of the proposition, $c \in [0,1]$ is the share of the relevant community that accepts it, $h$ indicates whether the listener already knew $p$, and $e \in \{\text{strong}, \text{weak}\}$ is the quality of the speaker's evidence.
 The prior lets truth track consensus, $P(p \mid c) = b_0 + (1 - b_0)\,c$, and treats the listener as a member of the community, $h \sim \text{Bernoulli}(c)$.
-The speaker holds a belief $b$ about $p$ that is mistaken with a rate that depends on her evidence.
+The speaker observes $c$ and $e$ but not $h$, and holds a belief $b$ about $p$ that is mistaken with a rate that depends on her evidence.
 
 \begin{table}[t]
   \centering
@@ -126,12 +156,12 @@ The speaker holds a belief $b$ about $p$ that is mistaken with a rate that depen
 Table~\ref{tab:lexicon} lists the lexical entries.
 The markers differ only in which component of the landscape they constrain.
 Bare assertions constrain the world, \bek constrains the public quantity $c$, the strong reading of \ja constrains what the listener knows, and \sviw constrains the speaker's evidence.
-We assume that the listener does not know which reading of \ja a speaker uses and infers it along with everything else, as in lexical-uncertainty models \citep{bergen2016pragmatic}.
+The weak reading of \ja, that $p$ is established in the community, corresponds to analyses in terms of uncontroversiality or availability of evidence \citep{zimmermann2011discourse,kaufmann2012epistemic}; the strong reading corresponds to analyses in terms of shared knowledge \citep{karagjosova2004meaning,gutzmann2015use,doring2016modal}.
+In the full model, the listener does not know which reading a speaker uses and infers it along with everything else, as in lexical-uncertainty models \citep{bergen2016pragmatic}.
 
 \subsection{Four principles}
 
-The model has no component specific to particles or to at-issue content.
-It rests on four principles.
+The model rests on four principles.
 
 \emph{(i) Rational choice.}
 The pragmatic speaker $S_1$ chooses an utterance by a softmax over its utility \citep{FrankeDegen2023:The-softmax-fun}.
@@ -146,7 +176,7 @@ The utility combines informativeness about the landscape as she sees it with a g
 \emph{(ii) Truth-conditional meanings over the landscape}, as in Table~\ref{tab:lexicon}.
 
 \emph{(iii) The listener is a sample of the community.}
-Her own knowledge is evidence about claims concerning what is commonly known, because $h \sim \text{Bernoulli}(c)$.
+The listener's own knowledge is evidence about claims concerning what is commonly known, because $h \sim \text{Bernoulli}(c)$.
 
 \emph{(iv) Testimony is fallible.}
 The literal listener $L_0$ accepts each conjunct $\varphi$ of an utterance with a credence $\rho_\varphi$:
@@ -154,11 +184,11 @@ The literal listener $L_0$ accepts each conjunct $\varphi$ of an utterance with 
   L_0(w \mid u) \propto P(w) \prod_{\varphi \in u} \left[\rho_\varphi \den{\varphi}(w) + 1 - \rho_\varphi\right].
 \end{equation}
 The credence for $p$ depends on the speaker's evidence, so a hedge lowers it.
-Intuitively, a claim that many people accept $p$ is then evidence for $p$ over and above the speaker's word \citep{bovens2003bayesian}.
+A claim that many people accept $p$ is then evidence for $p$ over and above the speaker's word \citep{bovens2003bayesian}.
 At the pragmatic level, speakers are either honest or deceptive.
 Honest speakers weight utterances by the probability that they are true given their own information, which makes the strong reading of \ja depend on the speaker's estimate that the listener knows $p$; deceptive speakers ignore truth.
 
-The pragmatic listener $L_1$ observes an utterance and her own knowledge state and infers the landscape, the speaker's type, her goal weight and the reading of \ja:
+The pragmatic listener $L_1$ observes an utterance and her own knowledge state and infers the landscape, the speaker's type $\psi$, the goal weight and the reading $\ell$ of \ja:
 \begin{equation}
 \begin{split}
   L_1(w, \psi, \beta, \ell \mid u, h) \propto {} & P(w)\, P(\psi)\, P(\beta)\, P(\ell) \\
@@ -166,7 +196,17 @@ The pragmatic listener $L_1$ observes an utterance and her own knowledge state a
 \end{split}
 \end{equation}
 Inferred goal strength is $E[\beta]$, belief and adoption are $P(p)$, and trust is $P(\psi = \text{honest})$.
-Epistemic vigilance \citep{sperber2010epistemic} is therefore not a separate mechanism; it is the posterior over the speaker's type, as in the vigilant listener of \citet{fang2026vigilant}.
+Epistemic vigilance \citep{sperber2010epistemic} is thus the posterior over the speaker's type, as in the vigilant listener of \citet{fang2026vigilant}, and needs no separate mechanism.
+
+\subsection{How the persuasive contrast arises}
+
+Consider a listener who did not know $p$ and hears one of the sentences in (\ref{ex:pair}).
+Under \bek, the listener's own ignorance is evidence that $c$ is low (principle iii), which makes the consensus claim likely false.
+Because the speaker observes $c$, a false consensus claim is evidence that she is deceptive (principle iv).
+Under the strong reading of \ja, the claim that the listener knows $p$ is false as well, but the speaker does not observe $h$, so an honest speaker who expected the listener to know $p$ could have made it.
+At default parameters of the full model, trust in the speaker is $.69$ after a bare assertion, $.59$ after \ja and $.22$ after \bek, and belief in $p$ is $.82$, $.82$ and $.71$.
+The goal inferred from \ja and \bek is similar ($.55$ vs.\ $.58$), because both strengthen the literal listener's belief in $p$ and are therefore preferred by speakers with a strong goal.
+The persuasive advantage of \ja is thus a consequence of what each marker is about, and the same inference about speaker reliability applies to both.
 
 \subsection{Variants}
 
@@ -186,31 +226,45 @@ Two online experiments with native speakers of German were run on Prolific.
 In the comprehension experiment (80 participants, 640 critical trials), a discussion partner presented a claim about one of eight social topics with \sviw, \ja or \bek as support for a recommendation.
 The context stated that the shared social environment either largely agreed or disagreed about the claim (low vs.\ high controversy).
 Participants rated the speaker's goal strength and their own likelihood of adopting the recommendation on 0--100 sliders.
-Relative to \sviw, \ja and \bek raised inferred goal by 7--13 points; \bek $-$ \ja was $-0.6$ [$-4.0$, $2.7$] for goal and $-5.8$ [$-10.9$, $-0.9$] for adoption (Bayesian beta regression with participant and topic intercepts; negative in all leave-one-topic-out folds).
+Relative to \sviw, \ja and \bek raised inferred goal by 7--13 points.
+The difference \bek $-$ \ja was $-0.6$ [$-4.0$, $2.7$] for goal and $-5.8$ [$-10.9$, $-0.9$] for adoption (Bayesian beta regression with participant and topic intercepts, 95\% credible intervals); the adoption difference was negative in all eight leave-one-topic-out folds.
 In the production experiment (80 participants, 640 critical trials), participants chose among the same three markers under crossed controversy and goal-strength instructions.
-A stronger goal increased marker strength under low controversy and much less under high controversy (interaction $-0.33$ [$-0.67$, $0.02$], cumulative-probit mixed model).
+A stronger goal increased marker strength under low controversy and less so under high controversy, although the interval for the interaction includes zero ($-0.33$ [$-0.67$, $0.02$], cumulative-probit mixed model).
 
 \subsection{Protocol}
 
 We fixed the framework, the phenomenon library and sign-level success criteria before evaluation, and froze the code before each run.
 Four development phenomena could inform modelling choices:
-D1, our own comprehension result (equal inferred goal for \ja and \bek, higher adoption after \ja);
+D1, our own comprehension result (similar inferred goal for \ja and \bek, higher adoption after \ja);
 D2, presuppositions persuade more than assertions only when their content is new \citep{thoma2023presuppositions};
 D3, backgrounded falsehoods are detected less, with a smaller gap for unreliable sources \citep{giunta2025accepted,giunta2025atissue};
 and D4, presupposers and sayers are equally accountable when the content turns out false, implicators less so \citep{mazzarella2018saying}.
 
-Ten held-out phenomena were not used to build the model:
-H8, marker choice in our production experiment (goal effect, consensus effect and their interaction);
-H9, \sviw lowers inferred goal relative to \ja and \bek, in our comprehension data;
-H5, a bare assertion of shared content is odd \citep{kaufmann2012epistemic};
-H1, \ja is degraded in answers to wh-questions \citep{zimmermann2011discourse};
-H3, \ja's content is rejected with a meta-move rather than ``Nein'' \citep{doring2016modal};
-H4, \ja prefers supporting units over claims \citep{doring2019modal,seemannscheffler2025};
-H2, \ja is fine for perceivable $p$ but odd for news to a stranger \citep{zimmermann2011discourse};
-H7, consensus messages shift perceived consensus more than belief \citep{vanstekelenburg2022consensus};
-H6, manipulative uses occur with shared-knowledge items but not with speaker-only items \citep{doring2016modal};
-and N2, a new prediction that \bek's consensus claim is directly deniable.
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+    \toprule
+    & Phenomenon & Source & Model statistic and sign criterion \\
+    \midrule
+    H8 & Marker choice by goal and controversy & own production data & $S_1$ mean marker strength: goal effect $>0$, consensus effect $>0$, goal effect smaller under high controversy \\
+    H9 & \sviw lowers inferred goal & own comprehension data & $L_1$ $E[\beta]$: \sviw below \ja and \bek \\
+    H5 & A bare assertion of shared content is odd & \citet{kaufmann2012epistemic} & $S_1$: bare less likely when the speaker believes the listener knows $p$ \\
+    H1 & \ja is degraded in answers to wh-questions & \citet{zimmermann2011discourse} & $S_1$: \ja less likely when the listener has just asked \\
+    H3 & \ja's content is rejected with a meta-move, not ``Nein'' & \citet{doring2016modal} & $L_1$, listener did not know $p$: \ja's landscape conjunct doubted more than $p$ \\
+    H4 & \ja prefers supporting units over claims & \citet{doring2019modal,seemannscheffler2025} & $S_1$: \ja more likely for established ($c=.8$) than contested ($c=.3$) $p$ \\
+    H2 & \ja is fine for perceivable $p$, odd for news to a stranger & \citet{zimmermann2011discourse} & $S_1$: \ja more likely when the listener can perceive $p$ \\
+    H7 & Consensus messages shift perceived consensus more than belief & \citet{vanstekelenburg2022consensus} & $L_1$ after \textit{viele glauben}: consensus shift $>$ belief shift $>0$ \\
+    H6 & Manipulative uses occur with shared-knowledge items only & \citet{doring2016modal} & $S_1$, contested new $p$: deceptive minus honest use $>0$ for \ja, $\leq 0$ for \sviw \\
+    N2 & \bek's content is deniable with ``Nein'' & new prediction & $L_1$, listener did not know $p$: \bek's consensus conjunct doubted more than $p$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Held-out phenomena and their operationalisation. Felicity is the speaker's choice probability among alternatives; a listener who rejects an utterance objects to the conjunct most likely to be false.}
+  \label{tab:heldout}
+\end{table*}
 
+Ten held-out phenomena were not used to build the model (Table~\ref{tab:heldout}).
+Each is a sign or ordering prediction on a model quantity, with felicity measured as the probability that $S_1$ chooses the utterance among its alternatives.
 Nuisance parameters (rationality, costs, credences, thresholds, priors; 20 in total) were drawn 400 times from broad ranges, shared across variants.
 For each variant, the development-consistent region is the set of draws that reproduce D1--D4.
 We report the share of that region in which each held-out phenomenon holds.
@@ -230,11 +284,12 @@ Figure~\ref{fig:heldout} shows the results.
 The full model has a development-consistent region of 128 of 400 draws.
 Within it, eight held-out phenomena hold in at least 84\% of draws: production (94\%), the effect of \sviw (100\%), bare redundancy (100\%), wh-answers (100\%), rejection (98\%), supporting units (100\%), perceivable content (100\%) and consensus messaging (84\%).
 The new prediction N2 holds in all draws.
-Manipulative use fails its preregistered criterion (29\%): deceptive speakers use \ja more than honest ones do (median excess $+.17$), but they also use \sviw slightly more ($+.03$), whereas the criterion required no excess for \sviw.
-For consensus messaging the sign is right but the size is off: the model's shift in belief is about $.85$ of the shift in perceived consensus, against roughly $.2$ in a meta-analysis of consensus messaging \citep{vanstekelenburg2022consensus}.
+Production is held out with one qualification: after a first run, we specified that the consensus level stated in the production instructions is common ground between the interlocutors, as the instructions say.
+Manipulative use fails its pre-specified criterion (29\%): deceptive speakers use \ja more than honest ones do (median excess $+.17$), but they also use \sviw slightly more ($+.03$), whereas the criterion required no excess for \sviw.
+For consensus messaging the sign is right but the size is off: the model's shift in belief is about $.85$ of the shift in perceived consensus, against roughly $.2$ in a meta-analysis \citep{vanstekelenburg2022consensus}.
 
 Most held-out phenomena hold across most of parameter space, not only in the development-consistent region.
-They are robust consequences of the four principles, and the development data sharpen them only modestly (production: 85\% of all draws, 94\% of the region).
+They are robust consequences of the four principles and the lexical entries, and the development data sharpen them only modestly (production: 85\% of all draws, 94\% of the region).
 
 \subsection{What the phenomena require}
 
@@ -242,10 +297,11 @@ The comparison of variants identifies the assumptions each phenomenon depends on
 A listener without reliability inference cannot reproduce D3, so vigilance in the sense of a posterior over speaker types is necessary.
 Without self-sampling, the region shrinks to 45 draws, and at default parameters the listener's doubt about \bek's consensus claim falls from $.67$ to $.31$.
 The most informative contrast concerns \ja.
-With the weak reading only, three independent held-out phenomena fail completely: bare redundancy (0\%), wh-answers (0\%) and rejection (0\%).
-Each of them turns on the listener's knowledge of $p$: a question reveals that the asker does not know $p$, a listener who already knows $p$ makes bare assertion redundant, and a listener who did not know $p$ can deny that she knew it.
-The strong reading alone passes all of them and has a development-consistent region of 133 draws.
-Intuitively, \ja claims something the listener can check against her own knowledge, while the presupposition triggers in D2--D4 only claim that $p$ is established.
+With the weak reading only, three held-out phenomena from different sources fail completely: bare redundancy (0\%), wh-answers (0\%) and rejection (0\%).
+Each of them turns on the listener's knowledge of $p$: a question reveals that the asker does not know $p$, a listener who already knows $p$ makes bare assertion redundant, and a listener who did not know $p$ can deny having known it.
+Given the strong entry, these predictions follow almost directly, and perceivable content (H2) rests on the same mechanism as wh-answers.
+Their evidential value lies in the contrast: the weak entry, which suffices for the presupposition phenomena D2--D4, cannot produce any of them.
+The strong reading alone passes all held-out phenomena that the full model passes and has a development-consistent region of 133 draws, so lexical uncertainty adds no predictive success on the current phenomena.
 
 \subsection{Transfer from comprehension to production}
 
@@ -259,32 +315,38 @@ Intuitively, \ja claims something the listener can check against her own knowled
 
 As a stricter test, we fit the model to the six cell means of the comprehension experiment only and predicted the 640 choices of the production experiment without refitting.
 Table~\ref{tab:production} shows that the predicted goal effects and their attenuation under high controversy match the observed values closely.
-The consensus main effect is overpredicted, and the overall choice rates are not.
+The consensus main effect is overpredicted, and so are the differences in overall choice rates.
 In log-likelihood terms the prediction is worse than a uniform baseline ($-740$ vs.\ $-703$), because comprehension data do not identify the utterance costs that govern how often each marker is chosen.
-The qualitative structure of production thus transfers, while its base rates do not, in line with the inconsistency between comprehension and production reported by \citet{cremers2023exhaustivity}.
+The qualitative structure of production thus transfers, while its base rates do not, in line with the dissociation between comprehension and production reported by \citet{cremers2023exhaustivity}.
 
 \subsection{A test between the readings of \ja}
 
-The phenomena tested so far favour the strong reading of \ja, but they do not rule out that the weak reading is also available.
+The phenomena tested so far show that the strong reading of \ja is needed, but they leave open whether the weak reading is also available.
 The variants make opposite predictions for a case no existing study has tested: whether \ja persuades more than a bare assertion when $p$ is new to the listener.
 Across 150 nuisance draws, \ja persuades more than a bare assertion in only 1\% of draws when it has the strong reading only (median difference $-.033$), but in 75\% when it has the weak reading only ($+.006$).
-A comprehension experiment crossing bare and \ja with the listener's prior knowledge decides between them.
+A comprehension experiment that crosses bare assertion and \ja with the listener's prior knowledge decides between them.
 
 \section{Discussion}
 
-We have argued that the meaning of consensus markers is truth-conditional, but about the epistemic landscape rather than the world.
-The diagnostics that motivate use-conditional analyses then follow from what each marker is about.
-A claim about what the listener knows cannot be met with ``Nein'', because the natural objection concerns the listener's own state; a claim about the public can be checked against one's own ignorance and is directly deniable.
-On this view, the persuasive asymmetry between \ja and \bek in our comprehension data is a consequence of the same reasoning: both reveal a persuasive goal, but only the claim that $p$ is generally known is undercut by a listener who did not know $p$.
+We have proposed that consensus markers make truth-conditional claims about the epistemic landscape, and that their use-conditional behaviour follows from who has authority over the part of the landscape a marker is about and who can check it.
+\ja claims that the listener knows $p$, so the natural objection concerns the listener's own state (``How should I know that?''), a bare assertion of known content is redundant, and an answer to a question cannot be presented as known.
+\bek claims something about the public, which the listener can check against her own ignorance and deny directly.
+The persuasive contrast between the two markers follows from the same reasoning: both reveal a persuasive goal, but only a false claim about public consensus is evidence that the speaker is deceptive.
 
-The model comparison supports a strong reading of \ja, as in \citet{karagjosova2004meaning}, \citet{gutzmann2015use} and \citet{doring2016modal}, with the weak reading carried by presupposition triggers.
-It also locates the debate on whether backgrounded content bypasses epistemic vigilance \citep{lewis1979scorekeeping,sperber2010epistemic} inside one model: backgrounding persuades because a claim about the common ground is evidence about consensus, and it is held in check by the same posterior over speaker reliability that drives vigilance.
+This account places both sides of the debate on backgrounded content in one inference.
+Content presented as shared persuades because a claim about the common ground is evidence about consensus, and its influence is checked by the same posterior over speaker reliability that drives vigilance towards assertions \citep{sperber2010epistemic,giunta2025atissue}.
+\ja escapes vigilance only in the sense that its failure is attributable to an honest misjudgement of the listener.
+The account implies that the advantage of \ja over \bek shrinks when the speaker can be expected to know whether the listener knew $p$, because a false claim about the listener is then no longer an honest mistake.
+
+The model comparison supports the strong reading of \ja \citep{karagjosova2004meaning,gutzmann2015use,doring2016modal} and assigns the weak reading to presupposition triggers.
+More generally, holding phenomena out of model development turns a qualitative semantic debate into a comparison of predictions.
+Several of the successes share a mechanism, and the weak-only variant fails exactly those that depend on the listener's knowledge.
 
 Several limits remain.
-Two decisions were made after a first look at held-out phenomena: in the production contexts the consensus level is common ground, as the instructions state, and presupposition triggers received the weak reading after the development phenomenon D2 revealed that conflating them with \ja was the source of a misfit.
+Two decisions were made after a first look at the results: the consensus level in the production contexts was specified as common ground, and presupposition triggers received the weak reading after D2 revealed that conflating them with \ja caused a misfit.
 The quantitative transfer to production fails on base rates, the effect of consensus messages on belief is too large, and the manipulative-use phenomenon fails its criterion.
 The model is single-turn; the dynamics of common-ground update across turns \citep{anderson2021tell} are left for future work.
-The planned experiment tests three new predictions that follow from the model: \bek is deniable with ``Nein'' while \ja is not; \ja's preference for supporting units disappears when the conclusion is itself established, unlike on a relational account \citep{viesel2015}; and \ja persuades less than a bare assertion when $p$ is new to the listener.
+A planned experiment tests three new predictions of the model: \bek is deniable with ``Nein'' while \ja is not; \ja's preference for supporting units disappears when the conclusion is itself established, unlike on a relational account \citep{viesel2015}; and \ja persuades less than a bare assertion when $p$ is new to the listener.
 
 \section{Acknowledgements}
 
