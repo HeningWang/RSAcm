@@ -1,0 +1,4 @@
+# Regenerable outputs (fixed seeds; rerun the run_*.py scripts)
+*.csv.gz
+__pycache__/
+.pytest_cache/
