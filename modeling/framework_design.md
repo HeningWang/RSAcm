@@ -84,7 +84,7 @@ Each phenomenon is stated as a sign or ordering prediction on a model quantity, 
 
 ## 5 Cross-validation protocol
 
-1. **Freeze before testing.** Fix the lexical entries in Section 3, the principles and the parameter ranges before any held-out phenomenon is modelled. Record the frozen version (commit hash) in this file.
+1. **Freeze before testing.** Fix the lexical entries in Section 3, the principles and the parameter ranges before any held-out phenomenon is modelled. Record the frozen version (commit hash) in this file. First freeze: `8354222c` (framework v1, 2026-10-18).
 2. **Development.** D1–D4 may inform the choice between theoretical variants and the parameter ranges. They are already contaminated, because D2–D4 shaped earlier versions.
 3. **Held-out qualitative evaluation.** For each held-out phenomenon H1–H9, compute the share of the development-consistent parameter region in which the predicted sign or ordering holds. Development-consistent means the draws that reproduce D1–D4.
    - Report all phenomena, including failures.
