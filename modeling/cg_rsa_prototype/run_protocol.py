@@ -50,7 +50,10 @@ NUISANCE_RANGES: dict[str, tuple[float, float, bool]] = {
 }
 DEV = tuple(f"{name}.met" for name in ph.DEVELOPMENT)
 HELD = ("H8_production.met", "H8_production.met_goal", "H8_production.met_consensus",
-        "H8_production.met_attenuation", "H9_sviw_goal.met", "H5_bare_redundancy.met")
+        "H8_production.met_attenuation", "H9_sviw_goal.met", "H5_bare_redundancy.met",
+        "H7_consensus_messaging.met", "H1_wh_answer.met", "H4_supporting_unit.met",
+        "H3_rejection_target.met", "N2_bek_deniable.met", "H2_perceivable_vs_news.met",
+        "H6_manipulative_use.met")
 
 logger = logging.getLogger("protocol")
 

@@ -184,10 +184,15 @@ def _lexicon_prior(params: Params) -> np.ndarray:
     return np.array([1.0 - params.prior_strong_lexicon, params.prior_strong_lexicon])
 
 
-def listener_joint(params: Params) -> np.ndarray:
-    """Unnormalised P(p, c, h, e, b, tau, beta, lexicon, u), shape (2, C, 2, 2, 2, 2, B, L, U)."""
+def listener_joint(params: Params, known_consensus: int | None = None) -> np.ndarray:
+    """Unnormalised P(p, c, h, e, b, tau, beta, lexicon, u), shape (2, C, 2, 2, 2, 2, B, L, U).
+
+    known_consensus: grid index of a consensus level that is common ground in the context
+    (the comprehension and production instructions state it); both the listener's prior
+    and the speaker's literal listener then treat c as known.
+    """
     _check_variant(params)
-    prior = world_prior(params)  # (p, C, h, e)
+    prior = world_prior(params, known_consensus)  # (p, C, h, e)
     if params.variant == "no_self_sampling":
         h_marginal = prior.sum(axis=(0, 1, 3))
         prior = prior.sum(axis=2, keepdims=True) * (h_marginal / h_marginal.sum())[None, None, :, None]
@@ -202,7 +207,7 @@ def listener_joint(params: Params) -> np.ndarray:
     beta_prior = np.full(BETA_GRID.size, 1.0 / BETA_GRID.size)
     lex_prior = _lexicon_prior(params)
 
-    s1 = np.stack([speaker(params, lex) for lex in LEXICA])  # (L, b, e, C, tau, B, U)
+    s1 = np.stack([speaker(params, lex, known_consensus=known_consensus) for lex in LEXICA])  # (L, b, e, C, tau, B, U)
     # -> (C, e, b, tau, B, L, U), then align to (p, C, h, e, b, tau, B, L, U)
     s1 = np.transpose(s1, (3, 2, 1, 4, 5, 0, 6))[None, :, None]  # (1, C, 1, e, b, tau, B, L, U)
     joint = (
@@ -219,8 +224,8 @@ AXES = "pchebtgl"  # p, c, h, e, b, tau, beta(goal), lexicon; utterance u last
 
 
 def posterior(params: Params, hearer_knew: int | None = None, memory: int | None = None,
-              p_revealed: int | None = None) -> dict[str, np.ndarray]:
-    joint = listener_joint(params)
+              p_revealed: int | None = None, known_consensus: int | None = None) -> dict[str, np.ndarray]:
+    joint = listener_joint(params, known_consensus)
     if hearer_knew is not None:
         joint = joint * (np.arange(2) == hearer_knew)[None, None, :, None, None, None, None, None, None]
     if memory is not None:

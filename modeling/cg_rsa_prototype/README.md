@@ -4,7 +4,8 @@ Qualitative prototypes of a common-ground-management RSA model of German consens
 
 | Version | Files | Architecture |
 |---|---|---|
-| **Principled model (current direction)** | `principled_model.py`, `test_principled_model.py`, `run_principled_sweep.py`, `results/principled/` | Four RSA principles; no layer statuses, thresholds or leak; theoretical assumptions as model variants compared against published patterns |
+| **Framework v1 (current; see `modeling/framework_design.md` and `modeling/RESEARCH_LOG.md`)** | `landscape_model.py`, `phenomena.py`, `run_protocol.py`, `run_q1_production.py`, `plot_protocol.R`, `results/protocol/`, `results/q1/` | Epistemic-landscape semantics, lexical uncertainty over ja; development / held-out protocol |
+| Principled model (predecessor of v1) | `principled_model.py`, `test_principled_model.py`, `run_principled_sweep.py`, `results/principled/` | Four RSA principles; no layer statuses, thresholds or leak; theoretical assumptions as model variants compared against published patterns |
 | Unified model (pipeline; kept as contrast) | `unified_model.py`, `test_unified_model.py`, `run_unified_sweep.py`, `plot_unified.R`, `results/unified/` | One Anderson-style model for generic backgrounded content and for ja/bekanntlich; resource-rational scrutiny; checked against published patterns |
 | Backdoor vs vigilance (exploratory) | `vigilance_model.py`, `test_vigilance_model.py`, `run_vigilance_sweep.py`, `plot_vigilance_sweep.R`, `results/vigilance/` | Three-parameter listener from `reports/背景化共识与认知警觉.md`: layered scrutiny ω, challenge cost c, leak λ from CG acceptance into belief |
 | **Candidate 1 (current focus)** | `cg_update_model.py`, `test_cg_update_model.py`, `run_cg_update_sweep.py`, `plot_cg_update_sweep.R`, `results/cg_update/` | CG as a distribution (Anderson 2021), markers as CG updates; S&T's research strategy (graded prior and QUD effects that a categorical analysis cannot derive) |

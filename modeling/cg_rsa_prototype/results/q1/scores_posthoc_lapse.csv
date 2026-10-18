@@ -1,0 +1,4 @@
+model,lapse,log_likelihood,share_of_explainable_ll
+"framework v1, best comprehension fit + lapse (post hoc, 1 param fitted)",0.8130000000000001,-693.9659398522926,0.32023755853975944
+"framework v1, top 5% ensemble + lapse (post hoc, 1 param fitted)",0.998,-703.1117852810484,2.782460130134697e-06
+"framework v1, default parameters (no fit) + lapse (post hoc, 1 param fitted)",0.994,-703.1100609686044,6.315794030513418e-05

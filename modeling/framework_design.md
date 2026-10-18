@@ -145,6 +145,16 @@ The phenomenon library is in `phenomena.py`, with lenient sign criteria, and the
 2. **The strict D1–D4 region of the full model is small** (19 of 400), mainly because D2 (Thoma) holds in only 10% of draws.
 3. **Criteria are signs only.** No quantitative fit to H8 has been attempted yet.
 
+### 7.1 Full held-out run (automated, 2026-10-18)
+
+Ten held-out phenomena have now been tested; the details are in `RESEARCH_LOG.md`, under "Summary of the automated run", and in `cg_rsa_prototype/results/protocol/fig_heldout_overview.png`.
+
+- **Results in the full model's D1-consistent region:**
+  - eight of ten hold in at least 85% of draws;
+  - H6 fails its preregistered criterion;
+  - the quantitative production transfer fails.
+- **The strong reading of *ja* is required by three independent held-out phenomena** (H5, H1, H3), and the weak reading by D2. This is the central evidence for lexical uncertainty over *ja*'s two readings.
+
 ## 8 Immediate next steps
 
 1. **Quantitative held-out test of H8.**

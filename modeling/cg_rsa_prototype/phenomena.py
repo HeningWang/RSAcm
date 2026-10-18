@@ -94,6 +94,109 @@ def h5_bare_redundancy(params: m.Params) -> dict[str, float]:
     return {"bare_shared_minus_new": shared - new, "met": shared < new}
 
 
+def h7_consensus_messaging(params: m.Params) -> dict[str, float]:
+    """Consensus messaging (van Stekelenburg et al. 2022; Većkalov et al. 2024): a message that
+    many accept p shifts perceived consensus strongly and belief in p weakly (both positive).
+    Partly built in: P(p | c) = b0 + (1 - b0) c makes the belief shift smaller than the
+    consensus shift unless speaker-type inference intervenes."""
+    post = m.posterior(replace(params, reliability=NEUTRAL))
+    d_consensus = post["consensus"][m.MANY] - post["consensus"][m.NULL]
+    d_belief = post["belief_p"][m.MANY] - post["belief_p"][m.NULL]
+    return {"consensus_shift": d_consensus, "belief_shift": d_belief,
+            "met": d_consensus > d_belief > 0}
+
+
+def h1_wh_answer(params: m.Params) -> dict[str, float]:
+    """Zimmermann 2011: ja is degraded in answers to wh-questions. Derived from one assumption:
+    asking a question reveals that the asker does not know p (speaker's belief that the hearer
+    knows p ~ 0). Same informative goal and consensus in both contexts; only that belief differs."""
+    goal = GOAL_LOW
+    answer = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.02, consensus_in_cg=False)[1]
+    statement = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=None, consensus_in_cg=False)[1]
+    return {"ja_answer": answer, "ja_statement": statement, "met": answer < statement}
+
+
+def h4_supporting_unit(params: m.Params) -> dict[str, float]:
+    """Döring & Repp 2019; Seemann & Scheffler 2025: ja is preferred in supporting units
+    (evidence) over claims. Epistemic account: evidence is typically established (high
+    consensus), the claim argued for is contested (low consensus). Same goal distribution."""
+    goal = np.full(m.BETA_GRID.size, 1.0 / m.BETA_GRID.size)
+    evidence = m.production(params, 0.8, goal, (m.BARE, m.JA), consensus_in_cg=False)[1]
+    claim = m.production(params, 0.3, goal, (m.BARE, m.JA), consensus_in_cg=False)[1]
+    return {"ja_evidence": evidence, "ja_claim": claim, "met": evidence > claim}
+
+
+def _doubt(params: m.Params, utterance: int) -> dict[str, float]:
+    """Listener who did not know p: posterior probability that each conjunct of the utterance is false."""
+    joint = m.listener_joint(replace(params, reliability=NEUTRAL))[..., utterance]  # (p, C, h, e, b, tau, B, L)
+    joint = joint * (np.arange(2) == 0)[None, None, :, None, None, None, None, None]  # hearer did not know p
+    post = joint / joint.sum()
+    by_p_c_lex = post.sum(axis=(2, 3, 4, 5, 6))  # (p, C, L)
+    c = m.C_GRID[None, :, None]
+    weak_false = (c < params.theta_weak) & (np.arange(2)[None, None, :] == 0)
+    strong_false = np.arange(2)[None, None, :] == 1  # "the hearer knows p" is false for this hearer
+    return {
+        "p_false": float(by_p_c_lex[0].sum()),
+        "ja_claim_false": float((by_p_c_lex * (weak_false | strong_false)).sum()),
+        "bek_claim_false": float((by_p_c_lex * (c < params.theta_bek)).sum()),
+    }
+
+
+def h3_rejection_target(params: m.Params) -> dict[str, float]:
+    """Döring 2016: a hearer who did not know p rejects ja's content with a meta-move
+    ("Woher soll ich das wissen?") rather than "Nein" (which targets p). Derived rule: object to
+    the conjunct most likely false. Met if ja's CG claim is doubted more than p."""
+    d = _doubt(params, m.JA)
+    return {"ja_claim_doubt": d["ja_claim_false"], "p_doubt_after_ja": d["p_false"],
+            "met": d["ja_claim_false"] > d["p_false"]}
+
+
+def n2_bek_deniable(params: m.Params) -> dict[str, float]:
+    """New prediction: bekanntlich's consensus claim is directly doubted ("Nein, das ist nicht
+    allgemein bekannt") by a hearer who did not know p, more than p itself."""
+    d = _doubt(params, m.BEK)
+    return {"bek_claim_doubt": d["bek_claim_false"], "p_doubt_after_bek": d["p_false"],
+            "met": d["bek_claim_false"] > d["p_false"]}
+
+
+def h2_perceivable_vs_news(params: m.Params) -> dict[str, float]:
+    """Zimmermann 2011; Döring 2016: discourse-initial ja is fine for perceivable p ("Es schneit ja!")
+    but odd for news to a stranger. Same mechanism as H1/H5 (speaker's belief that the hearer
+    knows p), so not independent evidence."""
+    goal = GOAL_LOW
+    perceivable = m.production(params, 0.5, goal, (m.BARE, m.JA), hearer_belief=0.95, consensus_in_cg=False)[1]
+    news = m.production(params, 0.05, goal, (m.BARE, m.JA), hearer_belief=0.02, consensus_in_cg=False)[1]
+    return {"ja_perceivable": perceivable, "ja_news": news, "met": perceivable > news}
+
+
+def _speaker_choice(params: m.Params, tau: int, consensus: float, hearer_belief: float,
+                    goal: np.ndarray, options: tuple[int, ...]) -> np.ndarray:
+    ci = int(np.argmin(np.abs(m.C_GRID - consensus)))
+    e_prior = np.array([1.0 - params.prior_strong_evidence, params.prior_strong_evidence])
+    lex_prior = m._lexicon_prior(params)
+    probs = np.zeros(len(options))
+    for li, lex in enumerate(m.LEXICA):
+        if lex_prior[li] == 0:
+            continue
+        s1 = m.speaker(params, lex, hearer_belief=hearer_belief)[1, :, ci, tau][..., list(options)]
+        s1 = s1 / s1.sum(axis=-1, keepdims=True)
+        probs += lex_prior[li] * np.einsum("e,g,egu->u", e_prior, goal, s1)
+    return probs
+
+
+def h6_manipulative_use(params: m.Params) -> dict[str, float]:
+    """Döring 2016: 'manipulative' uses (claiming shared status that does not hold) occur with
+    shared-knowledge items (ja, doch, eben, halt) but not with speaker-only items (wohl, schon).
+    Here: when p is contested and new to the hearer, a deceptive persuader uses ja more than an
+    honest speaker does, but not soviel ich weiß (the speaker-only item in the model)."""
+    options = (m.BARE, m.JA, m.BEK, m.SVIW)
+    deceptive = _speaker_choice(params, 0, 0.3, 0.05, GOAL_HIGH, options)
+    honest = _speaker_choice(params, 1, 0.3, 0.05, GOAL_HIGH, options)
+    ja_excess = deceptive[1] - honest[1]
+    sviw_excess = deceptive[3] - honest[3]
+    return {"ja_excess": ja_excess, "sviw_excess": sviw_excess, "met": ja_excess > 0 >= sviw_excess}
+
+
 DEVELOPMENT: dict[str, Callable[[m.Params], dict[str, float]]] = {
     "D1_own_comprehension": d1_own_comprehension,
     "D2_thoma": d2_thoma,
@@ -104,6 +207,13 @@ HELD_OUT: dict[str, Callable[[m.Params], dict[str, float]]] = {
     "H8_production": h8_production,
     "H9_sviw_goal": h9_sviw_goal,
     "H5_bare_redundancy": h5_bare_redundancy,
+    "H7_consensus_messaging": h7_consensus_messaging,
+    "H1_wh_answer": h1_wh_answer,
+    "H4_supporting_unit": h4_supporting_unit,
+    "H3_rejection_target": h3_rejection_target,
+    "N2_bek_deniable": n2_bek_deniable,
+    "H2_perceivable_vs_news": h2_perceivable_vs_news,
+    "H6_manipulative_use": h6_manipulative_use,
 }
 
 
