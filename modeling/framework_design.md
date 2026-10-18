@@ -155,6 +155,36 @@ Ten held-out phenomena have now been tested; the details are in `RESEARCH_LOG.md
   - the quantitative production transfer fails.
 - **The strong reading of *ja* is required by three independent held-out phenomena** (H5, H1, H3), and the weak reading by D2. This is the central evidence for lexical uncertainty over *ja*'s two readings.
 
+### 7.2 Framework v2: item-specific lexica (2026-10-18)
+
+**Change from v1.**
+- Presupposition triggers (*auch*, *wieder*, factives) get their own utterance, with the weak meaning (p is established).
+- *ja* keeps lexical uncertainty between its weak and strong readings.
+- Each paradigm declares its alternative set. Thoma, Giunta and Mazzarella compare presupposition with assertion, so D2–D4 use {null, bare, presup, bek, many, sviw}; all *ja* phenomena use the v1 set and are numerically identical to v1, as a regression test confirms.
+
+**Results** (`cg_rsa_prototype/results/protocol/heldout.csv`, 400 draws). The D1–D4-consistent region of the full model grows from 19 to 128 draws. Within it:
+- H8 94%;
+- H9, H5, H1, H4, N2, H2 100%;
+- H3 98%;
+- H7 84%;
+- H6 29% (still failing as preregistered).
+
+**Revised theoretical conclusion.** In v1 the weak reading of *ja* looked necessary because D2 (Thoma) needed it. That was an artefact of using *ja* as the stand-in for presupposition triggers in general. In v2:
+- *ja* strong only has a non-empty D1–D4 region (133 draws) and passes every held-out phenomenon;
+- *ja* weak only still fails H5, H1 and H3.
+
+The data now favour a strong reading of *ja* (Karagjosova, Döring, Gutzmann: p is shared with the hearer), with the weak reading carried by presupposition triggers. Lexical uncertainty over *ja* is not required by the current phenomena.
+
+**New discriminating prediction N4.** Does *ja* itself persuade more than a bare assertion when p is new to the hearer? Across 150 nuisance draws:
+
+| Reading | Share of draws with *ja* > bare | Median difference |
+|---|---|---|
+| strong only | 1% | −.033 |
+| lexical uncertainty | 29% | −.009 |
+| weak only | 75% | +.006 |
+
+Design A of the planned experiment (bare / *ja* × hearer knowledge) tests this directly.
+
 ## 8 Immediate next steps
 
 1. **Quantitative held-out test of H8.**

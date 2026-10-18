@@ -53,3 +53,29 @@ def test_params_immutable_and_variant_validated():
         m.Params().alpha = 2.0  # type: ignore[misc]
     with pytest.raises(ValueError):
         m.listener_joint(m.Params(variant="half"))
+
+
+def test_presupposition_has_weak_meaning_independent_of_ja_lexicon():
+    params = m.Params()
+    weak = m.truth_table(params, "weak")[m.PRESUP]
+    strong = m.truth_table(params, "strong")[m.PRESUP]
+    np.testing.assert_array_equal(weak, strong)
+    np.testing.assert_array_equal(weak, m.truth_table(params, "weak")[m.JA])
+
+
+def test_alternative_sets_exclude_utterances():
+    params = m.Params()
+    ja_set = m.speaker(params, "weak")
+    presup_set = m.speaker(params, "weak", alternatives=m.PRESUP_ALTERNATIVES)
+    assert ja_set[..., m.PRESUP].max() == 0.0
+    assert presup_set[..., m.JA].max() == 0.0
+    np.testing.assert_allclose(presup_set.sum(axis=-1), 1.0)
+
+
+def test_v2_equals_v1_on_ja_paradigms():
+    """The ja alternative set is the v1 set: presup has zero weight, and D1 at default
+    parameters reproduces the v1 values (goal ja-bek -0.026, belief ja-bek +0.116)."""
+    assert m.listener_joint(m.Params())[..., m.PRESUP].max() == 0.0
+    d1 = ph.d1_own_comprehension(m.Params())
+    assert d1["goal_ja_minus_bek"] == pytest.approx(-0.026, abs=1e-3)
+    assert d1["belief_ja_minus_bek"] == pytest.approx(0.116, abs=1e-3)

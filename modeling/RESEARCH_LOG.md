@@ -9,7 +9,7 @@ Purpose: hand-off state for automated research runs. Read this file first after 
 - **Lenient success.** One or two self-consistent held-out generalisations count as a proof of concept; not every phenomenon needs to work. Report failures plainly.
 - **Mark built-in results.** Mark what is derived and what is built in, and record any change made after looking at a held-out phenomenon.
 
-## Current framework (v1)
+## Current framework (v2; v1 kept for reference)
 
 - **Code.** `modeling/cg_rsa_prototype/landscape_model.py`, with phenomena in `phenomena.py` and the protocol in `run_protocol.py`.
 - **Frozen.** First freeze at commit `8354222c` (2026-10-18).
@@ -151,3 +151,17 @@ Figure: `results/protocol/fig_heldout_overview.png` (D1-consistent region). Tabl
    - N1: hearer-knowledge crossover;
    - N2: bek deniable;
    - N3: no discourse-role preference for established conclusions.
+
+## Framework v2 (2026-10-18)
+
+- **Change:** item-specific lexica, so presupposition triggers have the weak reading only and *ja* keeps lexical uncertainty. Each paradigm has its own alternative set. On *ja* paradigms v2 is identical to v1 (regression test).
+- **Results:** the D1–D4 region of the full model holds 128 of 400 draws (v1: 19). Held-out rates in that region: H8 94%; H9, H5, H1, H4, N2, H2 100%; H3 98%; H7 84%; H6 29%.
+- **Revised conclusion.** The v1 evidence for the weak reading of *ja* came from D2 and was an artefact of conflating *ja* with presupposition triggers. In v2:
+  - *ja* strong only passes everything (D1–D4 region of 133 draws);
+  - *ja* weak only fails H5, H1 and H3.
+  - The current phenomena therefore favour a strong reading of *ja*, with presupposition triggers carrying the weak reading.
+- **New prediction N4.** *ja* versus bare persuasion for hearer-new p:
+  - strong only: *ja* < bare (1% of draws positive);
+  - weak only: *ja* > bare (75% positive).
+  - This decides whether the weak reading of *ja* is needed; test it in CogSci design A.
+- **Freeze:** v2 is frozen at the commit that adds this entry; the hash is recorded in `framework_design.md` §5.

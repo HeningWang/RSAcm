@@ -1,4 +1,7 @@
-"""Phenomenon library for framework v1 (modeling/framework_design.md, Section 4).
+"""Phenomenon library for framework v2 (modeling/framework_design.md, Section 4).
+
+v2: D2-D4 (generic presupposition triggers) use the presupposition utterance with
+the presupposition alternative set; all ja phenomena are unchanged from v1.
 
 Each phenomenon is a statistic computed from landscape_model plus a sign
 criterion. Criteria are deliberately lenient (sign / ordering only), written
@@ -35,28 +38,32 @@ def d1_own_comprehension(params: m.Params) -> dict[str, float]:
             "met": abs(goal_diff) < 0.05 and belief_diff > 0}
 
 
+PRESUP_PARADIGM = {"alternatives": m.PRESUP_ALTERNATIVES}  # v2: presupposition triggers, weak reading
+
+
 def d2_thoma(params: m.Params) -> dict[str, float]:
     ads = replace(params, reliability=ADVERTISER)
-    new, supp = m.posterior(ads, hearer_knew=0), m.posterior(ads, hearer_knew=1)
-    adv_new = new["belief_p"][m.JA] - new["belief_p"][m.BARE]
-    adv_supp = supp["belief_p"][m.JA] - supp["belief_p"][m.BARE]
+    new = m.posterior(ads, hearer_knew=0, **PRESUP_PARADIGM)
+    supp = m.posterior(ads, hearer_knew=1, **PRESUP_PARADIGM)
+    adv_new = new["belief_p"][m.PRESUP] - new["belief_p"][m.BARE]
+    adv_supp = supp["belief_p"][m.PRESUP] - supp["belief_p"][m.BARE]
     return {"advantage_new": adv_new, "interaction": adv_new - adv_supp,
             "met": adv_new > 0 and adv_new > adv_supp}
 
 
 def d3_giunta(params: m.Params) -> dict[str, float]:
     def gap(reliability: float) -> float:
-        post = m.posterior(replace(params, reliability=reliability), hearer_knew=0, memory=0)
-        return (1.0 - post["belief_p"][m.BARE]) - (1.0 - post["belief_p"][m.JA])
+        post = m.posterior(replace(params, reliability=reliability), hearer_knew=0, memory=0, **PRESUP_PARADIGM)
+        return (1.0 - post["belief_p"][m.BARE]) - (1.0 - post["belief_p"][m.PRESUP])
     reliable, unreliable = gap(NEUTRAL), gap(UNRELIABLE)
     return {"gap_reliable": reliable, "gap_shrinks": reliable - unreliable,
             "met": reliable > 0 and reliable > unreliable}
 
 
 def d4_mazzarella(params: m.Params) -> dict[str, float]:
-    trust = m.posterior(replace(params, reliability=NEUTRAL), p_revealed=0)["trust"]
-    diff = trust[m.JA] - trust[m.BARE]
-    implicate = trust[m.MANY] - max(trust[m.JA], trust[m.BARE])
+    trust = m.posterior(replace(params, reliability=NEUTRAL), p_revealed=0, **PRESUP_PARADIGM)["trust"]
+    diff = trust[m.PRESUP] - trust[m.BARE]
+    implicate = trust[m.MANY] - max(trust[m.PRESUP], trust[m.BARE])
     return {"trust_presup_minus_bare": diff, "implicate_advantage": implicate,
             "met": abs(diff) < 0.10 and implicate > 0}
 

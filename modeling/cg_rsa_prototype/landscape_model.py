@@ -1,9 +1,12 @@
-"""Framework v1: truth conditions over an epistemic landscape (modeling/framework_design.md).
+"""Framework v2: truth conditions over an epistemic landscape (modeling/framework_design.md).
 
-Extends principled_model.py with the landscape components needed for the
-held-out phenomena: the speaker's evidence (for soviel ich weiß) and the
-speaker's belief about the hearer (for contexts where she knows whether the
-hearer knows p).
+v1 (commit 8354222c) extended principled_model.py with the speaker's evidence
+(for soviel ich weiß) and the speaker's belief about the hearer. v2 adds
+item-specific lexica: presupposition triggers (auch, wieder, factives) carry
+only the weak "established" meaning, while ja keeps lexical uncertainty between
+its weak and strong readings. Presupposition triggers and ja are not
+alternatives to each other, so each paradigm declares its alternative set;
+on every ja paradigm v2 is identical to v1.
 
 Landscape components (listener's state space):
   p   p is true
@@ -20,6 +23,7 @@ Utterances, with truth-conditional conjuncts over the landscape:
   bek   p, and c >= theta_bek
   many  c >= theta_many                 ("many believe p")
   sviw  p, and e = weak                 ("soviel ich weiß": limited evidence)
+  presup p, and c >= theta_weak         (presupposition trigger; weak reading only)
 
 Literal listener: each conjunct is fallible testimony. The conjunct p is
 accepted with credence rho_strong or rho_weak depending on the speaker's
@@ -34,8 +38,11 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-UTTERANCES: tuple[str, ...] = ("null", "bare", "ja", "bek", "many", "sviw")
-NULL, BARE, JA, BEK, MANY, SVIW = range(len(UTTERANCES))
+UTTERANCES: tuple[str, ...] = ("null", "bare", "ja", "bek", "many", "sviw", "presup")
+NULL, BARE, JA, BEK, MANY, SVIW, PRESUP = range(len(UTTERANCES))
+# Alternative sets per paradigm: ja paradigms (v1 set) and presupposition paradigms
+JA_ALTERNATIVES: tuple[int, ...] = (NULL, BARE, JA, BEK, MANY, SVIW)
+PRESUP_ALTERNATIVES: tuple[int, ...] = (NULL, BARE, PRESUP, BEK, MANY, SVIW)
 C_GRID = np.linspace(0.05, 0.95, 10)
 BETA_GRID = np.linspace(0.0, 1.0, 5)
 LEXICA: tuple[str, ...] = ("weak", "strong")
@@ -65,6 +72,7 @@ class Params:
     cost_bek: float = 0.25
     cost_many: float = 0.25
     cost_sviw: float = 0.3
+    cost_presup: float = 0.15
     reliability: float = 0.8
     memory_accuracy: float = 0.75
     variant: str = "full"
@@ -115,6 +123,7 @@ def conjuncts(params: Params, lexicon: str) -> list[list[tuple[str, np.ndarray]]
         [("p", g["p"]), ("other", g["c"] >= params.theta_bek)],
         [("other", g["c"] >= params.theta_many)],
         [("p", g["p"]), ("other", g["weak_evidence"])],
+        [("p", g["p"]), ("other", g["c"] >= params.theta_weak)],
     ]
 
 
@@ -147,16 +156,20 @@ def truth_table(params: Params, lexicon: str) -> np.ndarray:
 
 
 def speaker(params: Params, lexicon: str, hearer_belief: float | None = None,
-            known_consensus: int | None = None) -> np.ndarray:
+            known_consensus: int | None = None,
+            alternatives: tuple[int, ...] = JA_ALTERNATIVES) -> np.ndarray:
     """S1(u | b, e, c, tau, beta), shape (2 b, 2 e, C, 2 tau, B, U).
 
     hearer_belief: the speaker's probability that the hearer knows p; default c.
     known_consensus: grid index of a consensus level that is already common ground, so
     conveying it is uninformative (production experiment contexts).
+    alternatives: utterances available in the paradigm; others get probability 0.
     """
     l0 = literal_listener(params, lexicon, known_consensus)
     truth = truth_table(params, lexicon)
-    cost = np.array([0.0, params.cost_bare, params.cost_ja, params.cost_bek, params.cost_many, params.cost_sviw])
+    cost = np.array([0.0, params.cost_bare, params.cost_ja, params.cost_bek, params.cost_many, params.cost_sviw,
+                     params.cost_presup])
+    available = np.isin(np.arange(len(UTTERANCES)), alternatives).astype(float)[:, None, None, None]
     # Informativeness about (p, c, e) as the speaker sees them; hearer knowledge marginalised in L0
     inform = np.maximum(np.log(np.maximum(l0.sum(axis=3), 1e-12)), LOG_FLOOR)  # (U, p, C, e)
     persuade = np.maximum(np.log(np.maximum(l0[:, 1].sum(axis=(1, 2, 3)), 1e-12)), LOG_FLOOR)  # (U,)
@@ -168,7 +181,7 @@ def speaker(params: Params, lexicon: str, hearer_belief: float | None = None,
     for bi, beta in enumerate(BETA_GRID):
         utility = (1.0 - beta) * inform + beta * persuade[:, None, None, None] - cost[:, None, None, None]
         scores = params.alpha * utility
-        base = np.exp(scores - scores.max(axis=0, keepdims=True))  # (U, b, C, e)
+        base = available * np.exp(scores - scores.max(axis=0, keepdims=True))  # (U, b, C, e)
         honest = (params.eps_sincerity + (1.0 - params.eps_sincerity) * sincerity) * base
         for tau, weights in ((0, base), (1, honest)):
             normalised = weights / weights.sum(axis=0, keepdims=True)  # (U, b, C, e)
@@ -184,7 +197,8 @@ def _lexicon_prior(params: Params) -> np.ndarray:
     return np.array([1.0 - params.prior_strong_lexicon, params.prior_strong_lexicon])
 
 
-def listener_joint(params: Params, known_consensus: int | None = None) -> np.ndarray:
+def listener_joint(params: Params, known_consensus: int | None = None,
+                   alternatives: tuple[int, ...] = JA_ALTERNATIVES) -> np.ndarray:
     """Unnormalised P(p, c, h, e, b, tau, beta, lexicon, u), shape (2, C, 2, 2, 2, 2, B, L, U).
 
     known_consensus: grid index of a consensus level that is common ground in the context
@@ -207,7 +221,8 @@ def listener_joint(params: Params, known_consensus: int | None = None) -> np.nda
     beta_prior = np.full(BETA_GRID.size, 1.0 / BETA_GRID.size)
     lex_prior = _lexicon_prior(params)
 
-    s1 = np.stack([speaker(params, lex, known_consensus=known_consensus) for lex in LEXICA])  # (L, b, e, C, tau, B, U)
+    s1 = np.stack([speaker(params, lex, known_consensus=known_consensus, alternatives=alternatives)
+                   for lex in LEXICA])  # (L, b, e, C, tau, B, U)
     # -> (C, e, b, tau, B, L, U), then align to (p, C, h, e, b, tau, B, L, U)
     s1 = np.transpose(s1, (3, 2, 1, 4, 5, 0, 6))[None, :, None]  # (1, C, 1, e, b, tau, B, L, U)
     joint = (
@@ -224,8 +239,9 @@ AXES = "pchebtgl"  # p, c, h, e, b, tau, beta(goal), lexicon; utterance u last
 
 
 def posterior(params: Params, hearer_knew: int | None = None, memory: int | None = None,
-              p_revealed: int | None = None, known_consensus: int | None = None) -> dict[str, np.ndarray]:
-    joint = listener_joint(params, known_consensus)
+              p_revealed: int | None = None, known_consensus: int | None = None,
+              alternatives: tuple[int, ...] = JA_ALTERNATIVES) -> dict[str, np.ndarray]:
+    joint = listener_joint(params, known_consensus, alternatives)
     if hearer_knew is not None:
         joint = joint * (np.arange(2) == hearer_knew)[None, None, :, None, None, None, None, None, None]
     if memory is not None:
