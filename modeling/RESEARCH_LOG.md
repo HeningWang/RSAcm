@@ -164,4 +164,4 @@ Figure: `results/protocol/fig_heldout_overview.png` (D1-consistent region). Tabl
   - strong only: *ja* < bare (1% of draws positive);
   - weak only: *ja* > bare (75% positive).
   - This decides whether the weak reading of *ja* is needed; test it in CogSci design A.
-- **Freeze:** v2 is frozen at the commit that adds this entry; the hash is recorded in `framework_design.md` §5.
+- **Freeze:** v2 is frozen at commit `7aeb1cca`.
