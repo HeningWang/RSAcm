@@ -96,6 +96,11 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:36px;font-size:22px}
 .bands.tight .band{font-size:20px;padding:11px 0 11px 22px;grid-template-columns:300px minmax(0,1fr)}
 .bands.tight .band::before{top:12px;height:24px}
 .statement.tight{margin-top:36px}
+.spine.tight{margin-top:18px}
+.spine.tight .spine-item{padding:9px 0 9px 56px;font-size:19px}
+.spine.tight .spine-item::before{font-size:28px;top:3px}
+.spine.tight .spine-item b{font-size:20px}
+.ledger.compact{margin-top:24px}
 .eq-big{margin:30px 0 0;padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;font-family:var(--serif);font-size:32px;color:var(--dark)}
 """
 

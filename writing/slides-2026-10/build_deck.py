@@ -1,9 +1,11 @@
-"""Build v2 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
+"""Build v3 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
+
+v3 adds the knowledge/belief distinction and the two notions of common ground built on it.
 
 v1 (build_deck_v1.py, rsacm_meeting_2026-10.html) is kept for provenance.
 Inputs: csp_anchor.css, deck_common.py, figures/*.png (make_slide_figures.R),
 writing/abstract/overview.png and the norming/production plots of the LE 2026 abstract.
-Output: rsacm_meeting_2026-10_v2.html (single self-contained file).
+Output: rsacm_meeting_2026-10_v3.html (single self-contained file); v2 HTML/PDF are kept.
 
 Usage (from this directory):  python3 build_deck.py
 """
@@ -12,7 +14,7 @@ from __future__ import annotations
 
 from deck_common import HERE, ROOT, Deck, band, img, rail_note, references_pages
 
-OUT = HERE / "rsacm_meeting_2026-10_v2.html"
+OUT = HERE / "rsacm_meeting_2026-10_v3.html"
 FIG = HERE / "figures"
 IMAGES = {
     "overview": ROOT / "writing" / "abstract" / "overview.png",
@@ -47,9 +49,9 @@ def verdict(good: str, gap: str) -> str:
             f'<div class="gap"><b>What it leaves open</b>{gap}</div></div>')
 
 
-def spine(items: list[tuple[str, str]]) -> str:
+def spine(items: list[tuple[str, str]], tight: bool = False) -> str:
     rows = "".join(f'<div class="spine-item"><b>{h}</b>{t}</div>' for h, t in items)
-    return f'<div class="spine">{rows}</div>'
+    return f'<div class="spine{" tight" if tight else ""}">{rows}</div>'
 
 
 def part_motivation(d: Deck) -> None:
@@ -116,13 +118,42 @@ def part_background(d: Deck) -> None:
         + "</div>",
         "Stalnaker (2002); Krifka (2008); Clark (2006); Repp (2013)", label="cg")
     d.content(
+        "Knowledge and belief", "Knowing p entails that p is true; believing p does not",
+        '<div class="exl">'
+        + ex("6a", 'Der Klimawandel ist <mark>bekanntlich</mark> menschengemacht, <span class="jdg">#</span>aber das stimmt nicht.',
+             "Climate change is, as is known, man-made, # but that is not true.", "factive")
+        + ex("6b", 'Der Klimawandel ist <mark>ja</mark> menschengemacht, <span class="jdg">#</span>aber das stimmt nicht.',
+             "Climate change is, as you know, man-made, # but that is not true.", "factive")
+        + ex("6c", '<mark>Viele glauben</mark>, dass der Klimawandel menschengemacht ist, aber das stimmt nicht.',
+             "Many believe that climate change is man-made, but that is not true.", "non-factive")
+        + '</div><div class="bands tight">'
+        + band("Knowledge expressions", "ja (‘as you know’), bekanntlich (from bekannt ‘known’), soviel ich weiß "
+               "(‘as far as I know’): the speaker is committed to p", "")
+        + band("Belief expressions", "viele glauben (‘many believe’), angeblich (‘allegedly’), ich bin überzeugt "
+               "(‘I am convinced’): an attitude is reported, p itself may be false", "opal")
+        + "</div>",
+        label="know_believe")
+    d.content(
+        "Two notions of common ground", "Shared knowledge and shared acceptance, and how each is built",
+        '<div class="duo"><div><h3>Common knowledge</h3>'
+        '<p>p is true, everyone knows p, everyone knows that everyone knows p, and so on.</p>'
+        '<p>Built from shared evidence: physical co-presence, linguistic co-presence, community membership. '
+        'It is factive, so a false p cannot be common knowledge.</p></div>'
+        '<div><h3 class="alt">Common ground as acceptance</h3>'
+        '<p>The propositions the interlocutors mutually accept for the purposes of the conversation.</p>'
+        '<p>Built by assertion and acceptance, or by presupposition and accommodation. Acceptance can fall short of '
+        'belief, and belief can fall short of truth.</p></div></div>'
+        '<p class="under">A conversation updates what is accepted; consensus markers claim what is known. A claim that p is '
+        'known can therefore fail in two ways: p is false, or p is not accepted by those it is said to be known to.</p>',
+        "Lewis (1969); Clark &amp; Marshall (1981); Stalnaker (2002); Lewis (1979)", label="cg_notions")
+    d.content(
         "Uses of ja", "ja is natural when p is shared, perceivable, or supports another move",
         '<div class="exl">'
-        + ex("6", "Peter ist <mark>ja</mark> Arzt, er kann dir helfen.",
+        + ex("7", "Peter ist <mark>ja</mark> Arzt, er kann dir helfen.",
              "Peter is a doctor, as you know; he can help you.", "reminder")
-        + ex("7", "Es schneit <mark>ja</mark>!", "It’s snowing, look!", "perceivable",
+        + ex("8", "Es schneit <mark>ja</mark>!", "It’s snowing, look!", "perceivable",
              "Speaker and listener step outside together:")
-        + ex("8", "Zieh deine Jacke an, es ist <mark>ja</mark> kalt.",
+        + ex("9", "Zieh deine Jacke an, es ist <mark>ja</mark> kalt.",
              "Put your jacket on, it’s cold (as you can feel).", "justification")
         + '</div><p class="under">ja prefers supporting units (evidence, justification, background) over the claim they '
         'support, and adding ja to two clauses raises readers’ choice of a causal connective from 7% to 17%.</p>',
@@ -130,21 +161,21 @@ def part_background(d: Deck) -> None:
     d.content(
         "Limits of ja", "Four contexts in which ja is odd or cannot be targeted directly",
         '<div class="exl">'
-        + ex("9", '<span class="jdg">#</span>Ich habe <mark>ja</mark> eine Tochter.',
+        + ex("10", '<span class="jdg">#</span>Ich habe <mark>ja</mark> eine Tochter.',
              "I have a daughter, as you know.", "news · H2", "Said to a passer-by:")
-        + ex("10", 'Wer hat gewonnen? — <span class="jdg">#</span>Bayern hat <mark>ja</mark> gewonnen.',
+        + ex("11", 'Wer hat gewonnen? — <span class="jdg">#</span>Bayern hat <mark>ja</mark> gewonnen.',
              "Who won? — Bayern won, as you know.", "wh-answer · H1")
-        + ex("11", "Der Zug fällt <mark>ja</mark> aus. — Woher soll ich das wissen? / Nein, …",
+        + ex("12", "Der Zug fällt <mark>ja</mark> aus. — Woher soll ich das wissen? / Nein, …",
              "The train is cancelled, as you know. — How should I know that? / No, … (targets p only)",
              "rejection · H3")
-        + ex("12", '<span class="jdg">?</span>Es regnet. &nbsp;vs.&nbsp; Es regnet <mark>ja</mark>.',
+        + ex("13", '<span class="jdg">?</span>Es regnet. &nbsp;vs.&nbsp; Es regnet <mark>ja</mark>.',
              "Both look at the rain: a bare assertion presents the obvious as news.", "redundancy · H5")
         + "</div>",
         "Zimmermann (2011); Döring (2016); Kaufmann &amp; Kaufmann (2012)", label="ja_limits")
     d.content(
         "Strategic uses of ja", "Presenting new information as shared to make a premise hard to attack",
         '<div class="exl">'
-        + ex("13", "Wolfgang Schäuble hat <mark>ja</mark> die neuesten Umfragedaten bekanntgegeben.",
+        + ex("14", "Wolfgang Schäuble hat <mark>ja</mark> die neuesten Umfragedaten bekanntgegeben.",
              "Wolfgang Schäuble has, as you know, published the latest polling data.", "manipulative · H6",
              "Helmut Kohl, Bundestag speech, as evidence for a claim about public opinion:")
         + '</div><div class="bands">'
@@ -157,10 +188,10 @@ def part_background(d: Deck) -> None:
     d.content(
         "ja versus bekanntlich", "Whose common ground each marker appeals to",
         '<div class="exl">'
-        + ex("14", 'Zieh deine Jacke an, es ist <mark>ja</mark> kalt. / <span class="jdg">#</span>… es ist <mark>bekanntlich</mark> kalt.',
+        + ex("15", 'Zieh deine Jacke an, es ist <mark>ja</mark> kalt. / <span class="jdg">#</span>… es ist <mark>bekanntlich</mark> kalt.',
              "ja can draw on what both experience right now; bekanntlich cannot", "personal CG",
              "Stepping outside into the cold:")
-        + ex("15", 'So, wer hat gewonnen? — <span class="jdg">#</span>Bayern hat <mark>ja</mark> gewonnen. / ?… <mark>bekanntlich</mark> gewonnen.',
+        + ex("16", 'So, wer hat gewonnen? — <span class="jdg">#</span>Bayern hat <mark>ja</mark> gewonnen. / ?… <mark>bekanntlich</mark> gewonnen.',
              "the asker does not know p, so a claim of shared knowledge fails; a community may still know it",
              "communal CG", "Father after the match:")
         + '</div><div class="bands">'
@@ -375,9 +406,9 @@ def part_model(d: Deck) -> None:
         "Epistemic landscape", "The state the listener reasons about",
         '<div class="bands">'
         + band("p", "whether the proposition is true")
-        + band("c", "the share of the relevant community that accepts p; truth tracks consensus: "
+        + band("c", "the share of the relevant community that accepts (believes) p; truth tracks consensus: "
                "<span class=\"math\">P(p | c) = b₀ + (1 − b₀) c</span>", "red")
-        + band("h", "whether the listener already knew p; the listener is a community member: "
+        + band("h", "whether the listener already accepted p before the utterance (knew it, if p is true); the listener is a community member: "
                "<span class=\"math\">h ~ Bernoulli(c)</span> (self-sampling)", "green")
         + band("e", "how good the speaker’s evidence is (strong or weak)", "opal")
         + band("access", "the speaker observes c and e and holds a belief about p; the speaker does not observe h", "gold")
@@ -394,8 +425,23 @@ def part_model(d: Deck) -> None:
         '<tr><td>viele glauben</td><td class="math">c ≥ θ<sub>m</sub></td><td>community</td><td class="quiet">many believe p</td></tr>'
         '<tr><td>null</td><td class="math">—</td><td>—</td><td class="quiet">recommendation only</td></tr>'
         '</table>'
-        '<p class="under">ja is shown with its strong reading; the alternative readings follow on the next slide.</p>',
+        '<p class="under">ja is shown with its strong reading; the alternative readings follow on slide @@readings@@.</p>',
         label="lexicon")
+    d.content(
+        "Knowledge and belief in the model", "A knowledge claim is an acceptance claim plus a commitment to p (@@know_believe@@)",
+        '<table class="ledger compact"><tr><th>Utterance</th><th>Acceptance conjunct</th><th>Truth conjunct</th><th>Claim type</th></tr>'
+        '<tr><td><b>ja</b></td><td class="math">h</td><td class="math">p</td><td>the listener knows p</td></tr>'
+        '<tr><td><b>bekanntlich</b></td><td class="math">c ≥ θ<sub>b</sub></td><td class="math">p</td><td>the community knows p</td></tr>'
+        '<tr class="ours"><td><b>viele glauben</b></td><td class="math">c ≥ θ<sub>m</sub></td><td class="math">—</td><td>many believe p</td></tr>'
+        '<tr><td><b>bare</b></td><td class="math">—</td><td class="math">p</td><td>p is true</td></tr>'
+        '</table>'
+        + spine([("Acceptance, not knowledge, in the state",
+                  "h and c record who accepts p; knowledge is acceptance together with truth"),
+                 ("Belief as evidence for truth",
+                  "a belief claim reaches p only through the link between consensus and truth, P(p | c)"),
+                 ("Two ways to be wrong",
+                  "self-sampling checks the acceptance conjunct; evidence about the world checks the truth conjunct")], tight=True),
+        "Bovens &amp; Hartmann (2003)", label="model_factive")
     d.content(
         "Readings of ja as model variants", "The disputed condition (@@conditions@@) becomes a set of testable variants",
         '<table class="ledger"><tr><th>Variant</th><th>Entry for ja</th><th>Family</th></tr>'
@@ -456,6 +502,22 @@ def part_model(d: Deck) -> None:
             rail_note("Knew p", "gap disappears", "belief .89 vs. .90: a prediction not yet tested"),
         ]),
         label="mechanism")
+    d.content(
+        "Knowledge versus belief claims", "Default parameters; a listener who hears one utterance, and later learns whether p was false",
+        '<table class="ledger compact"><tr><th>Utterance</th><th class="cell">Belief in p</th><th class="cell">Perceived consensus</th>'
+        '<th class="cell">Trust</th><th class="cell">Trust after p is shown false</th></tr>'
+        '<tr><td class="quiet">null (prior)</td><td class="cell">.42</td><td class="cell">.42</td><td class="cell">.91</td><td class="cell">.92</td></tr>'
+        '<tr><td><b>bare</b></td><td class="cell">.88</td><td class="cell">.48</td><td class="cell">.84</td><td class="cell">.64</td></tr>'
+        '<tr><td><b>ja</b></td><td class="cell">.89</td><td class="cell">.58</td><td class="cell">.80</td><td class="cell">.53</td></tr>'
+        '<tr><td><b>bekanntlich</b></td><td class="cell">.88</td><td class="cell">.74</td><td class="cell">.63</td><td class="cell fail">.30</td></tr>'
+        '<tr class="ours"><td><b>viele glauben</b></td><td class="cell">.62</td><td class="cell">.65</td><td class="cell">.86</td><td class="cell">.86</td></tr>'
+        '</table>'
+        + spine([("Accountability (D4, @@vigilance@@)",
+                  "knowledge claims stake the speaker’s credibility on p; a belief report survives p’s falsity "
+                  "(more trust than after bekanntlich in 99.8% of 400 draws, than after ja in 97%)"),
+                 ("Consensus messaging (H7, @@listener_side@@)",
+                  "a belief claim moves perceived consensus (+.23) more than belief in p (+.20), because it reaches p only through consensus (83% of draws)")], tight=True),
+        label="factive_results")
 
 
 def part_evaluation(d: Deck) -> None:
@@ -584,6 +646,7 @@ REFERENCES = [
     ("Bergen, Levy &amp; Goodman (2016).", "Pragmatic reasoning through semantic inference", "Semantics &amp; Pragmatics, 9"),
     ("Bovens &amp; Hartmann (2003).", "Bayesian epistemology", "Oxford University Press"),
     ("Clark (2006).", "Context and common ground", "Encyclopedia of Language &amp; Linguistics, Elsevier"),
+    ("Clark &amp; Marshall (1981).", "Definite reference and mutual knowledge", "Elements of Discourse Understanding, Cambridge University Press"),
     ("Cremers, Wilcox &amp; Spector (2023).", "Exhaustivity and anti-exhaustivity in the RSA framework", "Cognitive Science, 47"),
     ("Degen (2023).", "The Rational Speech Act framework", "Annual Review of Linguistics, 9"),
     ("Döring (2016).", "Modal particles, discourse structure and common ground management", "PhD thesis, HU Berlin"),
@@ -599,6 +662,8 @@ REFERENCES = [
     ("Kratzer (1999).", "Beyond “Ouch” and “Oops”", "Handout, Cornell Conference on Context-Dependency"),
     ("Krifka (2008).", "Basic notions of information structure", "Acta Linguistica Hungarica, 55"),
     ("Kroll &amp; Roberts (2019).", "Stating the obvious: Of course as a focus-sensitive marker of uncontroversiality", "Sinn und Bedeutung 23"),
+    ("Lewis (1969).", "Convention: A philosophical study", "Harvard University Press"),
+    ("Lewis (1979).", "Scorekeeping in a language game", "Journal of Philosophical Logic, 8"),
     ("Lombardi Vallauri (2021).", "Manipulative shallow processing induced by presuppositions and topics", "Frontiers in Communication, 6"),
     ("Mazzarella et al. (2018).", "Saying, presupposing and implicating: How pragmatics modulates commitment", "Journal of Pragmatics, 133"),
     ("Qing, Goodman &amp; Lassiter (2016).", "A rational speech-act model of projective content", "Proceedings of CogSci 38"),
