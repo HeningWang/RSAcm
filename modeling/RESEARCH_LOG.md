@@ -179,3 +179,21 @@ Figure: `results/protocol/fig_heldout_overview.png` (D1-consistent region). Tabl
   - no_reliability: D4 27% → 0% (its region was already empty because of D3).
   - ja_weak_only: H4 in the D1–D4 region 71% → 51%.
 - **Paper:** the CogSci draft has a new "What pragmatic reasoning adds" section, and the title now names common ground management.
+
+## Disjunctive reading of ja (2026-10-28)
+
+- **Variant:** `ja_disjunctive` (post-freeze; frozen variants are byte-identical). *ja* = p ∧ (h ∨ c ≥ θ_w), the disjunctive condition of Gutzmann (common knowledge or verifiable on the spot) and Lindner/Zimmermann (shared, or the hearer has sufficient evidence). Run with `run_ablation.py --set readings`, results in `results/readings/`.
+- **Result:** it fails the same phenomena as weak-only. In the D1–D4 region (126 draws): H5 0%, H1 0%, H3 2%, H4 52%. Whenever p is established the disjunction is true whatever the hearer knows, so it cannot explain *ja*'s oddness in answers about well-known facts.
+- **N4** (`run_n4.py`, now 400 draws, with disjunctive added; earlier rows unchanged). Share of draws in which *ja* beats bare for hearer-new p:
+  - strong 1.5% (median −.033);
+  - weak 75.5% (+.007);
+  - disjunctive 75% (+.006);
+  - full 24% (−.010).
+  
+  The CogSci draft's "150 draws" was corrected to 400.
+- **Paper:**
+  - persuasion is reframed as the measurable case of CG marking;
+  - the attributions of the *ja* readings are corrected: Gutzmann/Zimmermann are disjunctive, not strong;
+  - a cross-linguistic note is added (Zimmermann 2011; Kroll & Roberts 2019, verified);
+  - the paper now says the entries are facts about epistemic states, with the CG as the listener's distribution over landscapes;
+  - Figure 1 has a disjunctive row.

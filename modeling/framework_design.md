@@ -193,6 +193,10 @@ Design A of the planned experiment (bare / *ja* × hearer knowledge) tests this 
 
 A float-tie correction of the sign criteria makes self-sampling necessary for D2 (the no-self-sampling region is now empty).
 
+### 7.4 Disjunctive reading of *ja* (2026-10-28, after the v2 freeze)
+
+`ja_disjunctive` (p ∧ (h ∨ c ≥ θ_w), after Gutzmann and Lindner/Zimmermann) fails H5, H1 and H3 like weak-only. It predicts *ja* > bare for hearer-new p (N4: 75% of draws). The data therefore favour a condition on the hearer's knowledge alone.
+
 ## 8 Immediate next steps
 
 1. **Quantitative held-out test of H8.**

@@ -149,6 +149,8 @@ def _doubt(params: m.Params, utterance: int) -> dict[str, float]:
     c = m.C_GRID[None, :, None]
     weak_false = (c < params.theta_weak) & (np.arange(2)[None, None, :] == 0)
     strong_false = np.arange(2)[None, None, :] == 1  # "the hearer knows p" is false for this hearer
+    if params.variant == "ja_disjunctive":  # "... or p is established" can still hold
+        strong_false = strong_false & (c < params.theta_weak)
     return {
         "p_false": float(by_p_c_lex[0].sum()),
         "ja_claim_false": float((by_p_c_lex * (weak_false | strong_false)).sum()),

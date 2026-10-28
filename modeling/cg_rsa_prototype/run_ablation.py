@@ -10,8 +10,11 @@ Writes to results/ablation/:
   samples.csv.gz   draws x variants with all phenomenon statistics
   ablation.csv     success rates by variant (all draws), with the constant-statistic flags
 
+The same machinery evaluates post-freeze reading variants of ja (--set readings, written to
+results/readings/), e.g. the disjunctive reading ja_disjunctive.
+
 Usage:
-  uv run --with-requirements requirements.txt python run_ablation.py [--n-draws 400] [--seed 2027]
+  uv run --with-requirements requirements.txt python run_ablation.py [--set ablations|readings] [--n-draws 400] [--seed 2027]
 """
 
 from __future__ import annotations
@@ -27,19 +30,22 @@ import landscape_model as m
 import phenomena as ph
 from run_protocol import sample_nuisance
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results" / "ablation"
-VARIANTS = ("full",) + m.ABLATIONS
+RESULTS_ROOT = Path(__file__).resolve().parent / "results"
+VARIANT_SETS: dict[str, tuple[tuple[str, ...], str]] = {
+    "ablations": (("full",) + m.ABLATIONS, "ablation"),
+    "readings": (("full", "ja_strong_only") + m.READING_VARIANTS, "readings"),
+}
 PHENOMENA = tuple(ph.DEVELOPMENT) + tuple(ph.HELD_OUT)
 
 logger = logging.getLogger("ablation")
 
 
-def run(n_draws: int, seed: int) -> pd.DataFrame:
+def run(n_draws: int, seed: int, variants: tuple[str, ...]) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     rows = []
     for draw in range(n_draws):
         nuisance = sample_nuisance(rng)
-        for variant in VARIANTS:
+        for variant in variants:
             rows.append({"draw": draw, "variant": variant, **nuisance}
                         | ph.evaluate(m.Params(variant=variant, **nuisance)))
     return pd.DataFrame(rows)
@@ -68,18 +74,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--n-draws", type=int, default=400)
     parser.add_argument("--seed", type=int, default=2027)
+    parser.add_argument("--set", choices=sorted(VARIANT_SETS), default="ablations")
     args = parser.parse_args()
     if args.n_draws < 2:
         parser.error("--n-draws must be at least 2")
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    samples = run(args.n_draws, args.seed)
-    samples.to_csv(RESULTS_DIR / "samples.csv.gz", index=False)
+    variants, subdir = VARIANT_SETS[args.set]
+    out_dir = RESULTS_ROOT / subdir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    samples = run(args.n_draws, args.seed, variants)
+    samples.to_csv(out_dir / "samples.csv.gz", index=False)
     table = rates(samples)
-    table.to_csv(RESULTS_DIR / "ablation.csv", index=False)
-    wide = table.pivot(index="phenomenon", columns="variant", values="share_all").loc[list(PHENOMENA)]
-    logger.info("%s", wide.round(2).to_string())
+    table.to_csv(out_dir / f"{subdir}.csv", index=False)
+    for column in ("share_all", "share_dev_region"):
+        wide = table.pivot(index="phenomenon", columns="variant", values=column).loc[list(PHENOMENA)]
+        logger.info("%s\n%s", column, wide.round(2).to_string())
+    logger.info("development-consistent region: %s", table.groupby("variant").n_dev_region.first().to_dict())
 
 
 if __name__ == "__main__":

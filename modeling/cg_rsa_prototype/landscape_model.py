@@ -52,6 +52,10 @@ VARIANTS: tuple[str, ...] = ("full", "no_self_sampling", "no_reliability", "ja_w
 #   literal_listener  the listener updates on the utterance as fallible testimony (L0) and draws
 #                     no inference about the speaker's type, goal or reading of ja
 ABLATIONS: tuple[str, ...] = ("literal_speaker", "literal_listener")
+# Further reading of ja (added after the v2 freeze): the disjunctive condition of Gutzmann
+# (common knowledge or verifiable on the spot) and Lindner/Zimmermann (shared, or the hearer has
+# sufficient evidence): p and (the hearer knows p or p is established). It occupies the strong slot.
+READING_VARIANTS: tuple[str, ...] = ("ja_disjunctive",)
 LOG_FLOOR = np.log(1e-12)
 WEAK, STRONG = 0, 1  # evidence index
 
@@ -84,8 +88,9 @@ class Params:
 
 
 def _check_variant(params: Params) -> None:
-    if params.variant not in VARIANTS + ABLATIONS:
-        raise ValueError(f"variant must be one of {VARIANTS + ABLATIONS}, got {params.variant!r}")
+    allowed = VARIANTS + ABLATIONS + READING_VARIANTS
+    if params.variant not in allowed:
+        raise ValueError(f"variant must be one of {allowed}, got {params.variant!r}")
 
 
 def consensus_prior(params: Params) -> np.ndarray:
@@ -120,7 +125,13 @@ def _grids() -> dict[str, np.ndarray]:
 def conjuncts(params: Params, lexicon: str) -> list[list[tuple[str, np.ndarray]]]:
     """Per utterance: (kind, truth over (p, c, h, e)); kind 'p' uses evidence-dependent credence."""
     g = _grids()
-    ja_extra = (g["c"] >= params.theta_weak) if lexicon == "weak" else g["h"]
+    established = g["c"] >= params.theta_weak
+    if lexicon == "weak":
+        ja_extra = established
+    elif params.variant == "ja_disjunctive":
+        ja_extra = g["h"] | established
+    else:
+        ja_extra = g["h"]
     return [
         [],
         [("p", g["p"])],
@@ -209,7 +220,7 @@ def speaker(params: Params, lexicon: str, hearer_belief: float | None = None,
 def _lexicon_prior(params: Params) -> np.ndarray:
     if params.variant == "ja_weak_only":
         return np.array([1.0, 0.0])
-    if params.variant == "ja_strong_only":
+    if params.variant in ("ja_strong_only", "ja_disjunctive"):
         return np.array([0.0, 1.0])
     return np.array([1.0 - params.prior_strong_lexicon, params.prior_strong_lexicon])
 

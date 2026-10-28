@@ -112,3 +112,25 @@ def test_literal_listener_returns_l0_and_prior_speaker_latents():
 def test_ablations_leave_frozen_variants_unchanged():
     assert set(m.ABLATIONS).isdisjoint(m.VARIANTS)
     assert m.VARIANTS == ("full", "no_self_sampling", "no_reliability", "ja_weak_only", "ja_strong_only")
+
+
+# ── Disjunctive reading of ja (Gutzmann; Zimmermann/Lindner) ────────────────
+
+
+def test_disjunctive_ja_is_listener_knowledge_or_established():
+    params = m.Params(variant="ja_disjunctive")
+    g = m._grids()
+    expected = g["p"] & (g["h"] | (g["c"] >= params.theta_weak))
+    np.testing.assert_array_equal(m.truth_table(params, "strong")[m.JA].astype(bool), expected)
+    np.testing.assert_array_equal(m._lexicon_prior(params), [0.0, 1.0])
+    # other variants keep the plain strong reading
+    np.testing.assert_array_equal(m.truth_table(m.Params(), "strong")[m.JA].astype(bool), g["p"] & g["h"])
+
+
+def test_disjunctive_ja_posterior_and_doubt():
+    params = m.Params(variant="ja_disjunctive")
+    out = m.posterior(params, hearer_knew=0)
+    assert np.all((out["belief_p"] >= 0) & (out["belief_p"] <= 1))
+    d = ph._doubt(params, m.JA)
+    strong = ph._doubt(m.Params(variant="ja_strong_only"), m.JA)
+    assert d["ja_claim_false"] < strong["ja_claim_false"]  # the disjunct c >= theta can still hold

@@ -22,7 +22,7 @@ import phenomena as ph
 import run_protocol as protocol
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results" / "protocol"
-VARIANTS = ("full", "ja_strong_only", "ja_weak_only")
+VARIANTS = ("full", "ja_strong_only", "ja_weak_only") + m.READING_VARIANTS
 
 logger = logging.getLogger("n4")
 

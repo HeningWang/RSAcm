@@ -22,6 +22,7 @@ OUT_DIR <- file.path("writing", "CogSci2027")
 RESULTS <- file.path("modeling", "cg_rsa_prototype", "results")
 stopifnot(file.exists(file.path(RESULTS, "protocol", "heldout.csv")),
           file.exists(file.path(RESULTS, "q1", "production_predictions.csv")),
+          file.exists(file.path(RESULTS, "readings", "readings.csv")),
           file.exists(file.path(RESULTS, "ablation", "samples.csv.gz")))
 
 CSP_colors <- c("#7581B3", "#99C2C2", "#C65353", "#E2BA78", "#5C7457", "#575463",
@@ -37,13 +38,19 @@ phenomena <- c(
   H6_manipulative_use = "H6\nmanip.", N2_bek_deniable = "N2\nbek deny"
 )
 variants <- c(full = "lexical uncertainty", ja_strong_only = "ja: strong only",
-              ja_weak_only = "ja: weak only", no_self_sampling = "no self-sampling",
-              no_reliability = "no reliability")
+              ja_weak_only = "ja: weak only", ja_disjunctive = "ja: disjunctive",
+              no_self_sampling = "no self-sampling", no_reliability = "no reliability")
 
-heldout <- read.csv(file.path(RESULTS, "protocol", "heldout.csv")) |>
+# Frozen protocol variants, plus the post-freeze disjunctive reading (run_ablation.py --set readings),
+# evaluated on the same 400 draws
+frozen <- read.csv(file.path(RESULTS, "protocol", "heldout.csv")) |>
   filter(region == "D1-D4 consistent") |>
   select(variant, n, all_of(names(phenomena))) |>
-  pivot_longer(all_of(names(phenomena)), names_to = "phenomenon", values_to = "share") |>
+  pivot_longer(all_of(names(phenomena)), names_to = "phenomenon", values_to = "share")
+disjunctive <- read.csv(file.path(RESULTS, "readings", "readings.csv")) |>
+  filter(variant == "ja_disjunctive", phenomenon %in% names(phenomena)) |>
+  transmute(variant, n = n_dev_region, phenomenon, share = share_dev_region)
+heldout <- bind_rows(frozen, disjunctive) |>
   mutate(phenomenon = factor(phenomena[phenomenon], levels = phenomena),
          variant = factor(sprintf("%s (n = %d)", variants[variant], n),
                           levels = sprintf("%s (n = %d)", variants, n[match(names(variants), variant)])),
@@ -64,7 +71,7 @@ p <- ggplot(heldout, aes(x = phenomenon, y = variant, fill = share)) +
         legend.position = "right",
         plot.margin = margin(1, 1, 1, 1))
 
-ggsave(file.path(OUT_DIR, "figures", "fig_heldout.pdf"), p, width = 7, height = 2.1)
+ggsave(file.path(OUT_DIR, "figures", "fig_heldout.pdf"), p, width = 7, height = 2.35)
 
 # ── Table 2: production effects on mean marker strength ─────────────────
 strength <- read.csv(file.path(RESULTS, "q1", "production_predictions.csv"), check.names = FALSE) |>
