@@ -1,11 +1,12 @@
-"""Build v4 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
+"""Build v5 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
 
-v3 added the knowledge/belief distinction; v4 adds one slide per principle and the pragmatic listener.
+v3 added the knowledge/belief distinction; v4 one slide per principle and the pragmatic listener;
+v5 the implementation, conclusions and scope of the comparison between readings of ja.
 
 v1 (build_deck_v1.py, rsacm_meeting_2026-10.html) is kept for provenance.
 Inputs: csp_anchor.css, deck_common.py, figures/*.png (make_slide_figures.R),
 writing/abstract/overview.png and the norming/production plots of the LE 2026 abstract.
-Output: rsacm_meeting_2026-10_v4.html (single self-contained file); earlier versions are kept.
+Output: rsacm_meeting_2026-10_v5.html (single self-contained file); earlier versions are kept.
 
 Usage (from this directory):  python3 build_deck.py
 """
@@ -14,7 +15,7 @@ from __future__ import annotations
 
 from deck_common import HERE, ROOT, Deck, band, img, rail_note, references_pages
 
-OUT = HERE / "rsacm_meeting_2026-10_v4.html"
+OUT = HERE / "rsacm_meeting_2026-10_v5.html"
 FIG = HERE / "figures"
 IMAGES = {
     "overview": ROOT / "writing" / "abstract" / "overview.png",
@@ -454,6 +455,20 @@ def part_model(d: Deck) -> None:
         'into one model; the comparison then shows which one the data need.</p>',
         "Bergen, Levy &amp; Goodman (2016)", label="readings")
     d.content(
+        "Implementation of the readings", "One lexical slot, everything else held fixed",
+        spine([
+            ("One slot", "ja = p ∧ X; the variants differ only in X: h (strong), c ≥ θ<sub>w</sub> (weak), "
+             "h ∨ c ≥ θ<sub>w</sub> (disjunctive)"),
+            ("Lexical uncertainty", "a speaker S₁<sup>ℓ</sup> uses one lexicon ℓ, and so does the literal listener she reasons "
+             "about; L₁ infers ℓ together with the landscape, the speaker type and the goal"),
+            ("Prior over readings", "full model: P(strong) = π, drawn from .2–.8; single-reading variants fix it at 0 or 1; "
+             "the disjunctive entry occupies the strong slot"),
+            ("Presupposition triggers apart", "auch and wieder are a separate utterance with the weak reading and their own "
+             "alternatives; an earlier version that let ja stand in for them wrongly seemed to need the weak reading"),
+            ("Same procedure", "same 400 parameter draws, same development filter D1–D4, same held-out criteria for every variant"),
+        ], tight=True),
+        "Bergen, Levy &amp; Goodman (2016)", label="readings_impl")
+    d.content(
         "Four principles", "Standard RSA reasoning plus two general assumptions; nothing specific to particles",
         '<div class="eq-stack">'
         '<div class="eq-display"><span class="eq-label">i · Rational choice</span>'
@@ -652,6 +667,39 @@ def part_evaluation(d: Deck) -> None:
                  ("Other necessities", "without self-sampling, D2 fails in every draw; without reliability inference, D3 fails")]),
         label="readings_result")
     d.content(
+        "Conclusions on the readings of ja", "A condition on the listener’s knowledge is needed; whether a weak reading also exists is open",
+        '<table class="ledger compact"><tr><th>Reading</th><th class="cell">H5 · H1 · H3</th><th class="cell">Draws</th>'
+        '<th class="cell">N4: ja &gt; bare (new p)</th></tr>'
+        '<tr class="ours"><td><b>strong</b></td><td class="cell">100 · 100 · 100</td><td class="cell">133</td><td class="cell">1.5%</td></tr>'
+        '<tr><td><b>weak</b></td><td class="cell fail">0 · 0 · 0</td><td class="cell">118</td><td class="cell">76%</td></tr>'
+        '<tr><td><b>disjunctive</b></td><td class="cell fail">0 · 0 · 2</td><td class="cell">126</td><td class="cell">75%</td></tr>'
+        '<tr><td><b>lexical uncertainty</b></td><td class="cell">100 · 100 · 98</td><td class="cell">128</td><td class="cell">24%</td></tr>'
+        '</table>'
+        + spine([
+            ("Listener knowledge required", "three phenomena from different sources turn on what the listener knows; a "
+             "condition that holds whenever p is established cannot produce them"),
+            ("Weak reading not excluded", "the strong reading alone predicts as much as lexical uncertainty, but the phenomena "
+             "show only that it is necessary, not that a weak reading is absent; N4 separates the two (@@n4@@)"),
+            ("Formalisation", "the weak reading is stated as community acceptance; availability of evidence "
+             "(Kaufmann &amp; Kaufmann) is not modelled"),
+        ], tight=True),
+        label="readings_concl")
+    d.content(
+        "Scope of the variant comparison", "A test of what each set of assumptions can produce, not yet a fit to new data",
+        '<div class="duo"><div><h3>What it establishes</h3>'
+        '<p><b>In-principle results.</b> A pattern at 0% of all development-consistent draws is out of reach for the '
+        'variant, whatever the nuisance parameters; a pattern near 100% does not depend on lucky values.</p>'
+        '<p><b>An established method.</b> Mapping which qualitative patterns a model can and cannot produce across its '
+        'parameter space answers the objection that a good fit alone is not persuasive.</p></div>'
+        '<div><h3 class="alt">What it does not establish</h3>'
+        '<p><b>Conditional on the model.</b> Results hold given the other principles, the operationalisations and the '
+        'parameter ranges; shares such as 84% vs. 94% are not probabilities.</p>'
+        '<p><b>Sign-level, literature data.</b> H1, H3 and H5 are judgements from the literature and share one mechanism; '
+        'only the production data (H8) were tested quantitatively.</p></div></div>'
+        '<p class="under">Next: experiments with measured data for N4 and N2, and graded judgements for H1 and H5, '
+        'so that variants are compared by likelihood rather than by sign.</p>',
+        "Roberts &amp; Pashler (2000); Pitt, Kim, Navarro &amp; Myung (2006)", label="method_scope")
+    d.content(
         "Literal content versus reasoning", "Ablations replace the pragmatic speaker or listener by a literal one",
         '<table class="ledger compact"><tr><th>Phenomenon (% of 400 draws)</th><th class="cell">Full</th>'
         '<th class="cell">Literal speaker</th><th class="cell">Literal listener</th></tr>'
@@ -741,8 +789,10 @@ REFERENCES = [
     ("Lewis (1979).", "Scorekeeping in a language game", "Journal of Philosophical Logic, 8"),
     ("Lombardi Vallauri (2021).", "Manipulative shallow processing induced by presuppositions and topics", "Frontiers in Communication, 6"),
     ("Mazzarella et al. (2018).", "Saying, presupposing and implicating: How pragmatics modulates commitment", "Journal of Pragmatics, 133"),
+    ("Pitt, Kim, Navarro &amp; Myung (2006).", "Global model analysis by parameter space partitioning", "Psychological Review, 113"),
     ("Qing, Goodman &amp; Lassiter (2016).", "A rational speech-act model of projective content", "Proceedings of CogSci 38"),
     ("Repp (2013).", "Common ground management: Modal particles, illocutionary negation and verum", "Beyond Expressives, Brill"),
+    ("Roberts &amp; Pashler (2000).", "How persuasive is a good fit? A comment on theory testing", "Psychological Review, 107"),
     ("Sbisà (1999).", "Ideology and the persuasive use of presupposition", "Language and Ideology, Benjamins"),
     ("Scontras &amp; Tonhauser (2025).", "Projection without lexically-specified presupposition: A model for know", "Sinn und Bedeutung 29"),
     ("Seemann &amp; Scheffler (2025).", "German modal particles as discourse signals", "Dialogue &amp; Discourse, 16"),
