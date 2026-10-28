@@ -1,11 +1,11 @@
-"""Build v3 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
+"""Build v4 of the October 2026 RSAcm meeting deck: a standalone talk with motivation and theory.
 
-v3 adds the knowledge/belief distinction and the two notions of common ground built on it.
+v3 added the knowledge/belief distinction; v4 adds one slide per principle and the pragmatic listener.
 
 v1 (build_deck_v1.py, rsacm_meeting_2026-10.html) is kept for provenance.
 Inputs: csp_anchor.css, deck_common.py, figures/*.png (make_slide_figures.R),
 writing/abstract/overview.png and the norming/production plots of the LE 2026 abstract.
-Output: rsacm_meeting_2026-10_v3.html (single self-contained file); v2 HTML/PDF are kept.
+Output: rsacm_meeting_2026-10_v4.html (single self-contained file); earlier versions are kept.
 
 Usage (from this directory):  python3 build_deck.py
 """
@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from deck_common import HERE, ROOT, Deck, band, img, rail_note, references_pages
 
-OUT = HERE / "rsacm_meeting_2026-10_v3.html"
+OUT = HERE / "rsacm_meeting_2026-10_v4.html"
 FIG = HERE / "figures"
 IMAGES = {
     "overview": ROOT / "writing" / "abstract" / "overview.png",
@@ -470,6 +470,81 @@ def part_model(d: Deck) -> None:
         '<span class="eq-note">each claim is believed with credence ρ; speakers are honest or deceptive, and L₁ infers which</span></div>'
         "</div>",
         label="principles")
+    d.content(
+        "Principle i · rational choice", "Speakers trade informativity against a persuasive goal",
+        '<div class="eq-stack">'
+        '<div class="eq-display"><span class="eq-label">speaker</span>'
+        '<span class="math">S₁(u | b, c, e, ψ, β) ∝ exp(α · U(u))</span></div>'
+        '<div class="eq-display"><span class="eq-label">utility</span>'
+        '<span class="math">U(u) = (1−β) log L₀(b, c, e | u) + β log L₀(p | u) − C(u)</span>'
+        '<span class="eq-note">C(u): longer or rarer expressions cost more · α: how strictly the speaker maximises U</span></div></div>'
+        '<div class="bands tight">'
+        + band("Informativity", "how well a literal listener would recover the landscape as the speaker sees it: her "
+               "belief b about p, the consensus c and her evidence e; not h, which she cannot see")
+        + band("Persuasion", "how strongly the literal listener believes p after u; the same structure as models of "
+               "argumentative strength", "red")
+        + band("Goal weight β", "β = 0: a purely informative speaker; larger β: more weight on persuasion; the listener "
+               "does not know β and infers it", "gold")
+        + band("Needed for", "goal inference (H9, D1) and the production pattern (H8): a literal speaker produces "
+               "neither (@@ablation@@)", "green")
+        + "</div>",
+        "Frank &amp; Goodman (2012)", label="p_choice")
+    d.content(
+        "Principle ii · meanings over the landscape", "Consensus markers have ordinary truth conditions about epistemic facts",
+        '<div class="bands">'
+        + band("Commitment", "the contribution of ja and bekanntlich is truth-conditional: it can be true or false, "
+               "believed or doubted, like an assertion of p")
+        + band("About whom", "bare: the world · ja: the listener · bekanntlich: the community · soviel ich weiß: the "
+               "speaker (@@lexicon@@)", "gold")
+        + band("No second tier", "that ja cannot be denied with “Nein” follows from what its claim is about, not from a "
+               "separate use-conditional dimension (@@use_conditional@@)", "red")
+        + band("Checked", "the usage diagnostics already hold for a literal speaker and a literal listener (@@ablation@@)", "green")
+        + "</div>",
+        label="p_meaning")
+    d.content(
+        "Principle iii · self-sampling", "The listener is a member of the community that a consensus claim is about",
+        '<div class="eq-stack">'
+        '<div class="eq-display"><span class="eq-label">self-sampling</span><span class="math">h ~ Bernoulli(c)</span></div>'
+        '<div class="eq-display"><span class="eq-label">truth tracks consensus</span>'
+        '<span class="math">P(p | c) = b₀ + (1 − b₀) c</span></div></div>'
+        '<div class="bands tight">'
+        + band("Prior", "if 70% of the community accept p, the listener accepted p beforehand with probability .7")
+        + band("Inference", "conversely, the listener’s own knowledge is evidence about c: never heard of p, so p is "
+               "probably not widely accepted", "gold")
+        + band("Use", "makes bekanntlich checkable against one’s own ignorance (@@intuition@@); makes a claim about "
+               "consensus evidence about p", "red")
+        + band("Needed for", "without it, D2 (presuppositions persuade only when their content is new) fails in every "
+               "draw, and doubt about bekanntlich’s claim falls from .67 to .31", "green")
+        + "</div>",
+        "Galesic, Olsson &amp; Rieskamp (2012)", label="p_sampling")
+    d.content(
+        "Principle iv · fallible testimony", "A claim is evidence, not a fact; speakers may be honest or deceptive",
+        '<div class="eq-stack"><div class="eq-display"><span class="eq-label">literal listener</span>'
+        '<span class="math">L₀(w | u) ∝ P(w) ∏<sub>φ ∈ u</sub> [ρ<sub>φ</sub> ⟦φ⟧(w) + 1 − ρ<sub>φ</sub>]</span></div></div>'
+        '<div class="duo"><div><h3>Literal level</h3>'
+        '<p>Each conjunct φ is accepted with credence ρ. With ρ = 1, worlds where φ is false are excluded, as in classical '
+        'semantics; with ρ &lt; 1 they are only down-weighted by 1 − ρ.</p>'
+        '<p>The credence for p is lower when the speaker’s evidence is weak, so soviel ich weiß lowers persuasion.</p></div>'
+        '<div><h3 class="alt">Pragmatic level</h3>'
+        '<p>Honest speakers weight utterances by how likely they are true given their own information; deceptive '
+        'speakers ignore truth.</p>'
+        '<p>The listener infers which type spoke. Trust is P(honest), so epistemic vigilance is this posterior.</p></div></div>'
+        '<p class="under">Needed for D3 (without reliability inference the region is empty). Source of the core contrast: '
+        'a false consensus claim suggests deception, a false “you know p” an honest error (@@contrast_steps@@).</p>',
+        "Sperber et al. (2010); Bovens &amp; Hartmann (2003)", label="p_testimony")
+    d.content(
+        "Pragmatic listener", "All four principles combine in one joint inference",
+        '<div class="eq-big">L₁(w, ψ, β, ℓ | u, h) ∝ P(w) P(ψ) P(β) P(ℓ) · S₁<sup>ℓ</sup>(u | b, c, e, ψ, β)</div>'
+        '<table class="ledger compact"><tr><th>Quantity</th><th>Read-out</th><th>Measured as</th></tr>'
+        '<tr><td><b>Belief in p</b></td><td class="math">P(p)</td><td class="quiet">adoption of the recommendation</td></tr>'
+        '<tr><td><b>Inferred goal</b></td><td class="math">E[β]</td><td class="quiet">goal-strength rating</td></tr>'
+        '<tr><td><b>Trust</b></td><td class="math">P(ψ = honest)</td><td class="quiet">accountability, detection</td></tr>'
+        '<tr><td><b>Perceived consensus</b></td><td class="math">E[c]</td><td class="quiet">consensus messaging</td></tr>'
+        '</table>'
+        '<p class="under">The listener conditions on the utterance u and on whether they knew p (h). '
+        '(i) explains why a marker is chosen, (ii) what it claims, (iii) how the listener checks it, and (iv) what a false '
+        'claim reveals about the speaker. (i)–(ii) are standard RSA; (iii)–(iv) are general assumptions, and each is necessary.</p>',
+        label="l1")
     d.content(
         "Shared backbone, new mechanisms", "What changes relative to existing common-ground models (@@cg_models@@)",
         '<table class="ledger"><tr><th></th><th>Anderson; Qing et al.; Scontras &amp; Tonhauser</th><th>This model</th></tr>'
