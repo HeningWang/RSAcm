@@ -1,0 +1,577 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - heading "Consensus markers and common ground management" [level=1] [ref=e4]
+    - paragraph [ref=e5]: From the LE 2026 experiments to a probabilistic model
+    - paragraph [ref=e6]: Hening Wang · Yuhan Guo · Michael Franke
+    - paragraph [ref=e7]: University of Tübingen · October 2026
+  - heading "Experiments (LE 2026)" [level=2] [ref=e12]: Experiments(LE 2026)
+  - generic [ref=e13]:
+    - heading "A motivating minimal pair Same premise, three ways of presenting its status" [level=2] [ref=e14]:
+      - text: A motivating minimal pair
+      - generic [ref=e15]: Same premise, three ways of presenting its status
+    - paragraph [ref=e16]:
+      - generic [ref=e17]: B wants A to buy an e-bike for hilly Tübingen.
+      - generic [ref=e18]: (1)
+      - text: Tübingen ist
+      - mark [ref=e19]: ja
+      - text: hügelig, deshalb solltest du ein E-Bike kaufen.
+      - generic [ref=e20]: ‘Tübingen is, as you know, hilly, so you should buy an e-bike.’
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: soviel ich weiß · ‘as far as I know’
+        - generic [ref=e24]: restricts p to the speaker’s own epistemic state
+      - generic [ref=e25]:
+        - generic [ref=e26]: ja · ‘as you know’
+        - generic [ref=e27]: presents p as shared between speaker and addressee
+      - generic [ref=e28]:
+        - generic [ref=e29]: bekanntlich · ‘as is well known’
+        - generic [ref=e30]: presents p as known in a wider community
+    - generic [ref=e31]: "1"
+    - generic [ref=e32]: Thurmair (1989); Karagjosova (2004); Zimmermann (2011)
+  - generic [ref=e33]:
+    - heading "Three factors behind marker choice Utility of presenting p as settled support for a recommendation q" [level=2] [ref=e34]:
+      - text: Three factors behind marker choice
+      - generic [ref=e35]: Utility of presenting p as settled support for a recommendation q
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]: Propositional controversy
+        - generic [ref=e39]: how disputed p is in general (vaccines vs. zebras), normed per topic
+      - generic [ref=e40]:
+        - generic [ref=e41]: Pragmatic controversy
+        - generic [ref=e42]: how disputed p is in the currently relevant community
+      - generic [ref=e43]:
+        - generic [ref=e44]: Speaker goal strength
+        - generic [ref=e45]: how much the speaker wants the addressee to adopt q
+    - generic [ref=e47]:
+      - generic [ref=e48]: LE 2026 utility
+      - generic [ref=e49]:
+        - text: U(pc, g) = −w
+        - subscript [ref=e50]: pc
+        - text: ·pc + w
+        - subscript [ref=e51]: g
+        - text: ·g − w
+        - subscript [ref=e52]: int
+        - text: ·pc·g
+      - generic [ref=e53]:
+        - text: pc = pc
+        - subscript [ref=e54]: prop
+        - text: · pc
+        - subscript [ref=e55]: prag
+        - text: ; each marker occupies a noisy interval on U
+    - generic [ref=e56]: "2"
+    - generic [ref=e57]: Wang, Guo & Franke (LE 2026)
+  - generic [ref=e58]:
+    - heading "Three-step design Norming → production (model training) → comprehension" [level=2] [ref=e59]:
+      - text: Three-step design
+      - generic [ref=e60]: Norming → production (model training) → comprehension
+    - 'img "Experimental pipeline: cover story, norming, production and comprehension tasks" [ref=e62]'
+    - generic [ref=e63]: "3"
+  - heading "Empirical results" [level=2] [ref=e68]
+  - generic [ref=e69]:
+    - heading "Norming of propositional controversy Eight topics with clearly different baseline acceptance" [level=2] [ref=e70]:
+      - text: Norming of propositional controversy
+      - generic [ref=e71]: Eight topics with clearly different baseline acceptance
+    - generic [ref=e72]:
+      - img "Mean acceptance ratings for the eight topics" [ref=e74]
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]: Participants
+          - text: "N = 102slider: how widely is p accepted in society?"
+        - generic [ref=e78]:
+          - generic [ref=e79]: Most disputed
+          - text: nutrition, climate
+        - generic [ref=e80]:
+          - generic [ref=e81]: Least disputed
+          - text: sleep, exercise
+        - generic [ref=e82]:
+          - generic [ref=e83]: Use
+          - generic [ref=e84]:
+            - text: pc
+            - subscript [ref=e85]: prop
+          - text: item baseline for both main experiments
+    - generic [ref=e86]: "4"
+  - generic [ref=e87]:
+    - 'heading "Production: controversy and goal Stronger goals favour stronger markers, less so under high controversy" [level=2] [ref=e88]':
+      - text: "Production: controversy and goal"
+      - generic [ref=e89]: Stronger goals favour stronger markers, less so under high controversy
+    - generic [ref=e90]:
+      - img "Marker proportions by pragmatic controversy and goal, empirical and model" [ref=e92]
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]: Design
+          - text: "N = 802 × 2 within: pc"
+          - subscript [ref=e96]: prag
+          - text: × goal, 8 topics
+        - generic [ref=e97]:
+          - generic [ref=e98]: Goal strength
+          - text: +0.28, P(>0) = 1
+        - generic [ref=e99]:
+          - generic [ref=e100]: Pragmatic controversy
+          - text: −0.17, P(<0) = .98
+        - generic [ref=e101]:
+          - generic [ref=e102]: Interaction
+          - text: −0.22, P(<0) = .97goal effect shrinks under high controversy
+    - generic [ref=e103]: "5"
+    - generic [ref=e104]: Bayesian ordinal regression (LE 2026)
+  - generic [ref=e105]:
+    - 'heading "Comprehension: inferred goal and adoption ja and bekanntlich signal equal goals, but bekanntlich persuades less" [level=2] [ref=e106]':
+      - text: "Comprehension: inferred goal and adoption"
+      - generic [ref=e107]: ja and bekanntlich signal equal goals, but bekanntlich persuades less
+    - generic [ref=e108]:
+      - img "Observed mean goal and adoption ratings by marker and pragmatic controversy" [ref=e110]
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - generic [ref=e113]: Design
+          - text: N = 80640 critical trials, 8 topics
+        - generic [ref=e114]:
+          - generic [ref=e115]: Goal over soviel ich weiß
+          - text: +7 to +13for both ja and bekanntlich
+        - generic [ref=e116]:
+          - generic [ref=e117]: bekanntlich − ja, goal
+          - text: −0.6 [−4.0, 2.7]
+        - generic [ref=e118]:
+          - generic [ref=e119]: bekanntlich − ja, adoption
+          - text: −5.8 [−10.9, −0.9]
+    - generic [ref=e120]: "6"
+    - generic [ref=e121]: Categorical beta regression, 95% CrI
+  - generic [ref=e122]:
+    - heading "Robustness across topics Adoption gap in all eight leave-one-topic-out folds; goal difference near zero throughout" [level=2] [ref=e123]:
+      - text: Robustness across topics
+      - generic [ref=e124]: Adoption gap in all eight leave-one-topic-out folds; goal difference near zero throughout
+    - img "bekanntlich minus ja for goal and adoption, full data and each dropped topic" [ref=e126]
+    - paragraph [ref=e127]: The concentration of the gap under low controversy depends on one topic (klimawandel) and is not claimed.
+    - generic [ref=e128]: "7"
+  - generic [ref=e129]:
+    - heading "Open questions after LE 2026 Same intent, different persuasion" [level=2] [ref=e130]:
+      - text: Open questions after LE 2026
+      - generic [ref=e131]: Same intent, different persuasion
+    - paragraph [ref=e132]: Presenting p as shared reveals as much persuasive intent as saying it is generally known, yet it persuades more. Why?
+    - generic [ref=e133]:
+      - generic [ref=e134]:
+        - generic [ref=e135]: One latent scale
+        - generic [ref=e136]: the noisy-threshold model orders markers by strength; it cannot say what each marker claims
+      - generic [ref=e137]:
+        - generic [ref=e138]: Inversion adds nothing
+        - generic [ref=e139]: for unseen topics, marker offsets alone predict goal best (RMSE 4.49 vs. 4.87 with RSA term)
+      - generic [ref=e140]:
+        - generic [ref=e141]: Reactance as a label
+        - generic [ref=e142]: the account names the adoption drop; it does not derive it
+    - generic [ref=e143]: "8"
+  - heading "A model of common ground management" [level=2] [ref=e148]
+  - generic [ref=e149]:
+    - heading "Epistemic landscapes Markers make truth-conditional claims about different parts of the landscape" [level=2] [ref=e150]:
+      - text: Epistemic landscapes
+      - generic [ref=e151]: Markers make truth-conditional claims about different parts of the landscape
+    - generic [ref=e153]:
+      - generic [ref=e154]: State
+      - text: w = ⟨p, c, h, e⟩
+      - generic [ref=e155]: p true? · c share of the community accepting p · h listener knew p · e speaker evidence
+    - table [ref=e156]:
+      - rowgroup [ref=e157]:
+        - row [ref=e158]:
+          - columnheader "Utterance" [ref=e159]
+          - columnheader "Truth conditions" [ref=e160]
+          - columnheader "Reading" [ref=e161]
+        - row [ref=e162]:
+          - cell "bare" [ref=e163]
+          - cell "p" [ref=e164]
+          - cell "—" [ref=e165]
+        - row [ref=e166]:
+          - cell "ja, strong" [ref=e167]
+          - cell "p ∧ h" [ref=e168]
+          - cell "the listener knows p" [ref=e169]
+        - row [ref=e170]:
+          - cell "ja, weak" [ref=e171]
+          - cell [ref=e172]:
+            - text: p ∧ c ≥ θ
+            - subscript [ref=e173]: w
+          - cell "p is established" [ref=e174]
+        - row [ref=e175]:
+          - cell "ja, disjunctive" [ref=e176]
+          - cell [ref=e177]:
+            - text: p ∧ (h ∨ c ≥ θ
+            - subscript [ref=e178]: w
+            - text: )
+          - cell "known, or verifiable" [ref=e179]
+        - row [ref=e180]:
+          - cell "bekanntlich" [ref=e181]
+          - cell [ref=e182]:
+            - text: p ∧ c ≥ θ
+            - subscript [ref=e183]: b
+          - cell "p is generally known" [ref=e184]
+        - row [ref=e185]:
+          - cell "soviel ich weiß" [ref=e186]
+          - cell "p ∧ e = weak" [ref=e187]
+          - cell "limited evidence" [ref=e188]
+        - row [ref=e189]:
+          - cell "presupposition" [ref=e190]
+          - cell [ref=e191]:
+            - text: p ∧ c ≥ θ
+            - subscript [ref=e192]: w
+          - cell "auch, wieder" [ref=e193]
+    - generic [ref=e194]: "9"
+    - generic [ref=e195]: Bergen et al. (2016); Anderson (2021)
+  - generic [ref=e196]:
+    - heading "Shared backbone, new mechanisms Relation to probabilistic common-ground models" [level=2] [ref=e197]:
+      - text: Shared backbone, new mechanisms
+      - generic [ref=e198]: Relation to probabilistic common-ground models
+    - table [ref=e199]:
+      - rowgroup [ref=e200]:
+        - row [ref=e201]:
+          - columnheader [ref=e202]
+          - columnheader "Anderson 2021; Qing et al. 2016; Scontras & Tonhauser 2025" [ref=e203]
+          - columnheader "This model" [ref=e204]
+        - row [ref=e205]:
+          - cell "Common ground" [ref=e206]
+          - cell "inferred or updated distribution over worlds" [ref=e207]
+          - cell "listener’s distribution over landscapes" [ref=e208]
+        - row [ref=e209]:
+          - cell "Claims about CG" [ref=e210]
+          - cell "utterances update CG, none is about it" [ref=e211]
+          - cell "truth conditions refer to h, c, e" [ref=e212]
+        - row [ref=e213]:
+          - cell "Individual and community" [ref=e214]
+          - cell "not linked" [ref=e215]
+          - 'cell "self-sampling: h ~ Bernoulli(c)" [ref=e216]'
+        - row [ref=e217]:
+          - cell "Fallible testimony" [ref=e218]
+          - cell "global learning rate, or reliable speaker" [ref=e219]
+          - cell "credence per conjunct; honest vs. deceptive speaker" [ref=e220]
+        - row [ref=e221]:
+          - cell "Access" [ref=e222]
+          - cell "symmetric" [ref=e223]
+          - cell "speaker observes c and e, not h" [ref=e224]
+        - row [ref=e225]:
+          - cell "Speaker goal" [ref=e226]
+          - cell "informativity (+ QUD)" [ref=e227]
+          - cell [ref=e228]:
+            - text: informativity + β · persuasion, inferred by L
+            - subscript [ref=e229]: "1"
+    - generic [ref=e230]: "10"
+  - generic [ref=e231]:
+    - heading "Four principles No component specific to particles or to at-issue content" [level=2] [ref=e232]:
+      - text: Four principles
+      - generic [ref=e233]: No component specific to particles or to at-issue content
+    - generic [ref=e234]:
+      - generic [ref=e235]:
+        - generic [ref=e236]: i · Rational choice
+        - generic [ref=e237]:
+          - text: U(u) = (1−β) log L
+          - subscript [ref=e238]: "0"
+          - text: (b, c, e | u) + β log L
+          - subscript [ref=e239]: "0"
+          - text: (p | u) − C(u)
+      - generic [ref=e240]:
+        - generic [ref=e241]: ii · Meanings
+        - text: ⟦u⟧ ⊆ landscapes
+        - generic [ref=e242]: truth conditions over ⟨p, c, h, e⟩
+      - generic [ref=e243]:
+        - generic [ref=e244]: iii · Self-sampling
+        - generic [ref=e245]:
+          - text: h ~ Bernoulli(c), P(p | c) = b
+          - subscript [ref=e246]: "0"
+          - text: + (1 − b
+          - subscript [ref=e247]: "0"
+          - text: ) c
+      - generic [ref=e248]:
+        - generic [ref=e249]: iv · Fallible testimony
+        - generic [ref=e250]:
+          - text: L
+          - subscript [ref=e251]: "0"
+          - text: (w | u) ∝ P(w) ∏
+          - subscript [ref=e252]: φ ∈ u
+          - text: "[ρ"
+          - subscript [ref=e253]: φ
+          - text: ⟦φ⟧(w) + 1 − ρ
+          - subscript [ref=e254]: φ
+          - text: "]"
+        - generic [ref=e255]:
+          - text: L
+          - subscript [ref=e256]: "1"
+          - text: infers landscape, speaker type ψ, goal β and reading of ja
+    - generic [ref=e257]: "11"
+    - generic [ref=e258]: Frank & Goodman (2012); Sperber et al. (2010)
+  - generic [ref=e259]:
+    - heading "The persuasion contrast Default parameters; only a false public claim betrays the speaker" [level=2] [ref=e260]:
+      - text: The persuasion contrast
+      - generic [ref=e261]: Default parameters; only a false public claim betrays the speaker
+    - generic [ref=e262]:
+      - img "Trust and belief after bare, ja and bekanntlich, by listener knowledge" [ref=e264]
+      - generic [ref=e265]:
+        - generic [ref=e266]:
+          - generic [ref=e267]: bekanntlich
+          - text: c is checkableown ignorance → c low → the consensus claim is likely false; the speaker knows c, so falsity signals deception
+        - generic [ref=e268]:
+          - generic [ref=e269]: ja
+          - text: h is not observablethe claim ‘you know p’ is false too, but an honest speaker can misjudge the listener
+        - generic [ref=e270]:
+          - generic [ref=e271]: Goal
+          - text: .55 vs. .58both strengthen L
+          - subscript [ref=e272]: "0"
+          - text: ’s belief in p
+    - generic [ref=e273]: "12"
+  - generic [ref=e274]:
+    - heading "Evaluation protocol Framework and sign criteria fixed before evaluation; code frozen per run" [level=2] [ref=e275]:
+      - text: Evaluation protocol
+      - generic [ref=e276]: Framework and sign criteria fixed before evaluation; code frozen per run
+    - generic [ref=e277]:
+      - generic [ref=e278]:
+        - generic [ref=e279]: Development D1–D4
+        - generic [ref=e280]: own comprehension result; Thoma et al. 2023; Giunta et al. 2025; Mazzarella et al. 2018
+      - generic [ref=e281]:
+        - generic [ref=e282]: Held out H1–H9
+        - generic [ref=e283]: wh-answers, rejection, redundancy, supporting units, perceivable p, consensus messaging, manipulative use, production, soviel ich weiß
+      - generic [ref=e284]:
+        - generic [ref=e285]: New prediction N2
+        - generic [ref=e286]: bekanntlich deniable with ‘Nein’, ja not
+      - generic [ref=e287]:
+        - generic [ref=e288]: Parameter uncertainty
+        - generic [ref=e289]: 20 nuisance parameters, 400 draws; development-consistent region = draws reproducing D1–D4
+      - generic [ref=e290]:
+        - generic [ref=e291]: Variants
+        - generic [ref=e292]: lexical uncertainty · strong · weak · disjunctive · no self-sampling · no reliability
+    - generic [ref=e293]: "13"
+  - generic [ref=e294]:
+    - heading "Held-out phenomena Eight of ten hold in at least 84% of the development-consistent region" [level=2] [ref=e295]:
+      - text: Held-out phenomena
+      - generic [ref=e296]: Eight of ten hold in at least 84% of the development-consistent region
+    - img "Share of development-consistent draws in which each held-out phenomenon holds, by variant" [ref=e298]
+    - paragraph [ref=e299]: "Failures: manipulative use (29%); consensus messaging has the right sign but a belief shift about four times too large."
+    - generic [ref=e300]: "14"
+  - generic [ref=e301]:
+    - heading "Readings of ja Three phenomena require a condition on the listener’s knowledge" [level=2] [ref=e302]:
+      - text: Readings of ja
+      - generic [ref=e303]: Three phenomena require a condition on the listener’s knowledge
+    - table [ref=e304]:
+      - rowgroup [ref=e305]:
+        - row [ref=e306]:
+          - columnheader "Reading" [ref=e307]
+          - columnheader "Literature" [ref=e308]
+          - columnheader "Redundancy" [ref=e309]
+          - columnheader "wh-answers" [ref=e310]
+          - columnheader "Rejection" [ref=e311]
+          - columnheader "Region" [ref=e312]
+        - row [ref=e313]:
+          - 'cell "strong: p ∧ h" [ref=e314]'
+          - cell "Karagjosova 2004; Repp 2013; Döring 2016" [ref=e315]
+          - cell "100" [ref=e316]
+          - cell "100" [ref=e317]
+          - cell "100" [ref=e318]
+          - cell "133" [ref=e319]
+        - row [ref=e320]:
+          - 'cell "weak: p ∧ c ≥ θ" [ref=e321]'
+          - cell "Kaufmann & Kaufmann 2012" [ref=e322]
+          - cell "0" [ref=e323]
+          - cell "0" [ref=e324]
+          - cell "0" [ref=e325]
+          - cell "118" [ref=e326]
+        - row [ref=e327]:
+          - cell "disjunctive" [ref=e328]
+          - cell "Gutzmann 2015; Zimmermann 2011" [ref=e329]
+          - cell "0" [ref=e330]
+          - cell "0" [ref=e331]
+          - cell "2" [ref=e332]
+          - cell "126" [ref=e333]
+        - row [ref=e334]:
+          - cell "lexical uncertainty" [ref=e335]
+          - cell "nests weak and strong" [ref=e336]
+          - cell "100" [ref=e337]
+          - cell "100" [ref=e338]
+          - cell "98" [ref=e339]
+          - cell "128" [ref=e340]
+    - paragraph [ref=e341]: Whenever p is established, the weak and disjunctive entries are true whatever the listener knows. Presupposition triggers carry the weak reading; self-sampling and reliability inference are each necessary.
+    - generic [ref=e342]: "15"
+  - generic [ref=e343]:
+    - heading "Reasoning ablations Diagnostics follow from literal content; social inferences need reasoning" [level=2] [ref=e344]:
+      - text: Reasoning ablations
+      - generic [ref=e345]: Diagnostics follow from literal content; social inferences need reasoning
+    - table [ref=e346]:
+      - rowgroup [ref=e347]:
+        - row [ref=e348]:
+          - columnheader "Phenomenon (% of 400 draws)" [ref=e349]
+          - columnheader "Full" [ref=e350]
+          - columnheader "Literal speaker" [ref=e351]
+          - columnheader "Literal listener" [ref=e352]
+        - row [ref=e353]:
+          - 'cell "D1 adoption: ja > bekanntlich" [ref=e354]'
+          - cell "94" [ref=e355]
+          - cell "100" [ref=e356]
+          - cell "57" [ref=e357]
+        - row [ref=e358]:
+          - cell "D1 goal / H9 goal inference" [ref=e359]
+          - cell "78 / 99" [ref=e360]
+          - cell "—" [ref=e361]
+          - cell "—" [ref=e362]
+        - row [ref=e363]:
+          - cell "D3, D4 reliability phenomena" [ref=e364]
+          - cell "68 / 73" [ref=e365]
+          - cell "30 / 57" [ref=e366]
+          - cell "—" [ref=e367]
+        - row [ref=e368]:
+          - cell "H8 production" [ref=e369]
+          - cell "85" [ref=e370]
+          - cell "—" [ref=e371]
+          - cell "=" [ref=e372]
+        - row [ref=e373]:
+          - cell "H5, H1, H4, H2 speaker diagnostics" [ref=e374]
+          - cell "100" [ref=e375]
+          - cell "100" [ref=e376]
+          - cell "=" [ref=e377]
+        - row [ref=e378]:
+          - cell "H3 rejection · N2 denial" [ref=e379]
+          - cell "98 / 100" [ref=e380]
+          - cell "98 / 100" [ref=e381]
+          - cell "90 / 100" [ref=e382]
+        - row [ref=e383]:
+          - cell "D2 Thoma (presupposition, new content)" [ref=e384]
+          - cell "54" [ref=e385]
+          - cell "4" [ref=e386]
+          - cell "99" [ref=e387]
+    - paragraph [ref=e388]: "— : the ablated model draws no such inference. = : speaker-side phenomenon, unaffected. A literal listener shows no ja advantage (median +.003 vs. +.113)."
+    - generic [ref=e389]: "16"
+  - generic [ref=e390]:
+    - heading "Comprehension → production transfer Fit to six comprehension means, then predict 640 production choices" [level=2] [ref=e391]:
+      - text: Comprehension → production transfer
+      - generic [ref=e392]: Fit to six comprehension means, then predict 640 production choices
+    - table [ref=e393]:
+      - rowgroup [ref=e394]:
+        - row [ref=e395]:
+          - columnheader "Mean marker strength" [ref=e396]
+          - columnheader "Goal effect, low contr." [ref=e397]
+          - columnheader "Goal effect, high contr." [ref=e398]
+          - columnheader "Consensus effect" [ref=e399]
+          - columnheader "Attenuation" [ref=e400]
+        - row [ref=e401]:
+          - cell "Observed" [ref=e402]
+          - cell "+0.27" [ref=e403]
+          - cell "+0.05" [ref=e404]
+          - cell "+0.06" [ref=e405]
+          - cell "+0.22" [ref=e406]
+        - row [ref=e407]:
+          - cell "Model, fitted to comprehension" [ref=e408]
+          - cell "+0.28" [ref=e409]
+          - cell "+0.06" [ref=e410]
+          - cell "+0.29" [ref=e411]
+          - cell "+0.22" [ref=e412]
+        - row [ref=e413]:
+          - cell "Model, default parameters" [ref=e414]
+          - cell "+0.18" [ref=e415]
+          - cell "−0.00" [ref=e416]
+          - cell "+0.42" [ref=e417]
+          - cell "+0.18" [ref=e418]
+    - paragraph [ref=e419]: The goal × controversy structure transfers; base rates do not (log-likelihood −740 vs. −703 for a uniform baseline), because utility costs are not identified by comprehension.
+    - generic [ref=e420]: "17"
+    - generic [ref=e421]: Cremers et al. (2023)
+  - generic [ref=e422]:
+    - heading "A decisive prediction (N4) Does ja persuade more than a bare assertion when p is new to the listener?" [level=2] [ref=e423]:
+      - text: A decisive prediction (N4)
+      - generic [ref=e424]: Does ja persuade more than a bare assertion when p is new to the listener?
+    - img "Distribution of belief after ja minus belief after bare across 400 draws, by reading" [ref=e426]
+    - paragraph [ref=e427]: "Planned design: bare vs. ja × listener knew p. Strong reading predicts ja ≤ bare; weak and disjunctive readings predict ja > bare."
+    - generic [ref=e428]: "18"
+  - generic [ref=e429]:
+    - heading "Open issues and next steps Model limits and the planned experiment" [level=2] [ref=e430]:
+      - text: Open issues and next steps
+      - generic [ref=e431]: Model limits and the planned experiment
+    - generic [ref=e432]:
+      - generic [ref=e433]:
+        - generic [ref=e434]: Base rates of production
+        - text: utility costs need production norms, or production as training data
+      - generic [ref=e435]:
+        - generic [ref=e436]: Consensus messaging and manipulative use
+        - text: belief shift too large; deceptive speakers also overuse soviel ich weiß
+      - generic [ref=e437]:
+        - generic [ref=e438]: Two post-hoc decisions
+        - text: consensus as common ground in production contexts; weak reading for presupposition triggers
+      - generic [ref=e439]:
+        - generic [ref=e440]: Next experiment
+        - text: N4 (bare vs. ja × listener knowledge), N2 deniability, anchor × strength markers (ich bin überzeugt)
+    - generic [ref=e441]: "19"
+  - generic [ref=e442]:
+    - heading "Thank you" [level=2] [ref=e443]
+    - paragraph [ref=e444]: Questions & discussion
+    - paragraph [ref=e446]: Consensus markers and common ground managementHening Wang · Yuhan Guo · Michael Franke · University of Tübingen
+  - generic [ref=e447]:
+    - generic [ref=e448]: Appendix · References 1/2
+    - heading "References" [level=2] [ref=e449]
+    - generic [ref=e450]:
+      - generic [ref=e451]:
+        - generic [ref=e452]:
+          - text: "Anderson (2021). “Tell me everything you know: A conversation update system for the RSA framework.”"
+          - emphasis [ref=e453]: Proceedings of SCiL 4
+          - text: .
+        - generic [ref=e454]:
+          - text: Bergen, Levy & Goodman (2016). “Pragmatic reasoning through semantic inference.”
+          - emphasis [ref=e455]: Semantics & Pragmatics, 9
+          - text: .
+        - generic [ref=e456]:
+          - text: Cremers, Wilcox & Spector (2023). “Exhaustivity and anti-exhaustivity in the RSA framework.”
+          - emphasis [ref=e457]: Cognitive Science, 47
+          - text: .
+        - generic [ref=e458]:
+          - text: Döring (2016). “Modal particles, discourse structure and common ground management.”
+          - emphasis [ref=e459]: PhD thesis, HU Berlin
+          - text: .
+        - generic [ref=e460]:
+          - text: Frank & Goodman (2012). “Predicting pragmatic reasoning in language games.”
+          - emphasis [ref=e461]: Science, 336
+          - text: .
+      - generic [ref=e462]:
+        - generic [ref=e463]:
+          - text: Galesic, Olsson & Rieskamp (2012). “Social sampling explains apparent biases in judgments of social environments.”
+          - emphasis [ref=e464]: Psychological Science, 23
+          - text: .
+        - generic [ref=e465]:
+          - text: "Giunta et al. (2025). “Presupposition: Accepted information or embraced beliefs?”"
+          - emphasis [ref=e466]: Folia Linguistica, 59
+          - text: .
+        - generic [ref=e467]:
+          - text: Gutzmann (2015). “Use-conditional meaning.”
+          - emphasis [ref=e468]: Oxford University Press
+          - text: .
+        - generic [ref=e469]:
+          - text: Karagjosova (2004). “The meaning and function of German modal particles.”
+          - emphasis [ref=e470]: DFKI
+          - text: .
+        - generic [ref=e471]:
+          - text: Kaufmann & Kaufmann (2012). “Epistemic particles and performativity.”
+          - emphasis [ref=e472]: SALT 22
+          - text: .
+  - generic [ref=e473]:
+    - generic [ref=e474]: Appendix · References 2/2
+    - heading "References" [level=2] [ref=e475]
+    - generic [ref=e476]:
+      - generic [ref=e477]:
+        - generic [ref=e478]:
+          - text: "Mazzarella et al. (2018). “Saying, presupposing and implicating: How pragmatics modulates commitment.”"
+          - emphasis [ref=e479]: Journal of Pragmatics, 133
+          - text: .
+        - generic [ref=e480]:
+          - text: Qing, Goodman & Lassiter (2016). “A rational speech-act model of projective content.”
+          - emphasis [ref=e481]: Proceedings of CogSci 38
+          - text: .
+        - generic [ref=e482]:
+          - text: "Repp (2013). “Common ground management: Modal particles, illocutionary negation and verum.”"
+          - emphasis [ref=e483]: Beyond Expressives, Brill
+          - text: .
+        - generic [ref=e484]:
+          - text: "Scontras & Tonhauser (2025). “Projection without lexically-specified presupposition: A model for know.”"
+          - emphasis [ref=e485]: Sinn und Bedeutung 29
+          - text: .
+      - generic [ref=e486]:
+        - generic [ref=e487]:
+          - text: Sperber et al. (2010). “Epistemic vigilance.”
+          - emphasis [ref=e488]: Mind & Language, 25
+          - text: .
+        - generic [ref=e489]:
+          - text: Thoma, Becker & Kißler (2023). “Presuppositions are more persuasive than assertions if addressees accommodate them.”
+          - emphasis [ref=e490]: Applied Psycholinguistics, 44
+          - text: .
+        - generic [ref=e491]:
+          - text: Thurmair (1989). “Modalpartikeln und ihre Kombinationen.”
+          - emphasis [ref=e492]: Niemeyer
+          - text: .
+        - generic [ref=e493]:
+          - text: Zimmermann (2011). “Discourse particles.”
+          - emphasis [ref=e494]: "Semantics: An International Handbook, De Gruyter"
+          - text: .

@@ -1,0 +1,52 @@
+/* Protected CSP anchor rules, copied verbatim from the approved XeliHerb anchor
+   (csp-html-presentation skill, examples/example-approved-xeliherb-dissertation.html). */
+:root{--text:#575463;--dark:#312F37;--blue:#6082B6;--soft:#E7ECF4;--red:#BF4F51;--gold:#E6BE8A;--opal:#A8C3BC;--green:#4F7942;--rule:#D7D8E2;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:#ededf1;color:var(--text);font-family:Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+.deck{display:flex;flex-direction:column;gap:4px;align-items:center}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:#fff;padding:30px 64px 56px;break-after:page;page-break-after:always;scroll-snap-align:start}
+.slide:not(.title):not(.section-slide)::before{content:"";position:absolute;left:25px;top:0;width:4px;height:108px;background:var(--blue)}
+h1,h2,h3,p{margin-top:0}
+.title{padding:140px 70px 65px}
+.title::after{content:"";position:absolute;width:390px;height:390px;right:-185px;top:-170px;background:var(--soft);transform:rotate(22.5deg)}
+h1{margin:0 0 16px;font-size:55px;line-height:1.06;color:var(--dark);font-weight:900;max-width:1080px}
+.author{font-size:28px;color:var(--blue);margin:0 0 10px}
+.affiliation{font-size:18px;line-height:1.35;color:var(--text);margin:0}
+h2{margin:0;color:var(--text);font-size:39px;line-height:1.08;font-weight:900}
+.subtitle{display:block;margin-top:6px;color:var(--blue);font-size:19px;line-height:1.2;font-weight:400}
+.content{margin-top:38px}
+.kicker{font-size:25px;color:var(--blue);font-weight:700;letter-spacing:.02em;margin-bottom:12px}
+.num{position:absolute;left:31px;bottom:18px;font-size:17px;color:var(--blue)}
+.foot{position:absolute;right:45px;bottom:17px;font-size:15px;color:var(--green)}
+.section-slide{padding:0;background:var(--white)}
+.section-mark{position:absolute;inset:0;width:1280px;height:720px}
+.section-slide .octagon{position:absolute;left:229px;top:147px;width:426px;height:426px;background:var(--soft);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.section-slide h2{position:absolute;left:482px;top:333px;width:660px;color:var(--text);font-size:46px;font-weight:900;line-height:1.08}
+.thank-you{padding:172px 72px 62px}
+.thank-you::after{width:430px;height:430px;right:-175px;top:145px;background:var(--soft);transform:rotate(22.5deg)}
+.thank-you h2{font-size:74px;line-height:1;color:var(--dark)}
+.thank-you .closing-kicker{margin-top:25px;color:var(--blue);font-size:29px;font-weight:700}
+.thank-you .closing-rule{width:645px;margin-top:49px;border-top:3px solid var(--blue)}
+.thank-you .closing-context{margin-top:20px;font-size:22px;line-height:1.35;color:var(--text)}
+.reference-slide{padding-bottom:44px}
+.reference-slide h2{max-width:840px;font-size:32px}
+.appendix-label{position:absolute;right:64px;top:35px;z-index:2;padding-left:12px;background:var(--white);color:var(--blue);font-size:16px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.reference-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 46px;margin-top:26px}
+.reference-list{display:grid;min-width:0;align-content:start;gap:9px}
+.reference-entry{min-width:0;padding:0 0 8px;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.23;overflow-wrap:anywhere}
+.reference-entry b{color:var(--dark);font-size:17px}
+.reference-entry em{color:var(--text)}
+.reference-note{position:absolute;left:64px;right:64px;bottom:19px;margin:0;color:var(--green);font-size:14px;line-height:1.2}
+@media screen and (prefers-reduced-motion:no-preference){
+  .motion-enabled.slide>:not(.num):not(.foot){opacity:0;transform:translateY(12px);transition:opacity 420ms ease-out,transform 420ms ease-out}
+  .motion-enabled.slide.is-active>:not(.num):not(.foot){opacity:1;transform:none}
+  .motion-enabled.slide>h2{transition-delay:0ms}
+  .motion-enabled.slide>:not(h2):not(.num):not(.foot){transition-delay:110ms}
+  .motion-enabled.title>h1{transition-delay:0ms}
+  .motion-enabled.title>.kicker{transition-delay:70ms}
+  .motion-enabled.title>.author{transition-delay:140ms}
+  .motion-enabled.title>.affiliation{transition-delay:190ms}
+}
+@media (prefers-reduced-motion:reduce){.slide>*{opacity:1!important;transform:none!important;transition:none!important}}
+@media print{body{background:#fff}.deck{display:block}.slide{margin:0}.slide>*{opacity:1!important;transform:none!important;transition:none!important}@page{size:1280px 720px;margin:0}}
