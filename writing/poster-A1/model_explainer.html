@@ -1,0 +1,248 @@
+<title>Commitment RSA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column; numbered model steps; tables for state, lexicon, numbers. */
+:root {
+  --bg: #fbfbfc; --surface: #f1f2f6; --fg: #1d2230; --muted: #5b6273;
+  --line: #d9dce4; --accent: #8b1a1a; --blue: #4a5a9c; --blue-soft: #e6e9f4; --warn: #9a5b00; --warn-soft: #fbf1df;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --serif: "IBM Plex Serif", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14171f; --surface: #1d212c; --fg: #e6e8ee; --muted: #a2a8b8; --line: #2f3442;
+  --accent: #e08a8a; --blue: #9aa8e6; --blue-soft: #232a42; --warn: #e8b25c; --warn-soft: #2e2516; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14171f; --surface: #1d212c; --fg: #e6e8ee; --muted: #a2a8b8; --line: #2f3442;
+  --accent: #e08a8a; --blue: #9aa8e6; --blue-soft: #232a42; --warn: #e8b25c; --warn-soft: #2e2516; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 4rem; }
+main { max-width: 46rem; margin: 0 auto; display: grid; gap: 2.2rem; }
+header h1 { font: 600 2rem/1.15 var(--serif); margin: 0 0 .4rem; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); }
+.thesis { margin-top: 1rem; padding: .9rem 1.1rem; background: var(--blue-soft); border-left: 3px solid var(--blue); border-radius: 0 6px 6px 0; }
+section { display: grid; gap: .7rem; min-width: 0; }
+h2 { font: 600 1.25rem/1.3 var(--serif); margin: 0; display: flex; gap: .6rem; align-items: baseline; text-wrap: balance; }
+h2 .n { font: 500 .85rem var(--mono); color: var(--accent); }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+p { margin: 0; }
+code, .m { font-family: var(--mono); font-size: .9em; }
+.eq { font-family: var(--mono); font-size: .92rem; background: var(--surface); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; white-space: pre; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }
+td.num { text-align: right; font-family: var(--mono); }
+.hi { color: var(--accent); font-weight: 600; }
+em.de { font-style: italic; }
+.flow { overflow-x: auto; }
+.flow svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.flow .box { fill: var(--surface); stroke: var(--blue); stroke-width: 1.4; }
+.flow .pub { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+.flow text { fill: var(--fg); font: 13px var(--sans); }
+.flow text.t { font-weight: 600; font-size: 14px; }
+.flow text.lab { fill: var(--muted); font-size: 12px; }
+.flow path { stroke: var(--blue); stroke-width: 1.5; fill: none; }
+.flow .head { fill: var(--blue); }
+.weak { display: grid; gap: .6rem; }
+.weak div { background: var(--warn-soft); border-radius: 6px; padding: .7rem .9rem; }
+.weak b { color: var(--warn); font-family: var(--mono); margin-right: .4rem; }
+.note { color: var(--muted); font-size: .88rem; }
+</style>
+
+<main>
+<header>
+  <h1>Commitment RSA for consensus markers</h1>
+  <p>How the model works, step by step. Weak spots are labelled W1–W8 at the end so you can point at them.</p>
+  <div class="thesis">
+    <ul>
+      <li>An utterance puts <b>commitments</b> on a public record.</li>
+      <li>The listener reasons about the <b>beliefs and goals</b> behind them.</li>
+      <li>A false commitment costs the speaker <b>liability</b>, more if the hearer can check it.</li>
+      <li>Accepted commitments become the common ground.</li>
+    </ul>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">1</span>The loop</h2>
+  <div class="flow">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Speaker utters u, u adds commitments to the record, the listener infers, responds, and the speaker learns from the response.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="box" x="10" y="15" width="230" height="80" rx="6"/>
+      <text class="t" x="125" y="40" text-anchor="middle">Speaker S₁</text>
+      <text x="125" y="60" text-anchor="middle">beliefs about p, c, h</text>
+      <text x="125" y="78" text-anchor="middle">type τ: sincere / strategic</text>
+      <rect class="pub" x="440" y="15" width="230" height="80" rx="6"/>
+      <text class="t" x="555" y="40" text-anchor="middle">Commitment record</text>
+      <text x="555" y="60" text-anchor="middle">u commits S to its contents</text>
+      <text x="555" y="78" text-anchor="middle">(public, Krifka)</text>
+      <rect class="box" x="440" y="155" width="230" height="80" rx="6"/>
+      <text class="t" x="555" y="180" text-anchor="middle">Listener L₁</text>
+      <text x="555" y="200" text-anchor="middle">infers p, c, τ from u</text>
+      <text x="555" y="218" text-anchor="middle">(higher-order belief)</text>
+      <rect class="box" x="10" y="155" width="230" height="80" rx="6"/>
+      <text class="t" x="125" y="180" text-anchor="middle">Common ground</text>
+      <text x="125" y="200" text-anchor="middle">accepted commitments</text>
+      <text x="125" y="218" text-anchor="middle">accept / “Nein” / “Woher?”</text>
+      <path d="M240,55 L438,55" marker-end="url(#a)"/><text class="lab" x="340" y="47" text-anchor="middle">utters u</text>
+      <path d="M555,95 L555,153" marker-end="url(#a)"/>
+      <path d="M440,195 L242,195" marker-end="url(#a)"/><text class="lab" x="340" y="187" text-anchor="middle">responds</text>
+      <path d="M125,155 L125,97" marker-end="url(#a)" stroke-dasharray="5 4"/><text class="lab" x="135" y="130">S learns h from response</text>
+    </svg>
+  </div>
+  <p class="note">One turn. No multi-turn dynamics yet (see W8).</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Latent variables</h2>
+  <div class="tbl"><table>
+    <tr><th>Symbol</th><th>Meaning</th><th>Prior</th></tr>
+    <tr><td class="m">p</td><td>the premise is true</td><td>truth rate (from norming in fits)</td></tr>
+    <tr><td class="m">c</td><td>consensus: share of the community that holds p</td><td>Beta, 10-point grid</td></tr>
+    <tr><td class="m">h</td><td>hearer already holds p</td><td><b>self-sampling</b>: P(h=1 | p, c) = c</td></tr>
+    <tr><td class="m">b</td><td>speaker's evidence for p: weak / strong, for / against</td><td>prior_weak_evidence</td></tr>
+    <tr><td class="m">k</td><td>speaker's knowledge of h: none / “no” / “yes”</td><td>stranger: none; friend: noisy memory</td></tr>
+    <tr><td class="m">τ</td><td>speaker type: sincere / strategic</td><td>P(sincere) = .8</td></tr>
+  </table></div>
+  <ul>
+    <li>Self-sampling: the hearer is one member of the community.</li>
+    <li>So “I didn't know p” is evidence that c is low.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Lexicon: commitments</h2>
+  <div class="tbl"><table>
+    <tr><th>Utterance</th><th>Commits S to</th><th>Who can check the extra part</th></tr>
+    <tr><td>null</td><td>nothing</td><td>—</td></tr>
+    <tr><td>bare</td><td class="m">p</td><td>—</td></tr>
+    <tr><td><em class="de">ja</em></td><td class="m">p + hearer_holds_p</td><td class="hi">hearer, by introspection (detect = 1)</td></tr>
+    <tr><td><em class="de">bekanntlich</em></td><td class="m">p + consensus</td><td>only the world (detect = d ≈ .3)</td></tr>
+    <tr><td><em class="de">soviel ich weiß</em></td><td class="m">S believes p</td><td>world (d)</td></tr>
+  </table></div>
+  <ul>
+    <li>Contents are commitments, not presuppositions or use conditions.</li>
+    <li>Alternative <em class="de">ja</em> entries exist as switches: <code>weak</code> = p + p_established; <code>disjunctive</code> = p + (held or established).</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Literal listener L₀</h2>
+  <ul>
+    <li>L₀ conditions on the commitments being true, with noise ε.</li>
+    <li>Commitments to beliefs (<em class="de">sviw</em>) count as true with ρ = .65.</li>
+    <li>L₀ only feeds the speaker's informativity term.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Speaker S₁</h2>
+<div class="eq">S₁(u | c, b, k, τ) ∝ exp α · U(u)
+
+U(u) = inform(u)                 how well L₀ recovers S's cell
+     + β_τ · log L₀(p | u)        goal: get L to accept p
+     − λ_τ · liab(u)              risk of a detected false commitment
+     − cost(u)</div>
+  <ul>
+    <li><b>inform</b>: over three cells: ¬p; p but L lacks p; p and L holds p.</li>
+    <li>So <em class="de">ja</em> is informative about whether p is shared, not only about p.</li>
+    <li><b>Types</b> differ only in weights:
+      <ul>
+        <li>sincere: β = 0.5, λ = 4 (cares about truth)</li>
+        <li>strategic: β = 2, λ = 0.5 (cares about persuading)</li>
+      </ul>
+    </li>
+  </ul>
+<div class="eq">liab(u) = Σ_x∈commit(u) (1 − cred_S(x)) · detect(x)</div>
+  <ul>
+    <li><b>detect = 1</b> for “hearer holds p”: L knows its own mind.</li>
+    <li><b>detect = d</b> for claims about the world.</li>
+    <li>A sincere stranger says <em class="de">ja</em> only when c is high, since then h = 1 is likely.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Pragmatic listener L₁</h2>
+<div class="eq">L₁(p, c, b, k, τ | u, h) ∝ S₁(u | c, b, k, τ) · P(p, c, h, b, k, τ)</div>
+  <ul>
+    <li>L₁ conditions on its own h: it knows whether it held p.</li>
+    <li>It infers the speaker's type τ from the choice of u.</li>
+    <li>A hearer-new <em class="de">ja</em> is a false claim about L, so L suspects a strategic speaker.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Hearer response and record</h2>
+  <ul>
+    <li>L picks a response with the same liability logic:
+      <ul>
+        <li><b>accept</b>: all commitments become mutual (CG).</li>
+        <li><b>“Nein”</b>: L commits to ¬p.</li>
+        <li><b>“Woher?”</b>: rejects only the extra content (e.g. hearer_holds_p).</li>
+      </ul>
+    </li>
+    <li>Rejection costs κ = .3.</li>
+    <li>S updates its belief about h from the response.</li>
+    <li>The record is an immutable object: propose → respond → CG.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Four theories as switches</h2>
+  <div class="tbl"><table>
+    <tr><th>Theory</th><th>CG is</th><th>Infers type τ</th><th>Accountability</th></tr>
+    <tr><td>box</td><td>shared: S knows h exactly</td><td>— (one type)</td><td>—</td></tr>
+    <tr><td>mentalist</td><td>higher-order belief</td><td>✓</td><td>— (detect = 1 for all)</td></tr>
+    <tr><td>commitment</td><td>mutual commitments</td><td>— (L₀ trust)</td><td>✓</td></tr>
+    <tr><td>inclusive</td><td>both</td><td>✓</td><td>✓</td></tr>
+  </table></div>
+  <ul>
+    <li>Same code, same parameters; only the switches differ.</li>
+    <li>“No accountability” = every content is equally detectable.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Worked example (default parameters, stranger)</h2>
+  <div class="tbl"><table>
+    <tr><th>Hearer</th><th>u</th><th>P(p)</th><th>E[c]</th><th>P(sincere)</th><th>accept</th><th>“Nein”</th><th>“Woher?”</th></tr>
+    <tr><td>new</td><td>bare</td><td class="num">.82</td><td class="num">.37</td><td class="num">.73</td><td class="num">.94</td><td class="num">.06</td><td class="num">.00</td></tr>
+    <tr><td>new</td><td><em class="de">ja</em></td><td class="num">.85</td><td class="num">.67</td><td class="num hi">.25</td><td class="num">.10</td><td class="num">.10</td><td class="num hi">.81</td></tr>
+    <tr><td>new</td><td><em class="de">bek</em></td><td class="num">.80</td><td class="num">.49</td><td class="num">.40</td><td class="num">.58</td><td class="num">.18</td><td class="num">.24</td></tr>
+    <tr><td>knew p</td><td>bare</td><td class="num">1.0</td><td class="num">.66</td><td class="num">.82</td><td class="num">.98</td><td class="num">.02</td><td class="num">.00</td></tr>
+    <tr><td>knew p</td><td><em class="de">ja</em></td><td class="num">1.0</td><td class="num">.87</td><td class="num">.54</td><td class="num">.96</td><td class="num">.02</td><td class="num">.02</td></tr>
+    <tr><td>knew p</td><td><em class="de">bek</em></td><td class="num">1.0</td><td class="num">.77</td><td class="num">.67</td><td class="num">.89</td><td class="num">.04</td><td class="num">.07</td></tr>
+  </table></div>
+  <ul>
+    <li>Hearer-new <em class="de">ja</em>: raises c most, but trust drops most and “Woher?” dominates.</li>
+    <li><em class="de">bek</em>: smaller trust drop; L mostly accepts.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Link to the experiments</h2>
+  <ul>
+    <li><b>Adoption</b> rating ↔ L₁ P(p), averaged over h with P(h).</li>
+    <li><b>Goal</b> rating ↔ 1 − P(sincere).</li>
+    <li>Both via a beta likelihood with an affine-logit link (intercept, slope, precision).</li>
+    <li><b>Production</b> choice ↔ S₁ over {<em class="de">ja</em>, <em class="de">bek</em>, <em class="de">sviw</em>}; high goal = strategic weights.</li>
+    <li>Public acceptance of p from norming; local consensus from the context (low: .8, high: .4).</li>
+    <li>Scoring: 5-fold CV, participants held out.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">11</span>Weak spots</h2>
+  <div class="weak">
+    <div><b>W1</b>Defaults predict hearer-new <em class="de">ja</em> → lower trust (higher goal) than <em class="de">bek</em>. The data show equal goal ratings and lower adoption after <em class="de">bek</em>. Fitted parameters must undo this.</div>
+    <div><b>W2</b>The detection asymmetry (introspection = 1, world = d) is stipulated. It builds in the direction of the P3 and H8r results.</div>
+    <div><b>W3</b>Many parameters: 15 model + 6 link. Several sit at bounds in the fits; α ≈ 1.</div>
+    <div><b>W4</b>Production is no better than base rates for any theory.</div>
+    <div><b>W5</b>Weak <em class="de">ja</em> scores like <em class="de">bek</em> in the single-level model, so “strong <em class="de">ja</em> is necessary” is partly built in.</div>
+    <div><b>W6</b>Speaker types are two fixed weight sets, not a continuous goal.</div>
+    <div><b>W7</b>Existing ratings cannot separate mentalist from inclusive (1.6 points). The commitment layer is only tested by simulated blame and response data.</div>
+    <div><b>W8</b>Single turn. The record and speaker update exist, but are not used across turns or fitted.</div>
+  </div>
+</section>
+</main>

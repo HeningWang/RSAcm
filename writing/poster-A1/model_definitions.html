@@ -1,0 +1,486 @@
+<title>Commitment RSA Definitions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:wght@600&display=swap">
+<style>
+/* Layout: one reading column; one card per definition, built in dependency order. */
+:root {
+  --bg: #fbfbfc; --surface: #f1f2f6; --fg: #1d2230; --muted: #5b6273; --line: #d9dce4;
+  --accent: #8b1a1a; --blue: #4a5a9c; --blue-soft: #e6e9f4; --ask: #9a5b00; --ask-soft: #fbf1df;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --serif: "IBM Plex Serif", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14171f; --surface: #1d212c; --fg: #e6e8ee; --muted: #a2a8b8; --line: #2f3442;
+  --accent: #e08a8a; --blue: #9aa8e6; --blue-soft: #232a42; --ask: #e8b25c; --ask-soft: #2e2516; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14171f; --surface: #1d212c; --fg: #e6e8ee; --muted: #a2a8b8; --line: #2f3442;
+  --accent: #e08a8a; --blue: #9aa8e6; --blue-soft: #232a42; --ask: #e8b25c; --ask-soft: #2e2516; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 4rem; }
+main { max-width: 46rem; margin: 0 auto; display: grid; gap: 2rem; }
+h1 { font: 600 1.9rem/1.15 var(--serif); margin: 0 0 .4rem; text-wrap: balance; }
+h2 { font: 600 1.25rem/1.3 var(--serif); margin: 0; text-wrap: balance; }
+h3 { font: 600 .8rem var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: .4rem 0 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.lead { color: var(--muted); }
+.order { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .92rem; }
+.order span { padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--line); }
+.order span.now { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.order i { color: var(--muted); font-style: normal; }
+.def { display: grid; gap: .7rem; }
+.box { background: var(--blue-soft); border-left: 3px solid var(--blue); border-radius: 0 6px 6px 0; padding: .8rem 1rem; display: grid; gap: .35rem; }
+.eq { font-family: var(--mono); font-size: .92rem; background: var(--surface); padding: .7rem 1rem; border-radius: 6px; overflow-x: auto; white-space: pre; }
+code { font-family: var(--mono); font-size: .9em; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ask { background: var(--ask-soft); border-radius: 6px; padding: .8rem 1rem; display: grid; gap: .4rem; }
+.ask b { color: var(--ask); font-family: var(--mono); margin-right: .3rem; }
+.later { color: var(--muted); }
+.later h2 { color: var(--muted); }
+.ok { font: 500 .75rem var(--mono); color: var(--blue); border: 1px solid var(--blue); border-radius: 999px; padding: .05rem .5rem; vertical-align: middle; }
+</style>
+
+<main>
+<header>
+  <h1>Commitment RSA: definitions</h1>
+  <p class="lead">Rebuilt from definitions, one at a time. Each one is fixed before the next.</p>
+</header>
+
+<section class="def">
+  <h3>Order (each builds on the one before)</h3>
+  <div class="order">
+    <span>1 Belief levels ✓</span><i>→</i>
+    <span>2 Commitment ✓</span><i>→</i>
+    <span>3 Lexicon ✓</span><i>→</i>
+    <span>4 Mentalist inference ✓</span><i>→</i>
+    <span>5 Common ground ✓</span>
+  </div>
+  <ul>
+    <li>Two layers of different kinds: private graded beliefs (1) and public commitments (2).</li>
+    <li>The lexicon (3) says which commitment each marker makes, in terms of 1 and 2.</li>
+    <li>Mentalist inference (4) links the layers: beliefs → commitments (speaking), commitments → beliefs (listening).</li>
+    <li>Common ground (5) is where they stabilise.</li>
+    <li>No dataset-specific variables.</li>
+  </ul>
+</section>
+
+<section class="def">
+  <h2>1 · Three levels of belief about p <span class="ok">settled</span></h2>
+
+  <div class="tbl"><table>
+    <tr><th>Level</th><th>Property of</th><th>Definition</th></tr>
+    <tr><td><b>Epistemic state</b></td><td>a person</td><td>personal credence x<sub>i</sub> ∈ [0, 1]</td></tr>
+    <tr><td><b>Propositional controversy</b></td><td>p</td><td>room for disagreement: how much communities can differ about p</td></tr>
+    <tr><td><b>Pragmatic controversy</b></td><td>a community</td><td>where the community stands on p: its mean belief</td></tr>
+  </table></div>
+
+<div class="eq">between communities:  m_C ~ Beta(mean μ_p, concentration ν_p)    pc_prop = spread of m_C (low ν_p)
+within community C:   x_i ~ Beta(mean m_C, concentration κ)       pc_prag = lean of C against p (low m_C)
+person i in C:        x_i = i's credence in p</div>
+  <ul>
+    <li><b>Undisputable p</b> (phraseology, definitions): ν<sub>p</sub> → ∞, every community holds the same m.</li>
+    <li><b>Contested p</b>: ν<sub>p</sub> small, communities can lean either way.</li>
+    <li>Spread lives between communities (p's property); the mean lives within a community (the group's property).</li>
+    <li>Truth of p is <b>not</b> part of these definitions. It enters through commitment (3): saying p means taking liability for p.</li>
+  </ul>
+  <p class="lead">Data: norming → μ<sub>p</sub> (general acceptance). Context → m<sub>C</sub> of the local group. ν<sub>p</sub> is not measured yet.</p>
+</section>
+
+<section class="def">
+  <h2>2 · Commitment <span class="ok">settled</span></h2>
+
+  <div class="box"><ul>
+    <li>A commitment is a <b>public, directed</b> relation: S commits <b>to H</b> to a content φ.</li>
+    <li>It makes S <b>answerable to H</b>: H may rely on φ, ask for grounds, or ask for a correction.</li>
+    <li>S owes an answer to a <b>warranted challenge</b>.</li>
+    <li>It holds whatever S privately believes.</li>
+  </ul></div>
+
+  <h3>Truth and blame enter here</h3>
+  <ul>
+    <li>If φ turns out false, S <b>owes a correction</b>, whatever S believed.</li>
+    <li><b>Blame</b> is separate: it depends on S's grounds at the time (Lauer 2013).</li>
+  </ul>
+
+  <h3>Three objects of commitment</h3>
+  <div class="tbl"><table>
+    <tr><th>Object</th><th>What S is answerable for</th><th>Typical challenge</th></tr>
+    <tr><td>(a) content</td><td>p</td><td>“Nein.”</td></tr>
+    <tr><td>(b) standing</td><td>whose belief makes p available: S's, H's or the community's (levels of 1)</td><td>“Woher soll ich das wissen?” / “Allgemein bekannt ist das kaum.” / “Wann hast du das überprüft?”</td></tr>
+    <tr><td>(c) support</td><td>p supports the next move (the recommendation)</td><td>“Und was spricht gegen die andere Strecke?”</td></tr>
+  </table></div>
+  <ul>
+    <li>(c) follows Lascarides &amp; Asher (2009): commitments to discourse relations.</li>
+    <li>H can accept (a) and challenge (b) or (c).</li>
+    <li>Believing p, agreeing to proceed on p, and adopting the recommendation are three different outcomes.</li>
+  </ul>
+
+  <h3>Liability, derived</h3>
+<div class="eq">liab(u) = Σ_objects  P(H can warrant a challenge | H's evidence) · cost of answering it</div>
+  <ul>
+    <li>“Can warrant a challenge” depends on H's <b>evidence</b> (from 1), not on the marker.</li>
+    <li>Against “you knew p”, H has direct evidence: its own past belief.</li>
+    <li>Against “everyone knows p”, H is one draw from the community: weak evidence.</li>
+    <li>So the old asymmetry (introspection = 1, world = d) falls out.</li>
+    <li>It reverses if H has a survey of the community.</li>
+  </ul>
+
+  <h3>What it replaces</h3>
+  <div class="tbl"><table>
+    <tr><th>Old (handcoded)</th><th>New</th></tr>
+    <tr><td>detect = 1 for hearer content, d for world content</td><td>H's evidence about each object (from 1)</td></tr>
+    <tr><td>blame = [p ∈ commitments]</td><td>owed correction (truth) vs blame (grounds)</td></tr>
+    <tr><td>responses {accept, reject_p, reject_extra}</td><td>accept, or challenge object (a), (b) or (c)</td></tr>
+  </table></div>
+
+  <p class="lead">Settled: (c) is part of commitment; liability has one cost parameter and no detection parameter; “owes a correction” is the key new measure, separate from blame.</p>
+</section>
+
+<section class="def">
+  <h2>3 · Lexicon <span class="ok">settled</span></h2>
+  <p class="lead">Each marker = which objects of commitment (2) it adds, and which belief level (1) grounds p's standing.</p>
+
+  <div class="tbl"><table>
+    <tr><th>Utterance</th><th>(a) content</th><th>(b) standing: p is available because…</th><th>Challenge to (b)</th></tr>
+    <tr><td>bare</td><td>p</td><td>— (S's assertion only)</td><td>—</td></tr>
+    <tr><td><em>soviel ich weiß</em></td><td>p</td><td>… of <b>S's own</b> evidence, and only that far</td><td>“Wann hast du das überprüft?”</td></tr>
+    <tr><td><em>ja</em></td><td>p</td><td>… <b>H</b> would accept it without dispute</td><td>“Woher soll ich das wissen?”</td></tr>
+    <tr><td><em>bekanntlich</em></td><td>p</td><td>… it is established in the <b>wider public</b></td><td>“Allgemein bekannt ist das kaum.”</td></tr>
+  </table></div>
+
+  <h3>How each standing links to definition 1</h3>
+  <ul>
+    <li><b>soviel ich weiß</b> → S's credence x<sub>S</sub>. S still owes a correction if p is false. Blame is lower: S stated the limits of its grounds.</li>
+    <li><b>ja</b> → H's credence after hearing p. That is high if H already believed p, if p is perceptible, or if p is undisputable (low room for disagreement).
+      <ul><li>This covers Viesel's explanatory <em>ja</em> with speaker-only knowledge: new but undisputable p.</li>
+      <li>“Woher?” is warranted when H lacks evidence <b>and</b> p is disputable.</li></ul></li>
+    <li><b>bekanntlich</b> → society level: high general acceptance μ<sub>p</sub> and little room for disagreement. Not the local mean.</li>
+    <li><b>bare</b> → no standing claim; only (a).</li>
+  </ul>
+
+  <h3>What it replaces</h3>
+  <div class="tbl"><table>
+    <tr><th>Old</th><th>New</th></tr>
+    <tr><td><em>ja</em> = p + “hearer already holds p”</td><td><em>ja</em> = p + “H would accept p without dispute”</td></tr>
+    <tr><td><em>bek</em> = p + local consensus c</td><td><em>bek</em> = p + established in the wider public</td></tr>
+    <tr><td><em>sviw</em> = “S believes p” (no commitment to p)</td><td><em>sviw</em> = p, standing limited to S's evidence</td></tr>
+    <tr><td>weak / strong / disjunctive <em>ja</em> switches</td><td>one entry; known, perceptible and undisputable p all satisfy it</td></tr>
+  </table></div>
+
+  <p class="lead">Settled: the entries above. For Q13 the default is that discourse structure carries (c) for every marker. Whether <em>ja</em> strengthens (c) is tested against Viesel's coherence account, not built in.</p>
+</section>
+
+<section class="def">
+  <h2>4 · Mentalist inference: the glue <span class="ok">settled</span></h2>
+  <p class="lead">Not a layer of its own. It is the RSA reasoning that links beliefs (1) and commitments (2) through the lexicon (3).</p>
+
+  <h3>Higher-order beliefs it needs</h3>
+  <ul>
+    <li>S's belief about H's credence: by default from H's community; <b>familiarity n</b> narrows it (stranger n = 0, friend n large).</li>
+    <li>H's belief about S: S's credence x<sub>S</sub> and S's <b>goal g</b> ∈ [0, 1], how much S wants H to act on p.</li>
+    <li>Depth 1: H reasons about S, who reasons about a literal H. This is Geurts' bounded mutual belief.</li>
+  </ul>
+
+  <h3>Three directions</h3>
+  <div class="tbl"><table>
+    <tr><th>Direction</th><th>Who</th><th>What happens</th></tr>
+    <tr><td>belief → commitment</td><td>S speaks</td><td>S picks u for its effect on H (goal g), minus expected liability (2), minus cost. Liability uses S's belief about what H can challenge.</td></tr>
+    <tr><td>commitment → belief</td><td>H listens</td><td>H inverts S. Liability rises as x<sub>S</sub> falls, so a commitment is evidence of S's confidence. A standing claim H can challenge is evidence of a high g.</td></tr>
+    <tr><td>commitment → uptake</td><td>H responds</td><td>H accepts, or challenges the object its own evidence contradicts. The challenge tells S about H's credence.</td></tr>
+  </table></div>
+<div class="eq">S(u | x_S, g, B_S(x_H)) ∝ exp α [ g · effect_H(u) + inform(u) − λ · liab(u) − cost(u) ]
+H(x_S, g, m_C | u, x_H) ∝ S(u | x_S, g, B_S(x_H)) · P(x_S, g, m_C)</div>
+
+  <h3>What it replaces</h3>
+  <div class="tbl"><table>
+    <tr><th>Old</th><th>New</th></tr>
+    <tr><td>k ∈ {none, “no”, “yes”}, memory accuracy</td><td>familiarity n</td></tr>
+    <tr><td>τ ∈ {sincere, strategic}, two weight sets</td><td>continuous goal g with a prior, inferred by H</td></tr>
+    <tr><td>separate goal and liability weights per type</td><td>one λ; g trades off against it</td></tr>
+  </table></div>
+
+  <h3>What follows</h3>
+  <ul>
+    <li><em>ja</em> to a stranger risks “Woher?”, so it signals a higher g than <em>ja</em> to a friend.</li>
+    <li><em>bekanntlich</em> is hard for H to challenge, so it reveals g less sharply, but its standing can be checked against public acceptance.</li>
+    <li>Production and comprehension use the same S.</li>
+  </ul>
+
+  <p class="lead">Settled: continuous g and familiarity n; depth 1. For Q14 the default is that g pushes towards H <b>acting on the recommendation</b> (what the adoption measure asks), so p matters as a reason for that action.</p>
+</section>
+
+<section class="def">
+  <h2>5 · Common ground <span class="ok">settled</span></h2>
+  <p class="lead">Inclusive view (Geurts 2024): what emerges when commitments (2) are taken up and each side expects the other to act on them (4).</p>
+
+  <div class="box"><ul>
+    <li>CG(S, H) = the objects of commitment (a, b, c) that S proposed <b>and H accepted</b>.</li>
+    <li>Plus each side's expectation, at depth 1, that the other will act on them.</li>
+    <li>Update: propose → accept or challenge → CG. A challenge removes only the challenged object.</li>
+  </ul></div>
+
+  <h3>Separate from private belief</h3>
+  <div class="tbl"><table>
+    <tr><th>Case</th><th>In CG?</th><th>Both believe p?</th></tr>
+    <tr><td>H accepts p to move on, doubts it privately</td><td>yes</td><td>no</td></tr>
+    <tr><td>both believe p, nobody said it</td><td>no</td><td>yes</td></tr>
+    <tr><td>H: “Stimmt, aber woher sollte ich das wissen?”</td><td>(a) yes, (b) no</td><td>yes</td></tr>
+  </table></div>
+
+  <h3>What follows</h3>
+  <ul>
+    <li>Once p is in CG, a later <em>ja p</em> is safe: its standing claim is now true.</li>
+    <li>CG fixes who owes a correction to whom if p turns out false (2).</li>
+    <li>The next turn starts from the updated CG and from updated beliefs about the other.</li>
+  </ul>
+
+  <p class="lead">Settled: silence counts as acceptance with an inferred probability; conversation does not change community belief (for now); <em>bekanntlich</em>'s standing is a public CG.</p>
+</section>
+
+<section class="def">
+  <h2>Summary: parameters of the rebuilt model</h2>
+  <div class="tbl"><table>
+    <tr><th>Quantity</th><th>Source</th></tr>
+    <tr><td>general acceptance μ<sub>p</sub></td><td>norming</td></tr>
+    <tr><td>local community mean m<sub>C</sub></td><td>context manipulation</td></tr>
+    <tr><td>familiarity n</td><td>design (stranger / friend)</td></tr>
+    <tr><td>room for disagreement ν<sub>p</sub></td><td>free, or a new norming question</td></tr>
+    <tr><td>within-community spread κ</td><td>free</td></tr>
+    <tr><td>rationality α</td><td>free</td></tr>
+    <tr><td>challenge cost λ</td><td>free</td></tr>
+    <tr><td>utterance costs</td><td>free (one per marker)</td></tr>
+    <tr><td>goal prior</td><td>free (mean, spread)</td></tr>
+  </table></div>
+  <ul>
+    <li>About 9 free model parameters, down from 15. No detection, type or source categories.</li>
+    <li>New measures this predicts: which part H challenges, and whether S owes a correction.</li>
+  </ul>
+</section>
+
+<section class="def">
+  <h2>v4 implementation: first results <span class="ok">2026-11-26</span></h2>
+  <ul>
+    <li>Code: <code>modeling/mentalist_cg/commitment_v4.py</code>, 19 tests (superseded by v4.1 below).</li>
+    <li>Default parameters, not fitted.</li>
+  </ul>
+
+  <h3>What the definitions derive</h3>
+  <ul>
+    <li>A hearer new to a disputable p answers <em>ja</em> with “Woher?”.</li>
+    <li>For an undisputable new p (Viesel's case), <em>ja</em> passes.</li>
+    <li>“You knew p” is easier to challenge than “everyone knows p”. No detection parameter.</li>
+    <li>A stranger uses <em>ja</em> more when the group agrees; a friend who knows H holds p uses it more.</li>
+    <li>A bare commitment is evidence of S's confidence.</li>
+    <li>Correction owed is equal for all commitments; blame is lower for <em>soviel ich weiß</em>.</li>
+  </ul>
+
+  <h3>Against the comprehension data (averaged over hearers)</h3>
+  <div class="tbl"><table>
+    <tr><th>Context</th><th>Marker</th><th>Goal</th><th>Adoption</th></tr>
+    <tr><td>group agrees</td><td><em>sviw</em></td><td>.47</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>ja</em></td><td>.51</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>bek</em></td><td>.52</td><td>.79</td></tr>
+    <tr><td>group disagrees</td><td><em>sviw</em></td><td>.37</td><td>.40</td></tr>
+    <tr><td>group disagrees</td><td><em>ja</em></td><td>.63</td><td>.42</td></tr>
+    <tr><td>group disagrees</td><td><em>bek</em></td><td>.73</td><td>.57</td></tr>
+  </table></div>
+  <ul>
+    <li>Group agrees: matches the data (sviw lowest goal; <em>ja</em> ≈ <em>bek</em> goal; <em>ja</em> adoption ≥ <em>bek</em>).</li>
+    <li>Group disagrees: wrong. <em>bek</em> persuades most, because the wider public counts as a strong source.</li>
+  </ul>
+
+  <h3>Gaps the implementation exposed</h3>
+  <div class="ask">
+    <ol>
+      <li><b>G1</b><b>Not knowing ≠ disbelieving.</b> A new hearer has credence near .5, not near 0. Denial (“Nein”) needs credence below .5. Implemented; it refines D1.</li>
+      <li><b>G2</b><b>A stranger's <em>ja</em> says nothing about S</b> when the group mean is known: its risk is the same for every speaker state, so <em>ja</em> = bare. Two fixes from the definitions:
+        <ul><li>S self-samples too: S's own credence is evidence about H when the group mean is uncertain.</li>
+        <li>Accepting <em>ja</em> makes H's acceptance part of the CG (D5), so <em>ja</em> recruits H's own commitment. This could give <em>ja</em> its persuasive edge.</li></ul></li>
+      <li><b>G3</b><b><em>bekanntlich</em> is too strong</b> under disagreement. Its public source should be discounted when H's group disagrees, since the local group is H's evidence about the public.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="def">
+  <h2>v4.1: G2 and G3 fixed <span class="ok">2026-11-27</span></h2>
+  <ul>
+    <li>23 tests pass (58 in the folder). The G2 test no longer fails. Default parameters, not fitted.</li>
+  </ul>
+
+  <h3>What changed</h3>
+  <ul>
+    <li><b>S anticipates H's response.</b> S's payoff is averaged over accept / “Nein” / “Woher?”. This follows from D5: only what H accepts stays in the CG.</li>
+    <li><b>G2: accepted <em>ja</em> recruits H.</b> Accepting “you would accept p” puts H on record as holding p. H's own commitment joins S as a second source. No new parameter.</li>
+    <li><b>G3: the local group discounts the public.</b> H's estimate of the public = average of general acceptance and H's own community (context mean plus H's credence). No new parameter; ν is gone.</li>
+  </ul>
+
+  <h3>Comprehension (averaged over hearers)</h3>
+  <div class="tbl"><table>
+    <tr><th>Context</th><th>Marker</th><th>Goal</th><th>Adoption</th></tr>
+    <tr><td>group agrees</td><td><em>sviw</em></td><td>.47</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>ja</em></td><td>.52</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>bek</em></td><td>.50</td><td>.80</td></tr>
+    <tr><td>group disagrees</td><td><em>sviw</em></td><td>.45</td><td>.27</td></tr>
+    <tr><td>group disagrees</td><td><em>ja</em></td><td>.66</td><td>.29</td></tr>
+    <tr><td>group disagrees</td><td><em>bek</em></td><td>.60</td><td>.31</td></tr>
+  </table></div>
+  <ul>
+    <li>Group agrees: still matches.</li>
+    <li>Group disagrees: much better. <em>bek</em>'s lead shrank from +.15 to +.02 over <em>ja</em>. It is still not below <em>ja</em>.</li>
+  </ul>
+
+  <h3>Production (share among the three markers)</h3>
+  <div class="tbl"><table>
+    <tr><th>Context</th><th>Goal</th><th><em>sviw</em></th><th><em>ja</em></th><th><em>bek</em></th></tr>
+    <tr><td>group agrees</td><td>weak</td><td>.45</td><td>.32</td><td>.23</td></tr>
+    <tr><td>group agrees</td><td>strong</td><td>.38</td><td>.39</td><td>.23</td></tr>
+    <tr><td>group disagrees</td><td>weak</td><td>.93</td><td>.02</td><td>.04</td></tr>
+    <tr><td>group disagrees</td><td>strong</td><td>.76</td><td>.12</td><td>.12</td></tr>
+  </table></div>
+
+  <h3>Weak spots</h3>
+  <div class="ask">
+    <ol>
+      <li><b>W9</b><b>Production interaction is reversed.</b> Data: a strong goal shifts choices towards <em>bek</em> when the group agrees, less when it disagrees. Model: the shift goes to <em>ja</em>, and it is larger under disagreement. Fitting may or may not fix it.</li>
+      <li><b>W10</b><b>Why only <em>ja</em> recruits H.</b> Accepting bare also adds p to the CG. The claim is that only <em>ja</em>'s standing is about H's own mind, so only its acceptance is H's own commitment. Challenge this.</li>
+      <li><b>W11</b><b>Equal weights in G3.</b> H weighs general acceptance and its own community equally. A different split is a free parameter.</li>
+      <li><b>W12</b><b>Self-sampling not added.</b> It would make <em>ja</em> reveal S's credence, not the goal, and it needs an uncertainty parameter for the group mean. Left out.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="def">
+  <h2>v4.2: only general mechanisms <span class="ok">2026-11-27</span></h2>
+  <ul>
+    <li>Criterion: a mechanism stays if it is general and cognitively plausible, whether or not it helps the fit. A misfit left by general mechanisms is a finding.</li>
+    <li>26 tests pass (60 in the folder). Default parameters, not fitted. This replaces v4.1's W10–W12.</li>
+  </ul>
+
+  <h3>The three changes</h3>
+  <ul>
+    <li><b>Acceptance commits H, for every marker.</b> Accepting p puts H's own commitment next to S's. The <em>ja</em>-only rule from v4.1 is gone.</li>
+    <li><b>Self-sampling, symmetric.</b> S and H each count their own credence as one more member of their community (false consensus). No new parameter: the context counts as κ members.</li>
+    <li><b>G3 weight from D1.</b> The own community informs about the public with weight 1 − d. Undisputable p: one's community is the public. Fully disputable p: it says nothing.</li>
+  </ul>
+
+  <h3>Comprehension (averaged over hearers)</h3>
+  <div class="tbl"><table>
+    <tr><th>Context</th><th>Marker</th><th>Goal</th><th>Adoption</th></tr>
+    <tr><td>group agrees</td><td>bare</td><td>.52</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>sviw</em></td><td>.47</td><td>.80</td></tr>
+    <tr><td>group agrees</td><td><em>ja</em></td><td>.52</td><td>.81</td></tr>
+    <tr><td>group agrees</td><td><em>bek</em></td><td>.50</td><td>.80</td></tr>
+    <tr><td>group disagrees</td><td>bare</td><td>.62</td><td>.29</td></tr>
+    <tr><td>group disagrees</td><td><em>sviw</em></td><td>.43</td><td>.27</td></tr>
+    <tr><td>group disagrees</td><td><em>ja</em></td><td>.67</td><td>.31</td></tr>
+    <tr><td>group disagrees</td><td><em>bek</em></td><td>.62</td><td>.31</td></tr>
+  </table></div>
+
+  <h3>Production (share among the three markers)</h3>
+  <div class="tbl"><table>
+    <tr><th>Context</th><th>Goal</th><th><em>sviw</em></th><th><em>ja</em></th><th><em>bek</em></th></tr>
+    <tr><td>group agrees</td><td>weak</td><td>.46</td><td>.32</td><td>.22</td></tr>
+    <tr><td>group agrees</td><td>strong</td><td>.37</td><td>.39</td><td>.24</td></tr>
+    <tr><td>group disagrees</td><td>weak</td><td>.94</td><td>.02</td><td>.04</td></tr>
+    <tr><td>group disagrees</td><td>strong</td><td>.73</td><td>.13</td><td>.14</td></tr>
+  </table></div>
+
+  <h3>Derived, not derived</h3>
+  <ul>
+    <li><b>Derived:</b> a hedge reveals a weaker goal than a commitment. <em>ja</em> ≈ <em>bek</em> ≈ bare &gt; <em>sviw</em>. The goal signal is commit vs hedge, not a <em>ja</em> property.</li>
+    <li><b>Derived:</b> a strong goal moves S away from the hedge; disagreement makes the hedge dominant.</li>
+    <li><b>Not derived:</b> <em>bek</em> persuading less than <em>ja</em>. The model gives a tie (.31 vs .31; .80 vs .81).</li>
+    <li><b>Not derived:</b> the goal × controversy interaction in production (W9). The model's strong goal shifts more under disagreement and towards <em>ja</em>, not <em>bek</em>.</li>
+  </ul>
+
+  <h3>Weak spots</h3>
+  <div class="ask">
+    <ol>
+      <li><b>W9</b><b>Production interaction</b> still reversed. Open: a fit, a general mechanism, or a real limit of the data.</li>
+      <li><b>W13</b><b>Weight 1 − d</b> is the simplest monotone map from disputability to informativeness. A full hierarchical posterior would derive it exactly.</li>
+      <li><b>W14</b><b>The <em>bek</em> cost in adoption</b> has no general source yet. Candidates: an appeal to the public as a weaker source than a person (source reliability), or the hearer reading <em>bek</em> as distance from its own group.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="def">
+  <h2>Prototype goal: general phenomena <span class="ok">2026-11-27</span></h2>
+  <ul>
+    <li>Target: one model that derives general phenomena qualitatively. Fit is a bonus.</li>
+    <li>Suite: <code>modeling/mentalist_cg/phenomena_v4.py</code>. Each phenomenon = a signed margin.</li>
+    <li>Robustness = share of 200 random parameter settings (broad ranges) that derive it.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>ID</th><th>Phenomenon</th><th>Source</th><th>Derived in</th></tr>
+    <tr><td>R1</td><td>“Woher?” not “Nein” for hearer-new <em>ja</em></td><td>Döring 2016</td><td>100%</td></tr>
+    <tr><td>R2</td><td>explanatory <em>ja</em> for undisputable new p</td><td>Viesel 2015</td><td>77%</td></tr>
+    <tr><td>R3</td><td>only a disbeliever says “Nein”</td><td>general</td><td>100%</td></tr>
+    <tr><td>R4</td><td><em>ja</em> easier to challenge than <em>bek</em></td><td>prediction</td><td>100%</td></tr>
+    <tr><td>P1</td><td>false consensus: believers use <em>ja</em> more</td><td>Ross 1977</td><td>98%</td></tr>
+    <tr><td>P2</td><td>community CG: <em>ja</em> rises with group agreement</td><td>Clark &amp; Marshall 1981</td><td>92%</td></tr>
+    <tr><td>P3</td><td>personal CG: friends use <em>ja</em> more</td><td>Clark &amp; Marshall 1981</td><td>92%</td></tr>
+    <tr><td>P4</td><td>hedge rises under controversy</td><td>our Exp 2</td><td>100%</td></tr>
+    <tr><td>P5</td><td>strong goal avoids the hedge</td><td>our Exp 2</td><td>100%</td></tr>
+    <tr><td>C1</td><td>commitment conveys more confidence than a hedge</td><td>general</td><td>66%</td></tr>
+    <tr><td>C2</td><td><em>ja</em>, <em>bek</em> reveal a stronger goal than <em>sviw</em></td><td>our Exp 1</td><td>100%</td></tr>
+    <tr><td>C3</td><td>consensus appeal persuades a neutral hearer</td><td>van der Linden 2015</td><td>100%</td></tr>
+    <tr><td>C4</td><td>consensus appeal weaker in a dissenting group</td><td>polarisation</td><td>76%</td></tr>
+    <tr><td>C5</td><td><em>bek</em> persuades less than <em>ja</em></td><td>our Exp 1</td><td>59%</td></tr>
+    <tr><td>A1</td><td>hedge lowers blame</td><td>Lauer 2013</td><td>100%</td></tr>
+    <tr><td>A2</td><td>every commitment owes a correction</td><td>prediction</td><td>100%</td></tr>
+    <tr><td>A3</td><td>“Woher?” keeps p in the CG</td><td>prediction</td><td>100%</td></tr>
+  </table></div>
+  <ul>
+    <li>14 of 17 hold in ≥ 76% of the parameter space. No phenomenon is built in by a marker-specific rule.</li>
+    <li>Weakest: C5 (<em>bek</em> &lt; <em>ja</em>, 59%) and C1 (66%).</li>
+  </ul>
+
+  <h3>RSA extensions already in the model</h3>
+  <ul>
+    <li><b>Response-anticipating speaker:</b> a two-move RSA. S plans over accept / “Nein” / “Woher?”.</li>
+    <li><b>Commitment as liability:</b> cost of warranted challenges, derived from H's evidence.</li>
+    <li><b>False consensus:</b> each agent treats its own belief as a sample of its group.</li>
+    <li><b>Graded CG:</b> familiarity sharpens S's belief about H; community vs personal CG fall out.</li>
+  </ul>
+
+  <h3>Candidate next extensions (general, cool)</h3>
+  <div class="ask">
+    <ol>
+      <li><b>E1</b><b>Multi-party, multi-turn CG.</b> Bystanders see unchallenged claims; silence = acceptance (D5). Predicts the <b>spiral of silence</b> (Noelle-Neumann 1974) and <b>consensus by repetition</b> (illusory truth): unchallenged <em>bek</em>/<em>ja</em> move perceived consensus, which feeds back into D1. Relaxes “conversation does not change community belief”.</li>
+      <li><b>E2</b><b>Epistemic vigilance.</b> H infers S's reliability, not only goal (Sperber et al. 2010). A source that leans on others' belief (<em>bek</em>) reveals less own evidence. Candidate general source of C5.</li>
+      <li><b>E3</b><b>Social meaning.</b> The choice of standing signals S's group alignment (Burnett 2019). <em>ja</em> = “we are one group”; <em>bek</em> = “the public, not you”.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="def">
+  <h2>Extensions E1–E3: implemented <span class="ok">2026-11-27</span></h2>
+  <ul>
+    <li>One representative phenomenon per extension. Extensions are open-ended; these three stand for three directions: groups, trust, identity.</li>
+    <li>E2 and E3 need no new code beyond a readout: they fall out of RSA inversion. E1 adds a loop over rounds (<code>public_record.py</code>) with one learning rate that sets speed, not direction.</li>
+    <li>63 tests pass. 21 phenomena in the suite.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>ID</th><th>Phenomenon</th><th>Source</th><th>Derived in</th><th>Why it falls out</th></tr>
+    <tr><td>E1a</td><td>pluralistic ignorance</td><td>Prentice &amp; Miller 1993</td><td>98%</td><td>bystanders see commitments, not beliefs; dissenting speakers stay silent</td></tr>
+    <tr><td>E1b</td><td>dissenters' public compliance grows</td><td>Kelman 1958</td><td>94%</td><td>perceived consensus feeds self-sampling, so dissenters expect less challenge</td></tr>
+    <tr><td>E2</td><td>an interested speaker persuades less</td><td>Sperber et al. 2010</td><td>100%</td><td>a strong goal commits on weaker credence; H inverts S</td></tr>
+    <tr><td>E3</td><td><em>ja</em> signals “you agree with me”</td><td>Brown &amp; Levinson 1987</td><td>100%</td><td>H infers S's belief about H; only <em>ja</em>'s standing is about H</td></tr>
+  </table></div>
+  <ul>
+    <li>E1 at default parameters: private belief .50 → perceived .68 after 10 rounds. Counting speakers only gives .78; hearers' “Nein” pulls the record back.</li>
+    <li>E3 grows with acquaintance: <em>ja</em> − bare in presumed agreement is .002 for strangers, .020 at n = 5.</li>
+  </ul>
+
+  <h3>Weak spots</h3>
+  <div class="ask">
+    <ol>
+      <li><b>W15</b><b>Bystanders ignore silence.</b> They count voices and do not infer who stayed silent (selection neglect). A fully Bayesian bystander would not drift. This is the one assumption E1 adds.</li>
+      <li><b>W16</b><b>No ¬p utterance.</b> Speakers can only argue for p. A dissenter's options are silence or a hedge. This is the advocacy setting, but it biases the record towards p.</li>
+      <li><b>W17</b><b>No spiral of silence among hearers.</b> “Nein” rests on H's own credence, not on perceived support. A spiral needs a social cost of dissent, which is not in the model.</li>
+    </ol>
+  </div>
+</section>
+</main>

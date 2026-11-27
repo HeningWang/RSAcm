@@ -1,0 +1,237 @@
+\documentclass[17pt,a1paper,portrait,margin=0.6in,innermargin=-3in,blockverticalspace=0.12in,colspace=0.35in]{tikzposter}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{unitartu-theme}
+
+\tikzposterlatexaffectionproofoff
+\usetheme{UniTartuTheme}
+\usecolorstyle{UniTartuStyle}
+\useblockstyle[titleinnersep=0.35cm,bodyinnersep=0.7cm,bodyverticalshift=0.2cm]{UniTartuBlockStyle}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\makeatletter
+\setlength{\TP@visibletextwidth}{22.2in}
+\setlength{\TP@visibletextheight}{32in}
+\makeatother
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.2em,topsep=0.2em}
+\hypersetup{colorlinks=true,linkcolor=DarkBlue,citecolor=DarkBlue,urlcolor=DarkBlue}
+
+\usepackage[
+  style=authoryear,
+  natbib=true,
+  maxbibnames=2,
+  maxcitenames=2,
+  uniquelist=false,
+  url=false,
+  doi=false,
+  isbn=false,
+  eprint=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\setlength{\bibitemsep}{0.02em}
+\setlength{\bibhang}{0.6em}
+\AtBeginBibliography{\scriptsize\RaggedRight}
+
+\newcommand{\ja}{\textit{ja}}
+\newcommand{\bek}{\textit{bekanntlich}}
+\newcommand{\sviw}{\textit{soviel ich wei\ss}}
+\newcommand{\headline}[1]{\textcolor{MainRed}{\bfseries #1}}
+\newcommand{\factbox}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{6pt}%
+  \noindent\fcolorbox{MainRed!35}{MainRed!3}{%
+    \begin{minipage}{0.965\linewidth}\RaggedRight #1\end{minipage}%
+  }%
+  \endgroup
+}
+
+\title{\parbox{\linewidth}{\centering
+Consensus markers as commitments:\\
+An RSA model of German \ja, \bek\ and \sviw}}
+
+\author{Hening Wang, Yuhan Guo, Michael Franke}
+
+\institute{Department of General Linguistics, University of T\"ubingen\\[0.3ex]
+\texttt{hening.wang@uni-tuebingen.de}}
+
+\titlegraphic{%
+  \includegraphics[height=1.3in,width=0.95\linewidth,keepaspectratio]{uni_logo/UniversitaetTuebingen_WortBildMarke.png}%
+}
+
+\begin{document}
+\maketitle
+
+\begin{columns}
+\column{0.5}
+
+\block{Managing the common ground}{
+\RaggedRight
+German speakers can present a premise as shared with the listener (\ja), as generally known (\bek) or as their own belief (\sviw):
+
+\vspace{0.3em}
+\factbox{%
+  \textit{Context: a discussion partner wants you to give up flying.}\par\vspace{0.2em}
+  Der Klimawandel wird \{\textbf{ja} / \textbf{bekanntlich} / \textbf{soviel ich wei\ss}\} durch menschliche Aktivit\"aten verursacht.\par
+  {\small `Climate change is \{\textsc{ja} / as is known / as far as I know\} caused by human activity.'}
+}
+\vspace{0.3em}
+
+A listener who does not share $p$ rejects \ja\ with ``Woher soll ich das wissen?'' (`How should I know?') rather than ``Nein'' \citep{doring2016modal}.
+Such markers make claims about the common ground (CG), so a model of their use needs a view of what the CG is.
+\citet{geurts2024common} distinguishes a mentalist view, on which the CG consists of higher-order beliefs, from a normative view, on which it consists of mutual commitments \citep{krifka2015bias}, and leaves their combination open.
+RSA supplies the higher-order beliefs, and we add the commitments in order to ask:
+\begin{itemize}
+  \item Why do \ja\ and \bek\ reveal the same goal, while \bek\ persuades less?
+  \item Which view of the CG do these markers need: shared propositions, higher-order beliefs, commitments, or both?
+\end{itemize}
+}
+
+\block{Experiment 1: Comprehension}{
+\factbox{%
+  \headline{Design:} 80 participants, 8 social topics, 640 critical trials. A speaker supported a recommendation with a premise marked by \sviw, \ja\ or \bek. The context said that the listener's social environment largely agreed (low controversy) or disagreed (high controversy) with the premise.\par\vspace{0.15em}
+  \headline{Measures:} the speaker's inferred goal strength and the participant's likelihood of adopting the recommendation (0--100 sliders).
+}
+\vspace{0.3em}
+\begin{center}
+  \includegraphics[width=0.98\linewidth]{figures/fig_comprehension.pdf}
+\end{center}
+\vspace{-0.4em}
+\factbox{%
+  \headline{Result:} Relative to \sviw, \ja\ and \bek\ raised the inferred goal by 7--13 points, and by a similar amount ($\text{\bek} - \text{\ja} = -0.6$ [$-4.0$, $2.7$]). Yet \bek\ persuaded less: adoption was lower than after \ja\ ($-5.8$ [$-10.9$, $-0.9$]; Bayesian beta regression, 95\% CrI).
+}
+}
+
+\block{Experiment 2: Production}{
+\factbox{%
+  \headline{Design:} 80 participants chose among \sviw, \ja\ and \bek\ (640 choices) for a speaker whose goal was weak or strong, under low or high controversy.
+}
+\vspace{0.3em}
+\begin{center}
+  \includegraphics[width=0.98\linewidth]{figures/fig_production.pdf}
+\end{center}
+\vspace{-0.4em}
+\factbox{%
+  \headline{Result:} A strong goal shifted choices from \sviw\ towards \bek\ when the environment agreed with the premise, and much less when it disagreed (goal $\times$ controversy: $-0.33$ [$-0.67$, $0.02$], cumulative probit).
+}
+}
+
+\block{}{
+\vspace{-0.6em}
+\nocite{FrankGoodman2012:Predicting-Prag,qing2016rational,anderson2021tell,scontras2025projection,krifka2008basic}
+\begin{multicols}{2}
+  \printbibliography[heading=none]
+\end{multicols}
+}
+
+\column{0.5}
+
+\block{Proposal: commitment-based RSA}{
+\RaggedRight
+Utterances add \headline{commitments} to a public record, and listeners reason about the \headline{beliefs} behind them. A commitment enters the CG once the hearer accepts it.
+
+\vspace{0.3em}
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={rounded corners=4pt, draw=DarkBlue, line width=1pt, fill=MainRed!4, align=center, inner sep=6pt, text width=4.1in},
+  pub/.style={box, draw=MainRed, fill=MainRed!8},
+  flow/.style={-{Stealth[length=7pt,width=6pt]}, line width=1.2pt, color=DarkBlue}
+]
+\node[box] (s) {\textbf{Speaker $S_1$}\\ beliefs about $p$, consensus $c$\\ and the hearer $h$; sincere or strategic};
+\node[pub, right=1.1in of s] (rec) {\textbf{Commitment record}\\ $u$ commits $S$ to its contents,\\ and false ones cost liability};
+\node[box, below=0.7in of rec] (l) {\textbf{Listener $L_1$}\\ infers $p$, $c$ and $\tau$ from $u$\\ (higher-order belief)};
+\node[box, left=1.1in of l] (cg) {\textbf{Common ground}\\ accepted commitments\\ \footnotesize accept / ``Nein'' / ``Woher?''};
+\draw[flow] (s) -- node[above, font=\footnotesize\sffamily, align=center]{utters\\ $u$} (rec);
+\draw[flow] (rec) -- (l);
+\draw[flow] (l) -- node[above, font=\footnotesize\sffamily, align=center]{responds} (cg);
+\draw[flow, dashed] (cg) -- node[right, font=\footnotesize\sffamily, align=left]{$S$ learns from\\ the response} (s);
+\end{tikzpicture}}
+\end{center}
+\vspace{0.2em}
+
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
+\headline{Lexicon: what $u$ commits $S$ to}\par\vspace{0.2em}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+bare & $p$ \\
+\ja & $p$ $+$ the hearer already holds it \\
+\bek & $p$ $+$ it is widely accepted \\
+\sviw & $S$ believes $p$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\headline{Speaker utility}\par\vspace{0.2em}
+\small
+$U(u) = \text{inform}(u) + \beta_\tau \log L_0(p \mid u)$\par
+\hspace{2.2em}$-\,\lambda_\tau\,\text{liab}(u) - \text{cost}(u)$\par\vspace{0.3em}
+$\text{liab}(u) = \sum_{x} \bigl(1 - \text{cred}_S(x)\bigr)\,\text{detect}(x)$\par\vspace{0.2em}
+{\footnotesize The hearer detects a false claim about her own mind for sure, a false claim about the world with probability $d$.}
+\end{minipage}
+
+\vspace{0.4em}
+\headline{Four theories of the CG as switches of one model}\par\vspace{0.2em}
+\small
+\begin{tabular}{@{}p{0.17\linewidth}p{0.33\linewidth}p{0.23\linewidth}p{0.2\linewidth}@{}}
+\toprule
+& CG consists of & listener infers speaker type & accountability \\
+\midrule
+box & shared propositions & -- & -- \\
+mentalist & higher-order beliefs & \checkmark & -- \\
+commitment & mutual commitments & -- & \checkmark \\
+inclusive & beliefs $+$ commitments & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+}
+
+\block{Model results}{
+\RaggedRight
+\headline{Phenomenon coverage.} We checked ten use cases of the markers, such as informative \ja\ and rejection with ``Woher?'', across 400 random parameter settings. The inclusive model covered 8.7 of them on average (mentalist 7.7, box 4.9, commitment 4.1) and was the only model besides mentalist to reproduce all observed patterns at once (22\% vs 18\% of settings).
+
+\vspace{0.3em}
+\headline{Fit to both experiments.} We fitted each theory to the ratings and choices of Experiments 1--2 and scored it on held-out participants (blue: the listener infers the speaker's type):
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figures/fig_cv.pdf}
+\end{center}
+\vspace{-0.3em}
+Theories in which the listener infers the speaker's type fit the goal ratings far better (about $+20$ log-likelihood points). Ratings do not separate mentalist from inclusive: goal fits are equal, and mentalist leads by 5 points, mostly on production.
+}
+
+\block{Prediction: commitments show up in blame}{
+\RaggedRight
+After $p$ turns out to be false, the inclusive model blames every speaker who committed to $p$ and spares \sviw, whose commitment concerns only a belief, whereas belief alone predicts flat blame.
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figures/fig_blame.pdf}
+\end{center}
+\vspace{-0.3em}
+In simulated experiments with 80 participants, blame identified the generating theory in 100\% of cases and the choice among ``accept'', ``Nein'' and ``Woher?'' in 99\%, whereas ratings alone stayed at chance (51\%).
+}
+
+\block{Conclusion}{
+\begin{itemize}
+  \item \headline{Listeners reason about the speaker:} the persuasive cost of \bek\ and the goal it reveals need a listener who infers the speaker's type.
+  \item \headline{Commitments make new predictions:} accountability separates what a speaker commits to from what she believes, which ratings cannot show but blame and rejection can.
+  \item \headline{Beyond signalling games:} unlike \citet{asher2013strategic}, liability depends on who can check a claim, and hearers can reject it.
+\end{itemize}
+}
+
+\end{columns}
+\end{document}

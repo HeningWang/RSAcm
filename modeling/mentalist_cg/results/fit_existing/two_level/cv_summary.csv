@@ -1,0 +1,7 @@
+theory,adopt,goal,production,total
+mentalist/weak/2L,5.9,181.9,-685.2,-497.4
+inclusive/weak/2L,6.0,181.9,-685.5,-497.6
+mentalist/strong/2L,6.4,183.4,-687.8,-498.0
+inclusive/strong/2L,5.5,183.1,-686.9,-498.3
+cell_means,-9.7,169.2,-683.0,-523.6
+intercept,-13.8,157.7,-685.1,-541.2

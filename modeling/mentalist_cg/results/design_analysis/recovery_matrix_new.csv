@@ -1,0 +1,5 @@
+generator,box,commitment,inclusive,mentalist
+box,1.0,0.0,0.0,0.0
+commitment,0.0,1.0,0.0,0.0
+inclusive,0.0,0.0,1.0,0.0
+mentalist,0.0,0.0,0.0,1.0
