@@ -1,0 +1,22 @@
+uid,name,source,inclusive,mentalist,no_infer,no_standing,box
+R1,'Woher?' not 'Nein' for hearer-new ja,Döring 2016,1.00,1.00,1.00,0.00,0.00
+R2,explanatory ja for undisputable new p,Viesel 2015,0.75,0.75,0.75,0.90,0.90
+R3,only a disbeliever says 'Nein',general,1.00,1.00,1.00,1.00,1.00
+R4,ja easier to challenge than bek,prediction,1.00,1.00,1.00,0.00,0.00
+P1,false consensus: believers use ja more,Ross 1977,0.99,0.75,0.99,1.00,0.98
+P2,community CG: ja rises with group agreement,Clark & Marshall 1981,0.93,0.00,0.93,0.03,0.00
+P3,personal CG: friends use ja more,Clark & Marshall 1981,0.91,0.00,0.91,0.00,0.00
+P4,hedge rises under controversy,our Exp 2,0.99,0.65,0.99,0.97,1.00
+P5,strong goal avoids the hedge,our Exp 2,1.00,1.00,1.00,0.00,0.00
+C1,commitment conveys confidence,general,0.67,0.44,0.00,0.00,0.00
+C2,"ja, bek reveal a stronger goal than sviw",our Exp 1,1.00,1.00,0.00,0.00,0.00
+C3,consensus appeal persuades a neutral hearer,van der Linden 2015,1.00,1.00,1.00,1.00,1.00
+C4,consensus appeal weaker in a dissenting group,polarisation,0.78,0.65,0.67,0.00,0.00
+C5,bek persuades less than ja,our Exp 1,0.61,0.30,0.13,0.00,0.00
+A1,hedge lowers blame,Lauer 2013,1.00,0.00,1.00,0.00,0.00
+A2,every commitment owes a correction,prediction,1.00,0.00,1.00,1.00,0.00
+A3,'Woher?' keeps p in the CG,prediction,1.00,1.00,1.00,0.00,0.00
+E1a,pluralistic ignorance,Prentice & Miller 1993,0.96,1.00,0.96,1.00,1.00
+E1b,dissenters' public compliance grows,Kelman 1958,0.89,0.29,0.89,0.91,0.18
+E2,interested speaker persuades less,Sperber et al. 2010,1.00,1.00,0.00,1.00,0.00
+E3,ja signals presumed agreement,Brown & Levinson 1987,0.99,0.00,0.00,0.00,0.00

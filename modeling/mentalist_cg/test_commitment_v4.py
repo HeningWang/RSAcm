@@ -191,3 +191,17 @@ def test_public_record_drift_comes_from_silent_dissent() -> None:
     both = pr.simulate(P, 0.5)[-1].perceived_mean
     speakers_only = pr.simulate(P, 0.5, count_hearers=False)[-1].perceived_mean
     assert 0.5 < both < speakers_only
+
+
+def test_box_lexicon_cannot_draw_woher() -> None:
+    """N2 lesion: without standing objects, no marker can be met with 'Woher?'."""
+    box = replace(P, standing=False, disputability=0.8)
+    for utt in (v4.JA, v4.BEK):
+        assert v4.response_policy(box, STRANGER, utt, NEW)[v4.RESPONSES.index("challenge_standing")] == 0.0
+    assert v4.common_ground(v4.JA, "accept", box) == frozenset({"content"})
+
+
+def test_mentalist_lesion_drops_correction_and_blame() -> None:
+    off = replace(P, accountability=False)
+    assert v4.correction_owed(v4.BARE, off) == 0.0
+    assert v4.blame(off, STRANGER, v4.BARE, LOW) == 0.0

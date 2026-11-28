@@ -144,13 +144,15 @@ def hedge_lowers_blame(p: v4.Params) -> float:
 
 def correction_owed_by_all(p: v4.Params) -> float:
     """D2 prediction: every commitment to p, hedged or not, owes a correction."""
-    owed = [v4.correction_owed(u) for u in (v4.BARE, v4.SVIW, v4.JA, v4.BEK)]
+    owed = [v4.correction_owed(u, p) for u in (v4.BARE, v4.SVIW, v4.JA, v4.BEK)]
     return 1.0 if len(set(owed)) == 1 and owed[0] > 0 else -1.0
 
 
 def challenge_keeps_content(p: v4.Params) -> float:
     """'Woher?' removes only the standing: p itself stays in the CG."""
-    return 1.0 if v4.common_ground(v4.JA, "challenge_standing") == frozenset({"content"}) else -1.0
+    kept = v4.common_ground(v4.JA, "challenge_standing", p)
+    accepted = v4.common_ground(v4.JA, "accept", p)
+    return 1.0 if kept == frozenset({"content"}) and accepted > kept else -1.0
 
 
 # ---------------------------------------------------------------- extensions read off the model

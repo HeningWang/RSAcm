@@ -1,0 +1,26 @@
+uid,name,source,v4.4,v4.4_no_align,v4.4_mentalist
+R1,'Woher?' not 'Nein' for hearer-new ja,Döring 2016,1.00,1.00,1.00
+R2,explanatory ja for undisputable new p,Viesel 2015,0.77,0.77,0.77
+R3,only a disbeliever says 'Nein',general,1.00,1.00,1.00
+R4,ja easier to challenge than bek,prediction,1.00,1.00,1.00
+P1,false consensus: believers use ja more,Ross 1977,0.82,0.91,0.85
+P2,community CG: ja rises with group agreement,Clark & Marshall 1981,0.32,0.73,0.00
+P3,personal CG: friends use ja more,Clark & Marshall 1981,0.40,0.88,0.01
+P4,hedge rises under controversy,our Exp 2,0.93,1.00,0.55
+P5,strong goal avoids the hedge,our Exp 2,1.00,1.00,1.00
+C1,commitment conveys confidence,general,0.50,0.49,0.50
+C2,"ja, bek reveal a stronger goal than sviw",our Exp 1,0.95,1.00,1.00
+C3,consensus appeal persuades a neutral hearer,van der Linden 2015,1.00,1.00,1.00
+C4,consensus appeal weaker in a dissenting group,polarisation,0.59,0.59,0.55
+C5,bek persuades less than ja,our Exp 1,0.47,0.51,0.22
+A1,hedge lowers blame,Lauer 2013,1.00,1.00,0.00
+A2,every commitment owes a correction,prediction,1.00,1.00,0.00
+A3,'Woher?' keeps p in the CG,prediction,1.00,1.00,1.00
+E1a,pluralistic ignorance,Prentice & Miller 1993,1.00,1.00,1.00
+E1b,dissenters' public compliance grows,Kelman 1958,0.33,0.48,0.06
+E2,interested speaker persuades less,Sperber et al. 2010,1.00,1.00,1.00
+E3,ja signals presumed agreement,Brown & Levinson 1987,0.87,1.00,0.27
+R5,correction context lowers ja (undisputable p),Zimmermann 2011,0.85,0.84,0.01
+R6,'Woher?' graded by disputability,prediction,1.00,1.00,1.00
+P6,ja beats bare at equal cost (redundancy),Kaufmann & Kaufmann 2012,0.86,0.00,0.68
+P7,bare read as 'S thinks I do not know',prediction,1.00,1.00,0.68
