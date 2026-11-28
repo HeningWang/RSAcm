@@ -40,6 +40,8 @@ E = np.linspace(0.0, 1.0, 3)  # v4.3 evidence grid: how much own evidence about 
 EVIDENCE_CONCENTRATION = 4.0  # spread of the evidence prior around ctx.known
 UNINFORMED_GAIN = 4.0  # v4.4: an uninformed H's credence is (1 + gain) times as concentrated on the group mean
 PRESUMPTIONS = ("known", "evidence", "acceptance")
+HEARER_MODELS = ("belief", "record")
+JA_CONDITIONS = ("acceptance", "doubt", "cg", "expressive")
 K = np.linspace(0.1, 0.9, 5)  # v4.3 grid of S's presumption that H already knows p (H's prior: uniform)
 TINY = 1e-12
 
@@ -79,6 +81,8 @@ class Params:
     presumption_prior: str = "uniform"  # v4.5b: H's prior over S's world-knowledge level: "uniform" or "group" (centred on ctx.local_mean)
     alignment_form: str = "logprob"  # v4.5c: "logprob" = E[log P_H(k_S | u)]; "squared" = -E[(k_S - E_H[k_S | u])^2]
     presumption: str = "known"  # v4.5: what S wants H to read: "known" (ctx.known), "evidence" (E_S[e_H]), "acceptance" (E_S[a(e_H, x_H)])
+    ja_condition: str = "acceptance"  # v4.7 lexicon variants of ja's standing: see ja_standing_warrant
+    hearer_model: str = "belief"  # v4.6: "belief" = graded, self-sampled belief about the other; "record" = commitments-only lesion
 
 
 def objects(params: Params, utt: int) -> tuple[str, ...]:
@@ -100,8 +104,42 @@ def community_estimate(params: Params, ctx: Context) -> np.ndarray:
 
     The context counts as kappa members, the agent's own credence as one more member
     (false-consensus: one's own belief is evidence about one's group).
+    v4.6 record lesion: the agent reads the group off its public record only, so its own
+    credence carries no weight.
     """
+    if _record(params):
+        return np.full_like(X, ctx.local_mean)
     return (params.kappa * ctx.local_mean + X) / (params.kappa + 1.0)
+
+
+def _record(params: Params) -> bool:
+    if params.hearer_model not in HEARER_MODELS:
+        raise ValueError(f"unknown hearer_model {params.hearer_model!r}")
+    return params.hearer_model == "record"
+
+
+def _point_on_grid(values: np.ndarray, grid: np.ndarray) -> np.ndarray:
+    """Linear-interpolation weights of each value on an evenly spaced grid, shape (len(values), grid)."""
+    v = np.clip(np.asarray(values, dtype=float), grid[0], grid[-1])
+    pos = (v - grid[0]) / (grid[1] - grid[0])
+    lo = np.minimum(np.floor(pos).astype(int), grid.size - 2)
+    frac = pos - lo
+    out = np.zeros((v.size, grid.size))
+    rows = np.arange(v.size)
+    out[rows, lo] += 1.0 - frac
+    out[rows, lo + 1] += frac
+    return out
+
+
+def recorded_stance(ctx: Context) -> np.ndarray:
+    """v4.6 commitments-only lesion: where the public record puts H, by signal o; shape (o, x_H).
+
+    Normative view (Geurts 2019): S tracks what H is committed to, not H's credence. A stranger
+    has only the group's public position (ctx.local_mean); a familiar S has H's own record of
+    past commitments, read as the signal o. Either is a single stance, not a graded belief.
+    """
+    stance = np.full(X.size, ctx.local_mean) if ctx.familiarity <= 0 else X.copy()
+    return _point_on_grid(stance, X)
 
 
 def credence_given_own(params: Params, ctx: Context) -> np.ndarray:
@@ -176,13 +214,37 @@ def warrants(params: Params, ctx: Context, utt: int, e_idx: int | None = None) -
         w = hearer_evidence_prior(ctx)
         return sum(wi * c for wi, (c, _) in zip(w, pairs)), sum(wi * st for wi, (_, st) in zip(w, pairs))
     e = float(E[e_idx])
-    if utt == JA and params.standing:
+    if utt == JA and params.standing and params.ja_condition in ("doubt", "cg"):
+        standing = ja_standing_warrant(params, e)
+    elif utt == JA and params.standing:
         d = params.disputability
         if params.evidence_sharpens:  # v4.4: credence borrowed from the group counts only (1 - d)
             standing = d * (1.0 - acceptance_basis(params, e))
         else:
             standing = e * (1.0 - X) + (1.0 - e) * d
     return e * content, standing
+
+
+def ja_standing_warrant(params: Params, e: float) -> np.ndarray:
+    """v4.7: H's ground for challenging ja's standing under the analyses in the literature, by x_H.
+
+    doubt  Lindner 1991; Zimmermann 2011: 'H has no reason to doubt p'; H's doubt, d (1 - x_H).
+    cg     Kaufmann & Kaufmann 2012: 'p is already in the common ground'; an H without own
+           evidence about p can say it was not, 1 - e_H, whatever H believes.
+    acceptance (ours) and expressive keep the v4.4 form (warrants()).
+    """
+    if params.ja_condition == "doubt":
+        return params.disputability * (1.0 - X)
+    if params.ja_condition == "cg":
+        return np.full_like(X, 1.0 - e)
+    raise ValueError(f"no separate warrant for ja_condition {params.ja_condition!r}")
+
+
+def _check_ja_condition(params: Params) -> None:
+    if params.ja_condition not in JA_CONDITIONS:
+        raise ValueError(f"unknown ja_condition {params.ja_condition!r}")
+    if params.ja_condition == "cg" and not params.evidence_state:
+        raise ValueError("the cg condition needs evidence_state")
 
 
 def acceptance_basis(params: Params, e: float) -> np.ndarray:
@@ -212,6 +274,10 @@ def hearer_state_belief(params: Params, ctx: Context) -> np.ndarray:
 
     Off sharpening, e_H and x_H are independent and the x_H marginal equals the v4 belief.
     """
+    if _record(params):
+        joint = hearer_evidence_prior(ctx)[None, None, :, None] * recorded_stance(ctx)[None, :, None, :]
+        joint = np.broadcast_to(joint, (X.size, X.size, E.size, X.size)).copy()
+        return _frozen(joint / joint.sum(axis=(2, 3), keepdims=True))
     means = community_estimate(params, ctx)  # by x_S
     cond = np.stack([np.stack([_beta_on_grid(m, evidence_kappa(params, float(e))) for m in means]) for e in E])
     joint = (
@@ -251,6 +317,8 @@ def speaker_belief_about_hearer(params: Params, ctx: Context) -> np.ndarray:
     """B_S[x_S, o, x_H] = P(x_H | x_S, o): self-sampled community prior times the signal."""
     if params.evidence_state:
         return hearer_state_belief(params, ctx).sum(axis=2)  # a fresh array
+    if _record(params):
+        return np.broadcast_to(recorded_stance(ctx)[None], (X.size, X.size, X.size)).copy()
     joint = credence_given_own(params, ctx)[:, None, :] * signal_likelihood(ctx)[None, :, :]
     return joint / joint.sum(axis=2, keepdims=True)
 
@@ -263,20 +331,40 @@ def _claimed_credence(params: Params, utt: int) -> np.ndarray:
 
 def liability(params: Params, ctx: Context) -> np.ndarray:
     """Expected cost of answering warranted challenges, shape (U, x_S, o)."""
+    _check_ja_condition(params)
     out = np.zeros((len(MESSAGES), X.size, X.size))
     if not params.accountability:
         return out
+    expressive = params.ja_condition == "expressive" and params.standing
     for u in MESSAGES:
         if "content" not in OBJECTS[u]:
             continue
         overclaim = np.maximum(_claimed_credence(params, u) - X, 0.0)  # (x_S,)
+        answerable = not (expressive and u == JA)  # a use-condition is not an object of commitment
 
-        def owed(e_idx: int | None, u: int = u, overclaim: np.ndarray = overclaim) -> np.ndarray:
+        def owed(e_idx: int | None, u: int = u, overclaim: np.ndarray = overclaim, answerable: bool = answerable) -> np.ndarray:
             content_w, standing_w = warrants(params, ctx, u, e_idx)
-            return overclaim[:, None] * content_w[None, :] + standing_w[None, :]
+            return overclaim[:, None] * content_w[None, :] + (standing_w[None, :] if answerable else 0.0)
 
         out[u] = params.challenge_cost * _expect_over_hearer(params, ctx, owed)
+    if expressive:
+        out[JA] += params.challenge_cost * use_condition_violation(params, ctx)
     return out
+
+
+def use_condition_violation(params: Params, ctx: Context) -> np.ndarray:
+    """v4.7 expressive variant (Döring 2016; Gutzmann 2015): ja's condition is a use-condition.
+
+    S is sincere about it, so S pays for how far S expects it to fail, 1 - a(e_H, x_H), whether
+    or not H could check it; no disputability weight, since a use-condition is not challenged on
+    evidence about p. Shape (x_S, o).
+    """
+    def fail(e_idx: int | None) -> np.ndarray:
+        e = 1.0 if e_idx is None else float(E[e_idx])
+        basis = acceptance_basis(params, e) if params.evidence_sharpens else X
+        return np.broadcast_to(1.0 - basis, (X.size, X.size))
+
+    return _expect_over_hearer(params, ctx, fail)
 
 
 # ---------------------------------------------------------------- pooling: what u does to H's credence

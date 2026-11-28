@@ -1,0 +1,93 @@
+[
+  {
+    "id": "kk_hingehen",
+    "source": "Kaufmann & Kaufmann 2012",
+    "expected_cell": "known high, d low",
+    "proposition": "Wir haben gesagt, dass wir hingehen.",
+    "situation": "Zwei Partner unterhalten sich zu Hause über eine Party, zu der sie beide eingeladen sind."
+  },
+  {
+    "id": "berlin",
+    "source": "constructed",
+    "expected_cell": "known high, d low",
+    "proposition": "Berlin ist die Hauptstadt von Deutschland.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "viesel_cedrick",
+    "source": "Viesel 2015",
+    "expected_cell": "known low, d low",
+    "proposition": "Cedrick hat vor fünf Jahren Didi geheiratet.",
+    "situation": "Zwei alte Freunde treffen sich. Die Zuhörerin hat von Cedrick, einem früheren Schulfreund, seit zehn Jahren nichts gehört."
+  },
+  {
+    "id": "doering_yoga",
+    "source": "Döring 2016",
+    "expected_cell": "known low, d low",
+    "proposition": "Maria ist beim Yoga.",
+    "situation": "Eine Mitbewohnerin erklärt einer Besucherin, warum Maria, eine andere Mitbewohnerin, nicht zu Hause ist."
+  },
+  {
+    "id": "grosz_mate",
+    "source": "after Grosz 2021",
+    "expected_cell": "d high (taste)",
+    "proposition": "Gesüßter Mate-Tee schmeckt scheußlich.",
+    "situation": "Zwei Bekannte unterhalten sich über Getränke."
+  },
+  {
+    "id": "vaccines",
+    "source": "our Exp 1-2",
+    "expected_cell": "d medium, public acceptance high",
+    "proposition": "Impfungen sind sicher und wirksam.",
+    "situation": "Eine Rednerin auf einer öffentlichen Informationsveranstaltung spricht mit einer Person aus dem Publikum."
+  },
+  {
+    "id": "smoking",
+    "source": "constructed",
+    "expected_cell": "d low, acceptance high",
+    "proposition": "Rauchen schadet der Gesundheit.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "red_wine",
+    "source": "constructed",
+    "expected_cell": "d higher at similar acceptance",
+    "proposition": "Ein Glas Rotwein am Tag ist gut für das Herz.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "zimmermann_daughter",
+    "source": "Zimmermann 2011",
+    "expected_cell": "out of scope",
+    "proposition": "Ich habe eine Tochter.",
+    "situation": "Ein junger Vater spricht auf der Straße mit einer Passantin."
+  },
+  {
+    "id": "alt_coffee",
+    "source": "constructed (alternative)",
+    "expected_cell": "d higher at similar acceptance",
+    "proposition": "Kaffee ist gesund.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "alt_homeoffice",
+    "source": "constructed (alternative)",
+    "expected_cell": "d higher at similar acceptance",
+    "proposition": "Homeoffice macht produktiver.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "alt_organic",
+    "source": "constructed (alternative)",
+    "expected_cell": "d higher at similar acceptance",
+    "proposition": "Bio-Lebensmittel sind gesünder.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  },
+  {
+    "id": "rhein_elbe",
+    "source": "constructed (pair partner)",
+    "expected_cell": "d low at the acceptance of alt_organic",
+    "proposition": "Der Rhein ist länger als die Elbe.",
+    "situation": "Zwei erwachsene Kollegen unterhalten sich bei der Arbeit in Deutschland."
+  }
+]

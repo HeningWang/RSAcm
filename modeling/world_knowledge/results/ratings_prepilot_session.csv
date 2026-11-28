@@ -1,0 +1,14 @@
+id,proposition,known,disputability,listener_acceptance,public_acceptance,reason
+kk_hingehen,Wir haben gesagt dass wir hingehen.,0.95,0.05,0.90,0.50,Beide Partner waren dabei; eine private Tatsache ohne öffentliche Meinung.
+berlin,Berlin ist die Hauptstadt von Deutschland.,0.98,0.02,0.98,0.98,Allgemeinwissen ohne Raum für Uneinigkeit.
+viesel_cedrick,Cedrick hat vor fünf Jahren Didi geheiratet.,0.05,0.05,0.50,0.50,Die Zuhörerin hatte zehn Jahre keinen Kontakt; eine überprüfbare private Tatsache.
+doering_yoga,Maria ist beim Yoga.,0.15,0.05,0.50,0.50,Die Besucherin kennt Marias Tagesablauf kaum; eine schlichte Tatsache.
+grosz_mate,Gesüßter Mate-Tee schmeckt scheußlich.,0.40,0.90,0.50,0.45,Geschmackssache; manche haben ihn probiert.
+vaccines,Impfungen sind sicher und wirksam.,0.55,0.35,0.70,0.75,Breite wissenschaftliche Zustimmung bei öffentlicher Kontroverse.
+smoking,Rauchen schadet der Gesundheit.,0.95,0.05,0.95,0.93,Gesichertes und allgemein bekanntes Wissen.
+red_wine,Ein Glas Rotwein am Tag ist gut für das Herz.,0.40,0.65,0.50,0.50,Die Studienlage ist widersprüchlich und die Meinungen geteilt.
+zimmermann_daughter,Ich habe eine Tochter.,0.02,0.02,0.50,0.50,Eine Passantin kann es nicht wissen; über die eigene Familie gibt es nichts zu streiten.
+alt_coffee,Kaffee ist gesund.,0.40,0.70,0.55,0.55,Gemischte Befunde; viele halten mäßigen Kaffeekonsum für unbedenklich.
+alt_homeoffice,Homeoffice macht produktiver.,0.55,0.75,0.50,0.50,Viele haben eigene Erfahrung; Studien und Meinungen gehen auseinander.
+alt_organic,Bio-Lebensmittel sind gesünder.,0.40,0.65,0.60,0.60,Verbreitete Annahme bei uneinheitlicher Studienlage.
+rhein_elbe,Der Rhein ist länger als die Elbe.,0.35,0.05,0.60,0.60,Eine nachprüfbare Tatsache; viele kennen die Längen nicht genau.

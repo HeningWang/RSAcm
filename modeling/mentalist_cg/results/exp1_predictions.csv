@@ -1,0 +1,13 @@
+view,belief,turn,p_ja,ja_share
+inclusive,believes p,asserted not-p,0.004,0.015
+inclusive,believes p,asked / nothing,0.035,0.103
+inclusive,doubts p,asserted not-p,0.010,0.022
+inclusive,doubts p,asked / nothing,0.015,0.033
+mentalist,believes p,asserted not-p,0.100,0.306
+mentalist,believes p,asked / nothing,0.100,0.306
+mentalist,doubts p,asserted not-p,0.217,0.406
+mentalist,doubts p,asked / nothing,0.217,0.406
+normative,believes p,asserted not-p,0.013,0.025
+normative,believes p,asked / nothing,0.022,0.057
+normative,doubts p,asserted not-p,0.013,0.025
+normative,doubts p,asked / nothing,0.022,0.057
