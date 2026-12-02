@@ -1,0 +1,92 @@
+sweep,model,up,down,median_change,step_index
+heard (exposures),ours,0.8605,0.0,0.1046271743439059,0.5896687390265136
+heard (exposures),no_community,0.8295,0.0,0.07495967781862883,0.5375303500259361
+heard (exposures),no_evidence,0.0,0.0,0.0,
+heard (exposures),no_selfsampling,0.9875,0.0,0.7250009625487658,0.6727571348111672
+heard (exposures),no_membership,0.8605,0.0,0.1046271743439059,0.5896687390265136
+heard (exposures),fixed_mixture,0.95,0.0,0.43816182844691853,0.7416859241789246
+heard (exposures),history_only,0.9875,0.0,0.7250009625487658,0.6727571348111672
+heard (exposures),cg_known,0.9145,0.0,0.25139542434898166,0.4502026396243847
+heard (exposures),cg_history,0.995,0.0,0.7726306061152991,0.49561801043943143
+heard (exposures),cg_salience,0.9145,0.0,0.25139542434898166,0.4502026396243847
+heard (exposures),ours_discourse,0.8605,0.0,0.1046271743439059,0.5896687390265136
+heard (exposures),noss_discourse,0.9875,0.0,0.7250009625487658,0.6727571348111672
+heard (exposures),no_condition,0.0,0.0,0.0,
+salience of p (p heard 4x),ours,0.0,0.0,0.0,
+salience of p (p heard 4x),no_community,0.0,0.0,0.0,
+salience of p (p heard 4x),no_evidence,0.0,0.0,0.0,
+salience of p (p heard 4x),no_selfsampling,0.0,0.0,0.0,
+salience of p (p heard 4x),no_membership,0.0,0.0,0.0,
+salience of p (p heard 4x),fixed_mixture,0.0,0.0,0.0,
+salience of p (p heard 4x),history_only,0.0,0.0,0.0,
+salience of p (p heard 4x),cg_known,0.0,0.0,0.0,
+salience of p (p heard 4x),cg_history,0.0,0.0,0.0,
+salience of p (p heard 4x),cg_salience,0.0,0.998,-0.90762100377846,0.7510063501497714
+salience of p (p heard 4x),ours_discourse,0.0,0.0,0.0,
+salience of p (p heard 4x),noss_discourse,0.0,0.0,0.0,
+salience of p (p heard 4x),no_condition,0.0,0.0,0.0,
+group agreement n_g (pi .5),ours,0.0,0.947,-0.2577350319992474,0.4846411365268728
+group agreement n_g (pi .5),no_community,0.0,0.908,-0.1527526622351456,0.49164551704103776
+group agreement n_g (pi .5),no_evidence,0.0,0.947,-0.2577350319992474,0.4846411365268728
+group agreement n_g (pi .5),no_selfsampling,0.82,0.0,0.10963996326328168,0.3990968488854575
+group agreement n_g (pi .5),no_membership,0.0,0.947,-0.2577350319992474,0.4846411365268728
+group agreement n_g (pi .5),fixed_mixture,0.9075,0.0,0.14797851836837134,0.3921678367867925
+group agreement n_g (pi .5),history_only,0.0,0.0,0.0,
+group agreement n_g (pi .5),cg_known,0.0,0.9745,-0.5573728239208797,0.526396174461006
+group agreement n_g (pi .5),cg_history,0.0,0.0,0.0,
+group agreement n_g (pi .5),cg_salience,0.0,0.9745,-0.5573728239208797,0.526396174461006
+group agreement n_g (pi .5),ours_discourse,0.0,0.947,-0.2577350319992474,0.4846411365268728
+group agreement n_g (pi .5),noss_discourse,0.82,0.0,0.10963996326328168,0.3990968488854575
+group agreement n_g (pi .5),no_condition,0.0,0.0,0.0,
+community acceptance pi,ours,0.9805,0.0,0.6441176474875907,0.41199108648860033
+community acceptance pi,no_community,0.0,0.0,0.0,
+community acceptance pi,no_evidence,0.9805,0.0,0.6441176474875907,0.41199108648860033
+community acceptance pi,no_selfsampling,0.9985,0.0,0.873473697852334,0.4867077211483369
+community acceptance pi,no_membership,0.9805,0.0,0.6441176474875907,0.41199108648860033
+community acceptance pi,fixed_mixture,0.9845,0.0,0.7583278714397466,0.4630086265082971
+community acceptance pi,history_only,0.0,0.0,0.0,
+community acceptance pi,cg_known,0.9995,0.0,0.8476785971372378,0.5423667790777323
+community acceptance pi,cg_history,0.0,0.0,0.0,
+community acceptance pi,cg_salience,0.9995,0.0,0.8476785971372378,0.5423667790777323
+community acceptance pi,ours_discourse,0.9805,0.0,0.6441176474875907,0.41199108648860033
+community acceptance pi,noss_discourse,0.9985,0.0,0.873473697852334,0.4867077211483369
+community acceptance pi,no_condition,0.0,0.0,0.0,
+"own certainty b_S, in-group stranger",ours,0.9645,0.0,0.35784595806154085,0.38624549114664225
+"own certainty b_S, in-group stranger",no_community,0.96,0.0,0.3501108329907997,0.3790973010229246
+"own certainty b_S, in-group stranger",no_evidence,0.9645,0.0,0.35784595806154085,0.38624549114664225
+"own certainty b_S, in-group stranger",no_selfsampling,0.0,0.0,0.0,
+"own certainty b_S, in-group stranger",no_membership,0.9645,0.0,0.35784595806154085,0.38624549114664225
+"own certainty b_S, in-group stranger",fixed_mixture,0.8185,0.0,0.06768241636282818,0.31377648733307595
+"own certainty b_S, in-group stranger",history_only,0.0,0.0,0.0,
+"own certainty b_S, in-group stranger",cg_known,0.9485,0.0,0.4274527201232743,0.6125488761216729
+"own certainty b_S, in-group stranger",cg_history,0.0,0.0,0.0,
+"own certainty b_S, in-group stranger",cg_salience,0.9485,0.0,0.4274527201232743,0.6125488761216729
+"own certainty b_S, in-group stranger",ours_discourse,0.9645,0.0,0.35784595806154085,0.38624549114664225
+"own certainty b_S, in-group stranger",noss_discourse,0.0,0.0,0.0,
+"own certainty b_S, in-group stranger",no_condition,0.0,0.0,0.0,
+"own certainty b_S, out-group stranger",ours,0.494,0.0,0.009739002062583721,0.27626427434500855
+"own certainty b_S, out-group stranger",no_community,0.668,0.0,0.019929220522981635,0.2788427990250967
+"own certainty b_S, out-group stranger",no_evidence,0.494,0.0,0.009739002062583721,0.27626427434500855
+"own certainty b_S, out-group stranger",no_selfsampling,0.0,0.0,0.0,
+"own certainty b_S, out-group stranger",no_membership,0.9645,0.0,0.35784595806154085,0.38624549114664225
+"own certainty b_S, out-group stranger",fixed_mixture,0.8185,0.0,0.06768241636282818,0.31377648733307595
+"own certainty b_S, out-group stranger",history_only,0.0,0.0,0.0,
+"own certainty b_S, out-group stranger",cg_known,0.5045,0.0,0.010599872803981282,0.39535283228169144
+"own certainty b_S, out-group stranger",cg_history,0.0,0.0,0.0,
+"own certainty b_S, out-group stranger",cg_salience,0.5045,0.0,0.010599872803981282,0.39535283228169144
+"own certainty b_S, out-group stranger",ours_discourse,0.494,0.0,0.009739002062583721,0.27626427434500855
+"own certainty b_S, out-group stranger",noss_discourse,0.0,0.0,0.0,
+"own certainty b_S, out-group stranger",no_condition,0.0,0.0,0.0,
+"own certainty b_S, known listener",ours,0.7585,0.0,0.03695426104007127,0.32700661609521114
+"own certainty b_S, known listener",no_community,0.742,0.0,0.03250217455876467,0.32277216266449127
+"own certainty b_S, known listener",no_evidence,0.8745,0.0,0.11152578209786557,0.3399058460545689
+"own certainty b_S, known listener",no_selfsampling,0.0,0.0,0.0,
+"own certainty b_S, known listener",no_membership,0.822,0.0,0.05680867056091582,0.3132620676765012
+"own certainty b_S, known listener",fixed_mixture,0.877,0.0,0.11213439936794178,0.3449190923147164
+"own certainty b_S, known listener",history_only,0.0,0.0,0.0,
+"own certainty b_S, known listener",cg_known,0.78,0.0,0.10401218863177591,0.38560637267155534
+"own certainty b_S, known listener",cg_history,0.0,0.0,0.0,
+"own certainty b_S, known listener",cg_salience,0.78,0.0,0.10401218863177591,0.38560637267155534
+"own certainty b_S, known listener",ours_discourse,0.7585,0.0,0.03695426104007127,0.32700661609521114
+"own certainty b_S, known listener",noss_discourse,0.0,0.0,0.0,
+"own certainty b_S, known listener",no_condition,0.0,0.0,0.0,

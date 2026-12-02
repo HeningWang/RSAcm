@@ -1,0 +1,131 @@
+model,signature,pos,neg,median
+ours,S1 more ja when community accepts p,0.747,0.2095,0.07617090309429748
+ours,S2 own certainty raises ja to in-group stranger,0.99,0.0,0.1488988117592297
+ours,S3 certainty effect larger for in-group than out-group stranger,0.9895,0.0,0.13582406376280493
+ours,S4 certainty effect smaller for known listener,0.9835,0.0,0.11577208826538112
+ours,S5 ally effect larger when groups divided,0.9925,0.0,0.21245829874711852
+ours,S6 less ja after a question than after no move,0.957,0.0,0.0387827683725227
+ours,S7 less ja after not-p than after a question,0.9605,0.0,0.10323824318501611
+ours,S8 certainty moves ja more than bek,0.99,0.0,0.20661132895503956
+ours,S9 more ja when L has heard p,0.9995,0.0,0.26294498126782795
+ours,S10 heard effect larger on controversial p,0.983,0.0,0.22361870398968708
+no_community,S1 more ja when community accepts p,0.0,0.8275,-0.08513424684906681
+no_community,S2 own certainty raises ja to in-group stranger,0.9815,0.0,0.14403413380702418
+no_community,S3 certainty effect larger for in-group than out-group stranger,0.9815,0.0,0.1342058017339304
+no_community,S4 certainty effect smaller for known listener,0.9535,0.0,0.11129645986161735
+no_community,S5 ally effect larger when groups divided,0.9865,0.0,0.23634985871832487
+no_community,S6 less ja after a question than after no move,0.8665,0.0,0.022259476083425676
+no_community,S7 less ja after not-p than after a question,0.938,0.0,0.09328676423574053
+no_community,S8 certainty moves ja more than bek,0.9815,0.0,0.19713165224107676
+no_community,S9 more ja when L has heard p,0.9995,0.0,0.2788497321384666
+no_community,S10 heard effect larger on controversial p,0.87,0.1035,0.098550452876899
+no_evidence,S1 more ja when community accepts p,0.747,0.2095,0.07617090309429748
+no_evidence,S2 own certainty raises ja to in-group stranger,0.99,0.0,0.1488988117592297
+no_evidence,S3 certainty effect larger for in-group than out-group stranger,0.9895,0.0,0.13582406376280493
+no_evidence,S4 certainty effect smaller for known listener,0.9805,0.0,0.07565361241155837
+no_evidence,S5 ally effect larger when groups divided,0.9925,0.0,0.21245829874711852
+no_evidence,S6 less ja after a question than after no move,0.0,0.0,0.0
+no_evidence,S7 less ja after not-p than after a question,0.0,0.0,0.0
+no_evidence,S8 certainty moves ja more than bek,0.99,0.0,0.20661132895503956
+no_evidence,S9 more ja when L has heard p,0.0,0.0,0.0
+no_evidence,S10 heard effect larger on controversial p,0.0,0.0,0.0
+no_selfsampling,S1 more ja when community accepts p,0.9925,0.0,0.1701928156239576
+no_selfsampling,S2 own certainty raises ja to in-group stranger,0.0,0.0,0.0
+no_selfsampling,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+no_selfsampling,S4 certainty effect smaller for known listener,0.0,0.0,0.0
+no_selfsampling,S5 ally effect larger when groups divided,0.0,0.0,0.0
+no_selfsampling,S6 less ja after a question than after no move,0.819,0.001,0.03224334015902994
+no_selfsampling,S7 less ja after not-p than after a question,0.955,0.0,0.09279484000252812
+no_selfsampling,S8 certainty moves ja more than bek,0.0,0.0,0.0
+no_selfsampling,S9 more ja when L has heard p,1.0,0.0,0.3478835154862451
+no_selfsampling,S10 heard effect larger on controversial p,0.9875,0.0,0.3360686079876972
+no_membership,S1 more ja when community accepts p,0.747,0.2095,0.07617090309429748
+no_membership,S2 own certainty raises ja to in-group stranger,0.99,0.0,0.1488988117592297
+no_membership,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+no_membership,S4 certainty effect smaller for known listener,0.975,0.0,0.09536454520882369
+no_membership,S5 ally effect larger when groups divided,0.0,0.0,0.0
+no_membership,S6 less ja after a question than after no move,0.9745,0.0,0.047332855420402616
+no_membership,S7 less ja after not-p than after a question,0.965,0.0,0.11184930829383183
+no_membership,S8 certainty moves ja more than bek,0.99,0.0,0.20661132895503956
+no_membership,S9 more ja when L has heard p,0.9995,0.0,0.26294498126782795
+no_membership,S10 heard effect larger on controversial p,0.939,0.026,0.12920742602962643
+fixed_mixture,S1 more ja when community accepts p,0.7965,0.1665,0.09982424800072874
+fixed_mixture,S2 own certainty raises ja to in-group stranger,0.986,0.0,0.10227156865653975
+fixed_mixture,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+fixed_mixture,S4 certainty effect smaller for known listener,0.1515,0.6635,-0.027166550999873293
+fixed_mixture,S5 ally effect larger when groups divided,0.0,0.0,0.0
+fixed_mixture,S6 less ja after a question than after no move,0.575,0.007,0.012644892069653052
+fixed_mixture,S7 less ja after not-p than after a question,0.9725,0.0,0.0875958561990246
+fixed_mixture,S8 certainty moves ja more than bek,0.989,0.0,0.14804213988067857
+fixed_mixture,S9 more ja when L has heard p,0.999,0.0,0.21292628064602437
+fixed_mixture,S10 heard effect larger on controversial p,0.9935,0.0,0.22782478213966284
+history_only,S1 more ja when community accepts p,0.0,0.38,-0.0032917706072483894
+history_only,S2 own certainty raises ja to in-group stranger,0.0,0.0,0.0
+history_only,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+history_only,S4 certainty effect smaller for known listener,0.0,0.0,0.0
+history_only,S5 ally effect larger when groups divided,0.0,0.0,0.0
+history_only,S6 less ja after a question than after no move,0.3045,0.3775,0.001102234917919203
+history_only,S7 less ja after not-p than after a question,0.919,0.0,0.07032710137637455
+history_only,S8 certainty moves ja more than bek,0.0,0.0,0.0
+history_only,S9 more ja when L has heard p,1.0,0.0,0.534580194798687
+history_only,S10 heard effect larger on controversial p,0.8625,0.0695,0.07236145246077103
+cg_known,S1 more ja when community accepts p,0.8125,0.0815,0.06997075998076968
+cg_known,S2 own certainty raises ja to in-group stranger,0.936,0.0,0.1273359879471021
+cg_known,S3 certainty effect larger for in-group than out-group stranger,0.93,0.0,0.11402216428309978
+cg_known,S4 certainty effect smaller for known listener,0.9305,0.0,0.08512320240026425
+cg_known,S5 ally effect larger when groups divided,0.943,0.0,0.13526692832014875
+cg_known,S6 less ja after a question than after no move,0.8505,0.0,0.06133380262766004
+cg_known,S7 less ja after not-p than after a question,0.503,0.0,0.010252153385749963
+cg_known,S8 certainty moves ja more than bek,0.9435,0.0,0.168904133948175
+cg_known,S9 more ja when L has heard p,0.999,0.0,0.3285810512535825
+cg_known,S10 heard effect larger on controversial p,0.852,0.109,0.1833905583336921
+cg_history,S1 more ja when community accepts p,0.0,0.2705,-0.0005833967999176962
+cg_history,S2 own certainty raises ja to in-group stranger,0.0,0.0,0.0
+cg_history,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+cg_history,S4 certainty effect smaller for known listener,0.0,0.0,0.0
+cg_history,S5 ally effect larger when groups divided,0.0,0.0,0.0
+cg_history,S6 less ja after a question than after no move,0.5045,0.0,0.010609968223573244
+cg_history,S7 less ja after not-p than after a question,0.3255,0.0,0.0011386983051362024
+cg_history,S8 certainty moves ja more than bek,0.0,0.0,0.0
+cg_history,S9 more ja when L has heard p,0.998,0.0,0.5126355657263959
+cg_history,S10 heard effect larger on controversial p,0.898,0.0415,0.11222603438983872
+cg_salience,S1 more ja when community accepts p,0.8125,0.0815,0.06997075998076968
+cg_salience,S2 own certainty raises ja to in-group stranger,0.936,0.0,0.1273359879471021
+cg_salience,S3 certainty effect larger for in-group than out-group stranger,0.93,0.0,0.11402216428309978
+cg_salience,S4 certainty effect smaller for known listener,0.9305,0.0,0.08512320240026425
+cg_salience,S5 ally effect larger when groups divided,0.943,0.0,0.13526692832014875
+cg_salience,S6 less ja after a question than after no move,0.8505,0.0,0.06133380262766004
+cg_salience,S7 less ja after not-p than after a question,0.503,0.0,0.010252153385749963
+cg_salience,S8 certainty moves ja more than bek,0.9435,0.0,0.168904133948175
+cg_salience,S9 more ja when L has heard p,0.999,0.0,0.3285810512535825
+cg_salience,S10 heard effect larger on controversial p,0.852,0.109,0.1833905583336921
+ours_discourse,S1 more ja when community accepts p,0.747,0.2095,0.07617090309429748
+ours_discourse,S2 own certainty raises ja to in-group stranger,0.99,0.0,0.1488988117592297
+ours_discourse,S3 certainty effect larger for in-group than out-group stranger,0.9895,0.0,0.13582406376280493
+ours_discourse,S4 certainty effect smaller for known listener,0.9835,0.0,0.11577208826538112
+ours_discourse,S5 ally effect larger when groups divided,0.9925,0.0,0.21245829874711852
+ours_discourse,S6 less ja after a question than after no move,0.986,0.0,0.2518896565067822
+ours_discourse,S7 less ja after not-p than after a question,0.0365,0.0,3.935194024505516e-08
+ours_discourse,S8 certainty moves ja more than bek,0.99,0.0,0.20661132895503956
+ours_discourse,S9 more ja when L has heard p,0.9995,0.0,0.26294498126782795
+ours_discourse,S10 heard effect larger on controversial p,0.983,0.0,0.22361870398968708
+noss_discourse,S1 more ja when community accepts p,0.9925,0.0,0.1701928156239576
+noss_discourse,S2 own certainty raises ja to in-group stranger,0.0,0.0,0.0
+noss_discourse,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+noss_discourse,S4 certainty effect smaller for known listener,0.0,0.0,0.0
+noss_discourse,S5 ally effect larger when groups divided,0.0,0.0,0.0
+noss_discourse,S6 less ja after a question than after no move,0.985,0.0,0.2223759526776341
+noss_discourse,S7 less ja after not-p than after a question,0.035,0.0,3.2755619218154646e-08
+noss_discourse,S8 certainty moves ja more than bek,0.0,0.0,0.0
+noss_discourse,S9 more ja when L has heard p,1.0,0.0,0.3478835154862451
+noss_discourse,S10 heard effect larger on controversial p,0.9875,0.0,0.3360686079876972
+no_condition,S1 more ja when community accepts p,0.0,0.951,-0.10142957869414138
+no_condition,S2 own certainty raises ja to in-group stranger,0.0,0.0,0.0
+no_condition,S3 certainty effect larger for in-group than out-group stranger,0.0,0.0,0.0
+no_condition,S4 certainty effect smaller for known listener,0.0,0.0,0.0
+no_condition,S5 ally effect larger when groups divided,0.0,0.0,0.0
+no_condition,S6 less ja after a question than after no move,0.0,0.0,0.0
+no_condition,S7 less ja after not-p than after a question,0.0,0.0,0.0
+no_condition,S8 certainty moves ja more than bek,0.0,0.0,0.0
+no_condition,S9 more ja when L has heard p,0.0,0.0,0.0
+no_condition,S10 heard effect larger on controversial p,0.0,0.0,0.0

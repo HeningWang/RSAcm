@@ -1,0 +1,32 @@
+uid,name,neither
+R1,'Woher?' not 'Nein' for hearer-new ja,1.00
+R2,explanatory ja for undisputable new p,0.77
+R3,only a disbeliever says 'Nein',1.00
+R4,ja easier to challenge than bek,1.00
+P1,false consensus: believers use ja more,1.00
+P2,community CG: ja rises with group agreement,0.00
+P3,personal CG: friends use ja more,0.00
+P4,hedge rises under controversy,0.53
+P5,strong goal avoids the hedge,1.00
+C1,commitment conveys confidence,0.91
+C2,"ja, bek reveal a stronger goal than sviw",1.00
+C3,consensus appeal persuades a neutral hearer,1.00
+C4,consensus appeal weaker in a dissenting group,0.23
+C5,bek persuades less than ja,0.13
+A1,hedge lowers blame,0.00
+A2,every commitment owes a correction,0.00
+A3,'Woher?' keeps p in the CG,1.00
+E1a,pluralistic ignorance,0.99
+E1b,dissenters' public compliance grows,0.40
+E2,interested speaker persuades less,1.00
+E3,ja signals presumed agreement,0.00
+R5,correction context lowers ja (undisputable p),0.00
+R6,'Woher?' graded by disputability,1.00
+P6,ja beats bare at equal cost (redundancy),0.00
+P7,bare read as 'S thinks I do not know',0.00
+P8,self-anchored ja: ja/(ja+bare) rises with S's credence,0.28
+P9a,taste: ja after a question beats ja after a denial,0.00
+P9b,taste: ja after a question beats the R5 infelicitous case,0.75
+P10a,ja turns an informed doubter's Nein into Woher?,1.00
+P10b,an informed doubter ends closer to p after ja,1.00
+P10c,a persuading speaker uses ja more on a doubting friend,1.00
