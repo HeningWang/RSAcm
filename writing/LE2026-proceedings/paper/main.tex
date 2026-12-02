@@ -1,0 +1,87 @@
+% LE2026 proceedings paper (IDSopen). Build both the Word submission and the
+% reference PDF with ../build.sh. Starter text is taken from the LE2026
+% abstract; sections marked TODO are still to be written.
+\documentclass[11pt,a4paper]{article}
+\usepackage{idsopen}
+\usepackage{amsmath}
+
+\title{From Controversy to Consensus: Modelling Community-Sensitive Common Ground Management in German Discourse Markers}
+\author{Hening Wang/Yuhan Guo/Michael Franke}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+TODO: abstract.
+\end{abstract}
+
+\begin{keywords}
+discourse particles, common ground, probabilistic pragmatics, German
+\end{keywords}
+
+\section{Introduction}\label{sec:intro}
+
+This study investigates three German discourse markers, which we label \emph{consensus markers}: \textit{soviel ich weiß} (`as far as I know'), \textit{ja} (roughly `as you know'), and \textit{bekanntlich} (`as is well known').
+We hypothesise that their use reflects how readily a proposition $p$ can be presented as settled support for a recommendation $q$, as in (\ref{ex:vacc}).
+
+\begin{exe}
+\ex\label{ex:vacc}
+\gll Impfungen sind ja sicher und wirksam; deshalb solltest du dich impfen lassen.\\
+     vaccination.\textsc{pl} be.\textsc{3pl} \textsc{ptcl} safe and effective therefore should.\textsc{2sg} you \textsc{refl} vaccinate let.\textsc{inf}\\
+\glt `Vaccinations are, as you know, safe and effective; therefore you should get vaccinated.'
+\end{exe}
+
+Previous work treats \textit{ja} as contributing use-conditional meaning \citep{gutzmann2015use,grosz2021discourse}.
+Its common-ground effect has been characterised as marking $p$ as \textsc{known} \citep{thurmair1989modalpartikeln} or as settled in the common ground \citep{repp2013common}.
+
+\section{Model}\label{sec:model}
+
+Perceived controversy combines propositional and community-relative components, $pc = pc_{\text{prop}} \cdot pc_{\text{prag}}$, and enters the utility in (\ref{eq:utility}), where $g$ is the speaker's goal strength.
+\begin{equation}\label{eq:utility}
+U(pc, g) = -w_{pc} \cdot pc + w_g \cdot g - w_{int} \cdot pc \cdot g
+\end{equation}
+Section~\ref{sec:evidence} tests the predictions of equation~\eqref{eq:utility}.
+
+\section{Empirical evidence}\label{sec:evidence}
+
+We evaluate the account in a three-step pipeline (Figure~\ref{fig:overview}).
+The production results appear in Figure~\ref{fig:production}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../abstract/overview.png}
+  \caption{Experimental pipeline.}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../../analysis/production_exp/plots/fig17c_facet_by_marker.pdf}
+  \caption{Production experiment ($N=80$): lower controversy and higher speaker goal strength favour stricter-threshold markers.}
+  \label{fig:production}
+\end{figure}
+
+\begin{table}[htbp]
+  \caption{Production effects (posterior means).}
+  \label{tab:production}
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Predictor & Estimate & $P(\text{direction})$ \\
+    \midrule
+    $g$ & 0.28 & 1.00 \\
+    $pc_{\text{prag}}$ & $-0.17$ & 0.98 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:production} summarises the production effects.
+
+\section*{Contact information}
+TODO: name, institution, postal address, e-mail for each author (guidelines section 8).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,62 @@
+% idsopen.sty — LaTeX approximation of the IDSopen layout, for the reference PDF.
+% The Word file (the actual submission) is produced by build.sh via pandoc;
+% keep the manuscript to constructs listed in ../README.md so both agree.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{idsopen}[2026/12/02 IDSopen manuscript layout]
+
+% Type area 14.2 x 24.7 cm on A4 (guidelines section 2)
+\RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.4cm,right=3.4cm,
+  footskip=1.2cm]{geometry}
+
+% Libertinus Serif, 11/14 pt (section 3)
+\RequirePackage[T1]{fontenc}
+\RequirePackage{libertinus}
+\RequirePackage[libertinus]{newtxmath}
+\renewcommand{\normalsize}{\fontsize{11pt}{14pt}\selectfont}
+\renewcommand{\small}{\fontsize{10pt}{12.5pt}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{9pt}{11pt}\selectfont}
+\normalsize
+
+% Justified, no indents (4.2); automatic hyphenation only (4.3)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+
+% Headings 14/18, 14/18, 12/16, 11/14 pt, left aligned (3.2, 4.1)
+\RequirePackage{titlesec}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\fontsize{12pt}{16pt}\selectfont\bfseries}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[hang]{\fontsize{12pt}{16pt}\selectfont\bfseries}{\theparagraph}{0.6em}{}
+\setcounter{secnumdepth}{4}
+
+% Quotation block: 10 pt, 14 mm left indent, 2 mm before/after (4.4)
+\renewenvironment{quote}{\par\vspace{2mm}\small\leftskip=14mm\noindent\ignorespaces}{\par\vspace{2mm}}
+
+% Footnotes numbered through the whole text (5.1) — LaTeX default for article
+
+% Figures and tables: separate consecutive numbering, "Figure 1:" (7)
+\RequirePackage{graphicx}
+\RequirePackage{subcaption}
+\RequirePackage[font=footnotesize,labelsep=colon]{caption}
+\RequirePackage{booktabs}
+
+% Examples with Leipzig glosses: gb4e (\begin{exe} \ex \gll ... \\ ... \\ \glt ...)
+\RequirePackage{gb4e}
+\noautomath
+
+% Author-year citations, "(Müller 2001: 12)" (6.1). The Word file formats
+% citations and the bibliography exactly via tools/idsopen.csl; the PDF only
+% approximates the bibliography layout.
+\RequirePackage[authoryear,round]{natbib}
+\setcitestyle{aysep={},yysep={;},notesep={: }}
+\setlength{\bibhang}{5mm}
+\renewcommand{\bibfont}{\small}
+
+% Keywords block (pandoc maps it to the "Keywords" paragraph style)
+\newenvironment{keywords}{\par\small\textbf{Keywords:}~}{\par}
+
+% Page numbers on every page (4.7)
+\pagestyle{plain}
+
+\RequirePackage[hidelinks]{hyperref}
+\endinput
