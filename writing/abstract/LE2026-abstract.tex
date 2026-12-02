@@ -41,18 +41,17 @@ University of Tübingen\\[-1pt]
 \end{center}
 
 \noindent This study investigates three German discourse markers, which we label \emph{consensus markers}---\textit{soviel ich wei\ss} (`as far as I know'), \textit{ja} (roughly `as you know'), and \textit{bekanntlich} (`as is well known').
-Intuitively, these markers differ in how they allow a speaker to present $p$ as settled in a given common ground.
-We ask whether this intuition can be formalised in a probabilistic pragmatic model that infers marker-specific felicity thresholds from production choices and uses them to predict marker choice and listener interpretation as controversy, community, and goal vary.
+We hypothesise that their use reflects how readily a proposition $p$ can be presented as settled support for a recommendation $q$, given the proposition, the relevant epistemic community, and the speaker's communicative goal.
+We formalise this interaction in a probabilistic pragmatic model that estimates marker-specific felicity conditions from production choices and predicts listeners' inferences about speaker goals and downstream adoption.
 \ex. Impfungen sind (soviel ich wei\ss / ja / bekanntlich) sicher und wirksam; deshalb solltest du dich impfen lassen.\\
 `Vaccinations are, as far as I know / as you know / as is well known, safe and effective; therefore you should get vaccinated.'
 \z.
 With \textit{soviel ich wei\ss}, the speaker restricts $p$ to their own epistemic state; \textit{ja} presents $p$ as shared with the addressee; and \textit{bekanntlich} presents $p$ as more broadly publicly accessible knowledge.
-The felicity of each marker therefore depends on several dimensions at once.
-First, the status of $p$ is community-relative: the safety and efficacy of vaccination may be treated as settled in a medical-expert community, but remain contested in a divided public setting.
-Second, the speaker's goal matters.
-A political group promoting vaccination, for instance, may have an interest in presenting $p$ as already settled, because doing so strengthens the move from $p$ to the recommendation $q$.
-Third, propositions differ in their baseline degree of controversy, independently of the immediate discourse context.
-Thus, by selecting a particular consensus marker, the speaker can present $p$ as more or less settled and thereby guide the addressee toward accepting $q$ as a recommendation grounded in shared assumptions.
+Three factors determine the felicity of each marker.
+\textbf{Propositional controversy} captures how controversial $p$ is independently of the immediate discourse context.
+\textbf{Community-relative controversy} captures whether $p$ is treated as settled in the relevant community: vaccination safety and efficacy may be settled among medical experts while remaining contested in a divided public setting.
+\textbf{Speaker goal strength} captures the speaker's incentive to present $p$ as settled support for $q$; a political group promoting vaccination, for instance, may use this presentation to strengthen its recommendation.
+By selecting a consensus marker, the speaker can therefore manage the status of $p$ in the common ground and guide the addressee toward accepting $q$.
 
 We use the label \emph{consensus markers} functionally: the three expressions differ in syntactic category and lexical meaning, but all bear on how $p$ is managed in the common ground.
 Previous work on German discourse particles treats \textit{ja} as contributing non-truth-conditional, use-conditional meaning \citep{gutzmann2015use,grosz2021discourse}.
@@ -60,26 +59,22 @@ Its common-ground effect has been characterised as marking $p$ as \textsc{known}
 Recent experimental work further links \textit{ja} to causal discourse contexts \citep{seemann2025}, which motivates the running setup in (1), where $p$ serves as the premise for the downstream recommendation $q$.
 What remains missing is a formal account of marker felicity that integrates community-relative consensus around $p$ with the speaker’s communicative goal in presenting $p$ as support for $q$.
 
-Building on these insights, we propose a utility-based, noisy-threshold model within probabilistic pragmatics \citep{goodman2016pragmatic, franke2016probabilistic, degen2023rational}.
-Marker choice is modelled as a decision about whether $p$ can be presented as sufficiently settled to support $q$, given its baseline controversy, its status in the relevant epistemic community, and the speaker’s communicative goal.
-The model infers marker-specific felicity thresholds from production data, with the strongest empirical contrast falling between \textit{ja} and \textit{bekanntlich}: their thresholds are distinct but partially overlapping, while \textit{soviel ich wei\ss} occupies a weaker-threshold region.
-Empirically, we implement this link in a three-step pipeline (Fig.~\ref{fig:overview}): norming estimates baseline propositional controversy; production estimates how pragmatic controversy and goal strength shape marker choice and trains the model; and comprehension tests whether listeners recover speaker goals and adoption consequences from markers selected using posterior predictions.
-The empirical patterns are graded across production and interpretation: lower controversy and higher goal strength favour stronger consensus markers, from \textit{soviel ich wei\ss} to \textit{bekanntlich}, and these markers lead listeners to infer stronger speaker goals.
-For adoption, weakly supported felicity conditions can make the speaker’s attempt to present $p$ as settled visible, leading listeners to discount the recommendation, in line with pragmatic reactance \citep{Brehm1966-BREATO-2}.
-Taken together, the results show that consensus markers constrain how $p$ can be presented as a shared premise for $q$, with speaker choice and listener inference shaped by the relevant epistemic community and the speaker's goal.
-
 \textbf{Model.}\footnote{Implemented in Stan; MCMC inference used the No-U-Turn Sampler \citep{carpenter2017stan,hoffman2014nuts}.}
-Perceived controversy combines propositional and pragmatic components, $pc = pc_{\text{prop}} \cdot pc_{\text{prag}}$, and enters a utility $U(pc, g) = -w_{pc} \cdot pc + w_g \cdot g - w_{int} \cdot pc \cdot g$, where $g$ is the speaker's goal strength.
+Building on these insights, we propose a utility-based, noisy-threshold model within probabilistic pragmatics \citep{goodman2016pragmatic, franke2016probabilistic, degen2023rational}.
+The model locates marker use conditions on a one-dimensional latent utility scale that represents how readily $p$ can be presented as settled support for $q$.
+Perceived controversy combines propositional and community-relative components, $pc = pc_{\text{prop}} \cdot pc_{\text{prag}}$, and enters a utility $U(pc, g) = -w_{pc} \cdot pc + w_g \cdot g - w_{int} \cdot pc \cdot g$, where $g$ is the speaker's goal strength.
 Low controversy and high goal strength jointly favour stricter thresholds, while $w_{int}$ captures the additional cost of invoking consensus under high controversy.
 Each marker $u_i$ is associated with a noisy interval $[\theta_i, \theta_{i+1})$ on the utility scale, so relative position and overlap are inferred from choices.
-A marker is selected when $U$ falls within its interval, $P(u_i \mid pc, g) \propto \sigma(\lambda(U - \theta_i)) \cdot \sigma(-\lambda(U - \theta_{i+1}))$, and a pragmatic listener inverts this model to infer $pc$ and $g$.
+A speaker selects a marker when $U$ falls within its interval, $P(u_i \mid pc, g) \propto \sigma(\lambda(U - \theta_i)) \cdot \sigma(-\lambda(U - \theta_{i+1}))$.
+A pragmatic listener inverts this speaker model to infer $pc$ and $g$, which in turn inform the listener's adoption of $q$.
 
 \textbf{Empirical evidence.}\footnote{Reported coefficients and one-sided probabilities come from Bayesian regression models; hypotheses were evaluated using posterior predictions.}
-The experiments implement the pipeline summarised above (Fig.~\ref{fig:overview}).
+We evaluate the account in a three-step pipeline (Fig.~\ref{fig:overview}): a norming study estimates baseline propositional controversy; a production experiment estimates how community-relative controversy and goal strength shape marker choice and fits the speaker model; and a comprehension experiment tests the corresponding listener-side predictions for inferred goals and adoption.
+The inferred thresholds are distinct but partially overlapping, with the strongest contrast between \textit{ja} and \textit{bekanntlich}, while \textit{soviel ich wei\ss} occupies a weaker-threshold region.
 In production (Fig.~\ref{fig:production}), $g$ favours stricter-threshold markers ($0.28$, $P(>0) = 1$) and $pc_{\text{prag}}$ disfavours them ($-0.17$, $P(<0) = 0.98$); the goal effect shrinks under high controversy (interaction: $-0.22$, $P(<0) = 0.97$), as predicted by the $w_{int}$ cost term.
 In comprehension (Fig.~\ref{fig:comprehension}), both \textit{ja} ($0.49$, $P(>0) = 1$) and \textit{bekanntlich} ($0.46$, $P(>0) = 1$) increase inferred $g$; for adoption, \textit{ja} shows a credible positive effect ($0.42$, $P(>0) = 0.99$), and \textit{bekanntlich} shows a weaker one ($0.17$, $P(>0) = 0.90$).
-This dissociation is compatible with pragmatic reactance \citep{Brehm1966-BREATO-2}: listeners infer the speaker's goal from marker choice, then discount weakly supported consensus marking as argumentative pressure.
-Our production-trained noisy-threshold model captures these patterns within a single framework.
+This dissociation is compatible with \emph{pragmatic reactance} \citep{Brehm1966-BREATO-2}: listeners infer the speaker's goal from marker choice, then discount consensus marking as argumentative pressure when its contextual support is weak.
+Together, the model links speaker choice and listener interpretation through marker-specific use conditions on a shared latent scale, showing how community-relative consensus and communicative goals jointly shape common-ground management.
 
 \textbf{References:}
 \renewcommand{\bibsection}{}
