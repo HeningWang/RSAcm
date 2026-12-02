@@ -1,0 +1,185 @@
+<title>ja Puzzle Workbench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Source+Serif+4:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; German examples set as glossed linguistic examples; status chips per puzzle */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --fg:#1d2420; --muted:#5d6862; --line:#d9dfdb;
+  --accent:#2f6b52; --accent-soft:#e3efe8;
+  --ok:#2f6b52; --part:#9a6a12; --no:#a23b3b; --ok-bg:#e3efe8; --part-bg:#f7edd9; --no-bg:#f6e1e1;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a17; --panel:#1c2420; --fg:#e3e9e5; --muted:#9aa69f; --line:#2f3a34;
+  --accent:#7cc3a1; --accent-soft:#22332b; --ok:#7cc3a1; --part:#e0b45c; --no:#e58a8a; --ok-bg:#22332b; --part-bg:#3a3020; --no-bg:#3d2525; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a17; --panel:#1c2420; --fg:#e3e9e5; --muted:#9aa69f; --line:#2f3a34;
+  --accent:#7cc3a1; --accent-soft:#22332b; --ok:#7cc3a1; --part:#e0b45c; --no:#e58a8a; --ok-bg:#22332b; --part-bg:#3a3020; --no-bg:#3d2525; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:2rem} h2{font-size:1.45rem;border-top:1px solid var(--line);padding-top:24px} h3{font-size:1.12rem}
+p{margin:0} ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+section{display:flex;flex-direction:column;gap:14px}
+.lede{color:var(--muted)}
+.ex{font-family:var(--serif);font-style:italic;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.ex .gl{font-style:normal;font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.ex .j{font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-right:6px}
+.verdict{background:var(--accent-soft);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)} .part{background:var(--part-bg);color:var(--part)} .no{background:var(--no-bg);color:var(--no)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.puzzle{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.rows{display:grid;grid-template-columns:7.5em 1fr;gap:10px 14px}
+.rows>div{min-width:0}
+.rows .k{font-weight:600;color:var(--accent)}
+.weak{border-left:3px solid var(--part);padding-left:12px;color:var(--fg)}
+.weak .k{color:var(--part);font-weight:600}
+code{font-family:var(--mono);font-size:.85em}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:520px){.rows{grid-template-columns:1fr;gap:2px 0}.rows .k{margin-top:8px}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="lab">CogSci 2027 · commitment RSA v4 · 2026-11-27</span>
+  <h1>ja 的 puzzle 工作台</h1>
+  <p class="lede">先回答"ja 承诺'你会接受 p'有没有道理"，再盘点文献里的经典 puzzle，最后挑出三个我们能真正推出来的，打磨成论文的案例。</p>
+</header>
+
+<section>
+  <h2>1 · ja 到底多承诺了什么</h2>
+  <div class="verdict">
+    <span class="lab">结论</span>
+    <p>我之前那句"你会接受 p"是个糟糕的转述，但它背后的对象有文献依据：它就是 ja 的 <b>uncontroversiality（无争议性）</b>成分。应该改成：</p>
+    <p style="font-family:var(--serif);font-size:1.08rem"><b>ja p</b>：S 承诺 p，并且承诺"p 在我们之间没有争议：你要么已经知道，要么没有理由怀疑"。</p>
+  </div>
+  <ul>
+    <li><b>Lindner 1991 / Zimmermann 2011：</b>⟦ja⟧(p) = p 为真，且说话人认为 p 无争议。无争议的意思是：S 认为 H 已经共享 p，或者 H 手里有足够证据判断 p 为真。</li>
+    <li><b>Jacobs 1991 / Kratzer &amp; Matthewson 2009（Grosz 的综述）：</b>更弱的版本，只要求 ¬p 没有被摆上桌面。Grosz 的解读：两只猫的例子里，S 是这件事的权威，所以 H 绝不会怀疑。这正是"你没有理由怀疑"。</li>
+    <li><b>Döring 2016 §4.1.2：</b>她提出过一个 Krifka 式的版本，即 ja 把 p 当作 H 本来就会有的一个 commitment 摆出来。和我们的承诺框架完全对得上。</li>
+  </ul>
+  <p><b>模型里本来就是这么算的。</b>H 挑战 ja 的 standing 的理由强度是 <code>d·(1−X)</code>（d 是可争议度，X 是 H 自己对 p 的信度），也就是"H 有多少理由怀疑 p"。数学没错，错的是我给它起的名字。</p>
+  <p><b>好处：</b>这个对象说的是 H 自己的心智状态，所以 H 正是最有资格反驳它的人。这顺带解释了为什么"Woher soll ich das wissen?"这么自然，也解释了为什么 ja 比 bekanntlich 更容易被挑战（R4）。</p>
+  <div class="weak"><span class="k">薄弱点 W18 · </span>"Woher soll ich das wissen?"字面上针对的是"你已经知道"这一支，而不是"你没有理由怀疑"。两支在模型里合成了一个量，论文里要说明是有意合并的。</div>
+</section>
+
+<section>
+  <h2>2 · 别的模型论文怎么卖 puzzle</h2>
+  <p>RSA 和 CogSci 的建模论文（例如 Kao et al. 2014 的夸张、Qing, Goodman &amp; Lassiter 2016 的预设投射、Degen et al. 2020 的过度信息）大多走同一条路：</p>
+  <ul>
+    <li><b>一组最小对立：</b>同一个词，在 A 语境里好，在 B 语境里坏；或者同一句话，有两种反应。</li>
+    <li><b>标准语义失败或靠规定：</b>要么预测错，要么得为每个语境单独写一条规定。</li>
+    <li><b>一个词汇差别加一般推理：</b>只改一处语义，其余都由说话人和听话人的推理推出来。</li>
+    <li><b>一个新的、可分级的预测：</b>最好是还没人测过的。</li>
+  </ul>
+  <p>所以我们的案例不应该写成"模型推出了 X"，而要写成"文献里有一组看起来互相矛盾的事实，一个机制同时解释了它们"。</p>
+</section>
+
+<section>
+  <h2>3 · 文献里的 puzzle 盘点</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Puzzle</th><th>例子 / 来源</th><th>模型能推出吗</th><th>证据</th></tr></thead>
+    <tbody>
+    <tr><td>a · hearer-new ja</td><td><i>Da ist ja ein Zeppelin</i>；<i>Wir haben ja zwei Katzen</i>（Lindner 1991；K&amp;M 2009；Viesel 2015）</td><td><span class="chip ok">能</span></td><td class="n">R2 75%</td></tr>
+    <tr><td>b · 纠正和回答里 ja 不行，bare 可以</td><td>Mate-Tee 例（Grosz 17b–c）；<i>Es ist #ja ein Mädchen</i>（Gutzmann）</td><td><span class="chip part">部分</span></td><td class="n">新检验 95%</td></tr>
+    <tr><td>c · 拒绝的不对称</td><td>"Woher soll ich das wissen? / #Nein"（Döring 2016 §4.1）</td><td><span class="chip ok">能</span></td><td class="n">R1 100%</td></tr>
+    <tr><td>d · 冗余之谜</td><td>为什么要说已经共享的东西（K&amp;K 2012；Viesel 2015）</td><td><span class="chip part">部分</span></td><td>只有社会和目的动机，没有 Viesel 的关系论元 q</td></tr>
+    <tr><td>e · 操纵性用法</td><td>议会演讲里把有争议的 p 包装成无争议（Döring 2016 第 10 章）</td><td><span class="chip ok">能</span></td><td class="n">C2 100%，E2 100%</td></tr>
+    <tr><td>f · 声称共同基础是一种礼貌策略</td><td>Brown &amp; Levinson 1987 的积极礼貌</td><td><span class="chip ok">能</span></td><td class="n">E3 99%</td></tr>
+    <tr><td>g · 偏好论证中的支持或理由单元</td><td>Döring &amp; Repp 2019；Seemann &amp; Scheffler 2025</td><td><span class="chip no">不能</span></td><td>模型里没有话语关系</td></tr>
+    <tr><td>h · ja 和 doch，祈使句</td><td>K&amp;K 2012 Puzzle 1–2；Grosz 2014</td><td><span class="chip no">不能</span></td><td>模型里没有 doch，也没有祈使句</td></tr>
+    <tr><td>i · 嵌入在怀疑之下的 ja</td><td><i>ziemlich sicher, dass ich ja …</i>（Grosz 22）</td><td><span class="chip no">不能</span></td><td>不做嵌入</td></tr>
+    <tr><td>j · ja 和 bekanntlich 的锚点</td><td>"wie jeder weiß"（DWDS）；文献里没有实验</td><td><span class="chip ok">预测</span></td><td class="n">R4 100%；Exp 1</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>b 的新检验</b>（今天跑的）：熟悉的说话人知道 H 怀疑 p 时，ja 的比例从 .159 降到 .047，bare 反而升高。100 组参数里有 95% 推出这个方向。去掉 standing 后降到 17%，去掉 accountability 后降到 0%。</p>
+</section>
+
+<section>
+  <h2>4 · 打磨后的三个案例</h2>
+
+  <article class="puzzle">
+    <span class="lab">案例 1 · 靠 standing 和 accountability</span>
+    <h3>ja 时松时紧</h3>
+    <div class="ex">
+      <span><span class="j">松</span>Wir haben ja zwei Katzen.</span><span class="gl">对新同事说，H 不可能知道，但没问题</span>
+      <span><span class="j">紧</span>A: Gesüßter Mate-Tee schmeckt gut. — B: Nein, er schmeckt (doch / #ja) scheußlich.</span><span class="gl">p 和 H 刚说的话相反，ja 就不行</span>
+      <span><span class="j">拒</span>Sie ist ja beim Yoga. — Woher soll ich das wissen? / #Nein.</span><span class="gl">要拒绝 ja，只能用元层面的回应</span>
+    </div>
+    <div class="rows">
+      <div class="k">puzzle</div><div>如果 ja 的意思是"p 已经是共同基础"，两只猫的例子就该不好。如果 ja 对 H 没有任何要求，纠正语境里就不该出问题。另外，为什么"Nein"拒不掉 ja？</div>
+      <div class="k">以前的分析</div><div>CG 预设（Kratzer 1999；Döring 2016）太紧。无争议性（Lindner；Zimmermann）列出了哪些情况可以，但没有说明为什么，也没有给出拒绝方式，更没有分级。</div>
+      <div class="k">我们</div><div>只有一个额外对象："p 在我们之间无争议"。S 会预判 H 挑战它的理由：p 不可争议时理由为零（松，R2），S 知道 H 怀疑时理由很强（紧，95%），H 挑战时针对的是这个对象而不是 p（拒，R1）。bare 不承诺这个对象，所以不受影响。</div>
+      <div class="k">新预测</div><div>"Woher?"的比例随可争议度单调上升；"Nein"只随 H 的反对程度变化。</div>
+    </div>
+    <div class="weak"><span class="k">薄弱点 · </span>文献的判断是 #（不可接受），我们给的是分级的偏好下降。<i>Es ist #ja ein Mädchen</i> 需要"问题已被激活"（QUD），模型里没有，只能放进 discussion 或做成扩展。</div>
+  </article>
+
+  <article class="puzzle">
+    <span class="lab">案例 2 · 三个成分都要</span>
+    <h3>一个认识标记为什么带社会意义</h3>
+    <div class="ex"><span>Der Klimawandel wird ja durch menschliche Aktivitäten verursacht.</span><span class="gl">听起来像在说"咱们是一边的"，有时又像在推销</span></div>
+    <div class="rows">
+      <div class="k">puzzle</div><div>ja 讲的是知识状态。可 Brown &amp; Levinson 把"声称共同基础"列为积极礼貌策略，Döring 又在语料里看到操纵性用法。同一个词，怎么会既拉近关系，又让人提防？</div>
+      <div class="k">以前的分析</div><div>形式语义只管知识条件。礼貌理论只描述策略，不给推理。vigilance 模型能推出目的，但模型里没有 CG。</div>
+      <div class="k">我们</div><div>用 ja 是一次冒险：说错了会被问"Woher?"，还要担责。所以 S 只在认定 H 同意，或者很想说服 H 时才冒这个险。H 反推 S 的选择，就同时推出"S 认为我跟他一样"（E3）和"S 有说服目的"（C2）。</div>
+      <div class="k">lesion</div><div>E3 在完整模型下是 99%，去掉三个成分中的任何一个都降到 0%。这是 inclusive CG 最干净的证据。</div>
+    </div>
+    <div class="weak"><span class="k">薄弱点 · </span>E3 读出的是模型内部的一个量（"presumed"），还没有实验数据。需要一个评分任务，比如"说话人觉得你和他想法一样吗？"。</div>
+  </article>
+
+  <article class="puzzle">
+    <span class="lab">案例 3 · 靠 standing 的锚点差别</span>
+    <h3>同样是"大家知道"，锚点不同</h3>
+    <div class="ex"><span>Der Klimawandel wird (ja / bekanntlich / soviel ich weiß) durch menschliche Aktivitäten verursacht.</span></div>
+    <div class="rows">
+      <div class="k">puzzle</div><div>ja 和 bekanntlich 在词典里几乎同义，但我们的 Exp 1 里，两者推出的说服目的一样强，bek 的采纳率却更低。soviel ich weiß 在有争议时用得更多。</div>
+      <div class="k">以前的分析</div><div>文献里没有 bekanntlich 的形式分析，也没有可否认性的测试。证据性分析只区分证据强弱。</div>
+      <div class="k">我们</div><div>三个词的锚点不同：ja 锚在 H 身上，bek 锚在公众身上，sviw 锚在 S 自己的证据上。锚点不同，H 能挑战的理由就不同，于是承担的风险不同，推出的目的和采纳率也不同。Exp 1–2 的 8 个效应里有 7 个成立。</div>
+      <div class="k">新预测</div><div>bekanntlich 可以直接否认（"Das ist gar nicht bekannt"），ja 只能用"Woher?"挑战。ja 比 bek 更容易被挑战（R4）。</div>
+    </div>
+    <div class="weak"><span class="k">薄弱点 · </span>产出交互效应没推出来（24%），"bek 采纳率较低"只有 61–73% 的参数支持。这个案例应该写成检验，而不是解决了一个 puzzle。</div>
+  </article>
+</section>
+
+<section>
+  <h2>5 · 不放进主线的</h2>
+  <ul>
+    <li><b>冗余之谜（d）和话语关系（g）：</b>Viesel 的关系论元 q（"p 是另一个话语行为的理由"）是 ja 文献的核心，我们没有做。审稿人很可能会问，discussion 里要正面回应。</li>
+    <li><b>ja 和 doch（h）：</b>doch 需要一个已被激活的相反命题。如果加入 QUD 或激活机制，案例 1 的 Mädchen 例子和 doch 可以一起解决，是一个很自然的扩展。</li>
+    <li><b>pluralistic ignorance：</b>在 box 下也成立，不支撑主张，放到 discussion。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6 · 下一步</h2>
+  <ul>
+    <li>把 ja 的 standing 对象在代码、definitions 页和提纲里统一改名为"p 在我们之间无争议"。</li>
+    <li>把纠正语境的检验加进 phenomena suite，作为 R5，并补测试。</li>
+    <li>精读 Viesel 2015 和 Döring 2016 第 4、10 章，确认引用。</li>
+    <li>决定是否要做 QUD 或激活扩展。它能把案例 1 的 # 和 doch 一起拿下，但会多一个机制。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>来源</h2>
+  <ul style="font-size:.88rem">
+    <li><a href="https://www.ling.uni-potsdam.de/~zimmermann/papers/MZ2011-Particles-HSK.pdf">Zimmermann 2011, Discourse particles (HSK)</a></li>
+    <li><a href="https://semanticsarchive.net/Archive/GQ4ZDU0N/grosz-SemCom-discourse-particles.pdf">Grosz, Discourse particles (Semantics Companion draft, 2016)</a></li>
+    <li><a href="https://edoc.hu-berlin.de/18452/20218">Döring 2016, Modal particles, discourse structure and CG management</a></li>
+    <li><a href="https://doi.org/10.1515/9783110623093-002">Döring &amp; Repp 2019, Experiments in Focus</a></li>
+    <li><a href="https://platform.openjournals.nl/PAC/article/view/22343">Viesel 2015, Amsterdam Colloquium</a></li>
+    <li><a href="https://journals.linguisticsociety.org/proceedings/index.php/SALT/article/view/2635">Kaufmann &amp; Kaufmann 2012, SALT 22</a></li>
+    <li><a href="https://aclanthology.org/2025.dnd-16.1.pdf">Seemann &amp; Scheffler 2025, Dialogue &amp; Discourse</a></li>
+    <li><a href="https://www.dwds.de/wb/bekanntlich">DWDS, bekanntlich</a></li>
+  </ul>
+</section>
+</div>
