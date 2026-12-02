@@ -1,0 +1,267 @@
+% Proposal poster, draft v5 (2026-11-29): v4 layout after a language audit (plain headings, complete sentences).
+% The text-heavy version of the same layout is main_long.tex; earlier drafts are in agent history.
+% Model figures: make_model_figures.py (saved simulation results in modeling/mentalist_cg/results).
+\documentclass[25pt,a0paper,margin=1in,innermargin=-4.5in,blockverticalspace=0.3in]{tikzposter}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{linguex}
+\renewcommand{\firstrefdash}{}
+\usepackage[skins]{tcolorbox}
+% Cluster of observations: side bar plus a label stating what they show together.
+\newtcolorbox{cluster}[1]{blanker, borderline west={3pt}{0pt}{MainRed!70}, left=14pt,
+  before skip=0.2em, after skip=0.7em,
+  before upper={{\color{MainRed}\bfseries #1}\par\vspace{0.3em}}}
+\usepackage{unitartu-theme}
+
+\tikzposterlatexaffectionproofoff
+\usetheme{UniTartuTheme}
+\usecolorstyle{UniTartuStyle}
+\usetikzlibrary{arrows.meta,positioning}
+
+\makeatletter
+\setlength{\TP@visibletextwidth}{31.3in}
+\setlength{\TP@visibletextheight}{45in}
+\makeatother
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.35em,topsep=0.3em}
+\hypersetup{colorlinks=true,linkcolor=DarkBlue,urlcolor=DarkBlue}
+
+\newcommand{\ja}{\textit{ja}}
+\newcommand{\bek}{\textit{bekanntlich}}
+\newcommand{\sviw}{\textit{soviel ich wei\ss}}
+\newcommand{\woher}{\textit{Woher?}}
+\newcommand{\nein}{\textit{Nein}}
+\newcommand{\headline}[1]{\textcolor{MainRed}{\bfseries #1}}
+\newcommand{\src}[1]{{\footnotesize(#1)}}
+\newcommand{\tbox}[1]{%
+  \begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\fcolorbox{MainRed!35}{MainRed!3}{\begin{minipage}{0.95\linewidth}\RaggedRight #1\end{minipage}}%
+  \endgroup}
+% Observation: example (optional), then the condition it motivated as a sentence.
+\newcommand{\obsrow}[2]{{\color{DarkBlue}#1}\par #2\par\vspace{0.5em}}
+
+\title{\parbox{\linewidth}{\centering Beliefs or commitments?\\ What German \ja\ tells us about common ground}}
+\author{Hening Wang}
+\institute{Department of General Linguistics, University of T\"ubingen\\[0.3ex] \texttt{hening.wang@uni-tuebingen.de}}
+\titlegraphic{\includegraphics[height=1.8in,width=0.95\linewidth,keepaspectratio]{uni_logo/UniversitaetTuebingen_WortBildMarke.png}}
+
+\begin{document}
+\maketitle
+
+\begin{columns}
+% =====================================================================
+\column{0.38}
+
+\block{The German particle \ja}{
+\RaggedRight
+\begin{cluster}{\ja\ needs absence of doubt, not common ground.}
+\ex. \textit{Wir haben \textbf{ja} gesagt, \ldots}\\
+\ja\ marks $p$ as already shared \src{Kaufmann \& Kaufmann 2012}.
+
+\ex. \textit{Cedrick hat \textbf{ja} Didi geheiratet.}\\
+\ja\ also occurs with news if the listener has no reason to doubt $p$ \src{Zimmermann 2011}.
+
+\end{cluster}
+\begin{cluster}{The condition depends on the conversation.}
+\ex. a.~A: \textit{Schmeckt gesü\ss ter Mate-Tee gut?}\\
+\phantom{a.~}B: \textit{Nein, er schmeckt \textbf{ja} scheu\ss lich.}\\
+b.~A: \textit{Gesü\ss ter Mate-Tee schmeckt gut.}\\
+\phantom{b.~}B: \textit{Nein, er schmeckt \#\textbf{ja} scheu\ss lich.}\\
+The condition depends on what this listener has said \src{Grosz 2021}.
+
+\ex. \textit{\#Ich habe \textbf{ja} eine Tochter.}\\
+\ja\ requires $p$ to be background information \src{Viesel 2015}.
+
+\end{cluster}
+\begin{cluster}{What \ja\ adds can be challenged and serves goals.}
+\ex. A: \textit{Maria ist \textbf{ja} beim Yoga.}\\ B: \textit{Woher soll ich das wissen?} / \textit{\#Nein.}\\
+The listener questions \ja\ rather than rejecting it, so its meaning is expressive \src{D\"oring 2016}.
+
+\ex. \textit{Impfungen sind \textbf{ja} sicher; deshalb solltest du dich impfen lassen.}\\
+\ja\ reveals the speaker's goal and persuades more than \bek\ \src{Wang, Guo \& Franke 2026}.
+
+\begin{center}
+\includegraphics[width=0.49\linewidth]{figures/fig_production.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{figures/fig_comprehension.pdf}
+\end{center}
+\end{cluster}
+}
+
+\block{Two views of common ground}{
+\RaggedRight
+\begin{itemize}
+\item On the \headline{mentalist} view, the common ground consists of mutual beliefs \src{Geurts 2024}.
+\item On the \headline{normative} view, it consists of public commitments \src{Geurts 2019; Krifka 2015}.
+\item (1)--(4) fit the first view, and (5) fits the second.
+\end{itemize}
+\vspace{0.3em}
+\tbox{\ja\ adds a claim about the listener that can be challenged, and in (1) it adds no information. Something must make \ja\ worth its risk, and none of the analyses says what it is.}
+
+\vspace{0.4em}
+\headline{Research question.} Does \ja\ depend on what the speaker believes about the listener, on what the speaker has committed to, or on both?
+\begin{itemize}
+\item Does \ja\ follow the listener's belief or the listener's last statement?
+\item What does the speaker gain by using \ja?
+\item Why does \ja\ persuade more than \bek?
+\item Where do the analyses of \ja\ make different predictions?
+\end{itemize}
+}
+
+% =====================================================================
+\column{0.62}
+
+\block{A Rational Speech Act model with public commitments}{
+\RaggedRight
+\centering\tbox{\centering With \ja\ $p$, the speaker S commits to $p$ and to the claim that the listener L accepts $p$. The other effects of \ja\ follow from how S and L reason about these commitments.}
+\RaggedRight
+
+\vspace{0.6em}
+\begin{minipage}[t]{0.32\linewidth}
+\headline{Challenges to the record}\par
+L can reject $p$ with \nein\ or question S's standing with \woher.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\headline{Liability}\par
+Each marker names a party, and S is liable to the extent that this party rejects $p$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\headline{Theories as model variants}\par
+Each view of common ground and each analysis of \ja\ changes one component.
+\end{minipage}
+
+\vspace{0.8em}
+\begin{center}
+\begin{tikzpicture}[
+  font=\sffamily\large,
+  agent/.style={rounded corners=6pt, draw=DarkBlue, line width=1.2pt, fill=Blue10, align=center, inner sep=10pt, text width=4.9in},
+  rec/.style={rounded corners=6pt, draw=MainRed, line width=1.4pt, fill=MainRed!8, align=center, inner sep=10pt, text width=4.9in},
+  wk/.style={rounded corners=6pt, draw=Gray, line width=1pt, fill=white, align=center, inner sep=10pt, text width=4.9in},
+  flow/.style={-{Stealth[length=10pt,width=8pt]}, line width=1.6pt, color=DarkBlue},
+  back/.style={-{Stealth[length=10pt,width=8pt]}, line width=1.6pt, color=MainRed, dashed},
+  lab/.style={font=\sffamily\small, fill=white, inner sep=2pt}
+]
+\node[wk] (wk) {\textbf{World knowledge}\\ $P(\text{L knows } p)$, $m$, $\pi$, $d$\\ {\small (LLM ratings)}};
+\node[agent, right=1.1in of wk] (s) {\textbf{Speaker S}\\ $x_S$, goal $g$\\ \textcolor{MainRed}{belief about $x_L$}};
+\node[rec, right=1.1in of s] (r) {\textbf{Public record}\\ $p$ + standing};
+\node[agent, below=1.5in of r] (l) {\textbf{Listener L}\\ accept $\,|\,$ \nein\ $\,|\,$ \woher};
+\node[agent, below=1.5in of s] (l1) {\textbf{Pragmatic listener}\\ infers $x_S$, $g$};
+\node[wk, below=1.5in of wk] (o) {\textbf{Outcome}\\ common ground, L's belief};
+\draw[flow] (wk) -- (s);
+\draw[flow] (s) -- node[lab, above=3pt]{$u$} (r);
+\draw[flow] (r) -- (l);
+\draw[flow] (l) -- (l1);
+\draw[flow] (l1) -- (o);
+\draw[back] (l.north west) to[out=150,in=-30] node[lab, pos=0.5]{liability} (s.south east);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.5em}
+\begin{minipage}[t]{0.47\linewidth}
+\headline{Lexicon}\par\vspace{0.2em}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$u$ & standing & liability \\
+\midrule
+bare & -- & -- \\
+\sviw & S's evidence & -- \\
+\textbf{\ja} & L accepts $p$ & $1-x_L$ \\
+\bek & public accepts $p$ & $1-\pi$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\headline{Speaker}\par
+\vspace{-0.5em}
+\begin{align*}
+U(u) &= g\,\text{Pers} + (1-g)\,\text{Acc} - \mathrm{Liab} - \text{cost}\\
+S(u) &\propto \exp\{\alpha\,U(u)\}
+\end{align*}
+\end{minipage}
+
+\vspace{0.8em}
+\headline{Views of common ground as model variants}\par\vspace{0.2em}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+view of common ground & & belief about L & liability \\
+\midrule
+\textbf{inclusive} & \src{Geurts 2024, \S5} & \checkmark & \checkmark \\
+mentalist & \src{Geurts 2024} & \checkmark & -- \\
+normative & \src{Geurts 2019; Krifka 2015} & -- & \checkmark \\
+container & \src{Stalnaker 2002} & -- & -- \\
+\bottomrule
+\end{tabular}\par\vspace{0.3em}
+Analyses of \ja\ \src{Kaufmann \& Kaufmann 2012; D\"oring 2016; Zimmermann 2011} each replace the \ja\ row of the lexicon.
+}
+
+\block{Simulation results}{
+\RaggedRight
+\begin{minipage}[t]{0.56\linewidth}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{figures/fig_coverage.pdf}\par
+{\small Percentage of 100 parameter settings under which each variant derives each pattern.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\begin{itemize}
+\item \headline{Commitments} are needed for the taste and correction contrasts, for group and friend effects, and for blame.
+\item \headline{S's belief about L} is needed for \ja\ persuading more than \bek.
+\item A doubting listener answers \ja\ with \woher\ instead of \nein, so $p$ stays on the record.
+\item The analysis that requires $p$ to be shared does not derive \ja\ with news.
+\end{itemize}
+\vspace{0.4em}
+\tbox{Only the inclusive variant, with both beliefs and commitments, derives the persuasion and confidence patterns together with the commitment patterns.}
+\end{minipage}
+}
+
+\end{columns}
+
+% =====================================================================
+\block{Planned experiments}{
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\RaggedRight
+\begin{tabular}{@{}>{\RaggedRight}p{0.24\linewidth}>{\RaggedRight\arraybackslash}p{0.7\linewidth}@{}}
+\headline{Experiment 1} & Production of \ja\ when L believes or doubts $p$ and has asserted not-$p$ or asked. \\[0.3em]
+\headline{Experiment 2} & Choice between accepting, \nein\ and \woher\ as responses to \ja\ and \bek. \\[0.3em]
+\headline{Experiment 3} & Persuasiveness of \ja, \bek\ and bare assertions. \\
+\end{tabular}
+
+\vspace{0.8em}
+{\tiny\RaggedRight
+\begin{multicols}{2}
+D\"oring (2016). \textit{Modal particles, discourse structure and common ground management}. PhD thesis.\par
+Frank \& Goodman (2012). Predicting pragmatic reasoning in language games. \textit{Science}.\par
+Geurts (2019). Communication as commitment sharing. \textit{Theoretical Linguistics}.\par
+Geurts (2024). Common ground in pragmatics. \textit{Stanford Encyclopedia of Philosophy}.\par
+Grosz (2021). Discourse particles. \textit{Wiley Blackwell Companion to Semantics}.\par
+Kaufmann \& Kaufmann (2012). Epistemic particles and performativity. \textit{SALT 22}.\par
+Krifka (2015). Bias in commitment space semantics. \textit{SALT 25}.\par
+Stalnaker (2002). Common ground. \textit{Linguistics and Philosophy}.\par
+Viesel (2015). The German discourse particle \textit{ja}. \textit{Amsterdam Colloquium 20}.\par
+Wang, Guo \& Franke (2026). From controversy to consensus. Talk at \textit{Linguistic Evidence 2026}.\par
+Zimmermann (2011). Discourse particles. In \textit{Semantics} (HSK 33.2).\par
+\end{multicols}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+\RaggedRight
+\headline{Predicted share of \ja\ in Experiment 1 under three views of common ground}\par\vspace{0.2em}
+\centering\includegraphics[width=0.6\linewidth]{figures/fig_exp1_pred.pdf}
+\end{minipage}
+}
+
+\end{document}

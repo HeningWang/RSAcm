@@ -1,0 +1,262 @@
+<!doctype html>
+<!-- Proposal poster, HTML version v4 (2026-11-29): A0 portrait. Conceptual framing: probabilistic model of conversational
+     moves with a public state, two slots, a bet, and proxies for the listener.
+     Formal source: agent/sub4_diss2027_ja_move_architecture_formal_v1.md. Figure: make_bet_figure.py -> figures/fig_bet.svg.
+     Previous versions: agent/history/proposal_poster_html_v2_2026-11-29.html (v3 was not archived separately).
+     PDF: build_poster_pdf.sh (headless Chrome). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presuming agreement</title>
+<style>
+  @page { size: 841mm 1189mm; margin: 0; }
+  :root {
+    --red: #8B0000; --blue: #102064; --blue10: #E7E9F0; --gray: #B1B3B3; --ink: #1F2328; --muted: #5B6270;
+    --pad: 24mm; --gap: 16mm;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    width: 841mm; height: 1189mm; overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 28pt; line-height: 1.27;
+    color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    display: flex; flex-direction: column; padding: 0 var(--pad) 16mm;
+  }
+  em, i { font-style: italic; }
+  .m { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.08em; }
+  .src { font-size: 0.62em; color: var(--muted); white-space: nowrap; }
+  .hl { color: var(--red); font-weight: 700; }
+  p { margin: 0 0 4mm; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 20mm 6mm 11mm;
+           border-bottom: 1.2mm solid var(--blue); margin-bottom: var(--gap); }
+  header h1 { margin: 0 0 3mm; font-size: 52pt; line-height: 1.15; text-align: center; }
+  header .subtitle { text-align: center; font-size: 40pt; color: var(--blue); margin-bottom: 6mm; }
+  header .who { text-align: center; font-size: 32pt; }
+  header .inst { text-align: center; font-size: 26pt; margin-top: 2mm; }
+  header .inst code { font-family: Menlo, Courier, monospace; font-size: 0.92em; }
+  header img { height: 34mm; margin-left: 10mm; }
+
+  .main { flex: 1; display: grid; grid-template-columns: 45fr 55fr; gap: var(--gap); min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+  .col > .block:last-child { flex: 1; }
+  .block { display: flex; flex-direction: column; }
+  .block > h2 { margin: 0; background: var(--red); color: #fff; text-align: center; font-size: 42pt;
+                padding: 4.5mm 6mm; border-radius: 2mm 2mm 0 0; }
+  .block > .body { padding: 7mm 4mm 0; flex: 1; }
+
+  .obs { counter-reset: ex; }
+  .ex { display: grid; grid-template-columns: 2.3em 1fr; margin-bottom: 5mm; }
+  .ex::before { counter-increment: ex; content: "(" counter(ex) ")"; }
+  .ex .sent { font-style: italic; }
+  .gloss { color: var(--muted); }
+
+  ul { margin: 0 0 4mm; padding-left: 1.1em; }
+  li { margin-bottom: 3mm; }
+  .tbox { border: 0.6mm solid rgba(139,0,0,.35); background: rgba(139,0,0,.03); padding: 4mm 5mm; margin: 3mm 0 5mm; }
+  .tbox.center { text-align: center; }
+  .sub { color: var(--red); font-weight: 700; font-size: 1.08em; margin: 6mm 0 2.5mm;
+         border-bottom: 0.4mm solid rgba(139,0,0,.35); padding-bottom: 1mm; }
+  .sub:first-child { margin-top: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin-bottom: 4mm; }
+  th, td { text-align: left; padding: 1.2mm 4mm 1.2mm 0; vertical-align: baseline; }
+  thead th { font-weight: 400; border-top: 0.5mm solid var(--ink); border-bottom: 0.3mm solid var(--ink); }
+  tbody tr:last-child td { border-bottom: 0.5mm solid var(--ink); }
+  .nw { white-space: nowrap; }
+  table.need td { font-size: 0.92em; padding-bottom: 2.5mm; }
+  table.cond td { padding-bottom: 2mm; }
+  table.cond td:nth-child(2) { white-space: nowrap; }
+  table.cond td.on { color: var(--blue); font-size: 1.1em; }
+  table.cond td.off { color: var(--red); font-weight: 700; font-size: 1.1em; }
+  td.c, th.c { text-align: center; }
+  table.views td.ok { color: var(--blue); font-size: 1.15em; }
+  table.views td.no { color: var(--red); font-weight: 700; font-size: 1.15em; }
+  table.utt td { font-size: 0.9em; padding-bottom: 1mm; }
+  ul.deriv li { font-size: 0.9em; margin-bottom: 1.5mm; }
+  .eq { text-align: left !important; }
+  table.targets td.y { color: var(--blue); font-size: 1.1em; }
+  table.targets td.n { color: var(--red); font-weight: 700; font-size: 1.1em; }
+  table.targets th { font-size: 0.78em; line-height: 1.1; }
+  table.targets td { padding-bottom: 1.5mm; }
+  table.views td.mid { color: var(--blue); font-size: 0.85em; }
+  table.views td.ok, table.views td.no { font-style: italic; font-size: 1em; }
+  p.readme { font-size: 0.9em; border-left: 1.2mm solid var(--blue); padding-left: 4mm; }
+  table.views tr.apart td { background: rgba(16,32,100,.06); }
+  table.views thead th { line-height: 1.1; }
+  table.need td:last-child { color: var(--blue); }
+  .eq { font-family: "Times New Roman", Times, serif; font-size: 1.15em; text-align: center; margin: 2mm 0 3mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: start; }
+  .betgrid { display: grid; grid-template-columns: 47fr 53fr; gap: 8mm; align-items: center; }
+  svg.diagram, svg.betfig, svg.proxy { width: 100%; display: block; }
+  svg.diagram { margin: 1mm 0 4mm; }
+  .caption { font-size: 0.68em; color: var(--muted); margin-top: 1mm; }
+
+  footer { margin-top: 10mm; border-top: 0.5mm solid var(--gray); padding-top: 4mm; }
+  .refs { columns: 4; column-gap: 8mm; font-size: 12pt; line-height: 1.3; color: var(--muted); }
+  .refs p { margin: 0 0 1mm; break-inside: avoid; }
+
+  .mgrid { font-size: 1.12em; display: grid; grid-template-columns: 20% 80%; column-gap: 4mm; row-gap: 2.5mm; align-items: center; margin-bottom: 4mm; }
+  .mlab { color: var(--red); font-weight: 700; }
+  .mmath { white-space: nowrap; font-family: "Times New Roman", Times, serif; font-size: 1.02em; line-height: 1.45; border-left: 0.6mm solid var(--gray); padding-left: 3mm; }
+  .mmath .src { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.72em; white-space: normal; line-height: 1.3; }
+  .mint { display: flex; flex-direction: column; gap: 2mm; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm; }
+  .chip { border: 0.5mm solid var(--blue); background: var(--blue10); border-radius: 2mm; padding: 1mm 3mm; font-size: 0.78em; white-space: nowrap; }
+  .chip.red { border-color: var(--red); background: #F7EDED; }
+  .arr { color: var(--blue); font-weight: 700; font-size: 0.85em; white-space: nowrap; }
+  .vs { font-weight: 700; color: var(--muted); font-size: 0.85em; }
+  table.targets { font-size: 1.12em; }
+  td.mech { font-family: "Times New Roman", Times, serif; font-size: 0.9em; white-space: nowrap; color: var(--blue); }
+
+  .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 2mm; }
+  .idea { border: 0.6mm solid var(--blue); border-radius: 2mm; padding: 3mm 4mm; background: #FAFBFD; }
+  .itit { color: var(--red); font-weight: 700; margin-bottom: 1.5mm; }
+  .iform { font-family: "Times New Roman", Times, serif; font-size: 1.0em; margin-bottom: 1.5mm; color: var(--blue); }
+  .iline { font-size: 0.86em; }
+  .tr { color: var(--muted); font-size: 0.85em; }
+  .ex6 { border-left: 1.2mm solid var(--red); padding-left: 4mm; margin: 2mm 0 3mm; }
+  table.views td.ok, table.views td.no { font-style: normal; }
+  table.cmp { font-size: 0.82em; margin-top: 3mm; }
+  table.cmp td:first-child { color: var(--red); font-weight: 700; white-space: nowrap; }
+  table.cmp:not(.lit) td:last-child, table.cmp:not(.lit) th:last-child { color: var(--blue); font-weight: 700; }
+  table.lit td:first-child { white-space: normal; width: 29%; }
+  table.lit tr.ours td { color: var(--blue); font-weight: 700; border-top: 0.4mm solid var(--gray); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Presuming agreement:<br>Modeling German <i>ja</i> through an egocentric estimate of common ground</h1>
+    <div class="who">Hening Wang</div>
+    <div class="inst">Department of General Linguistics, University of Tübingen &nbsp;·&nbsp; <code>hening.wang@uni-tuebingen.de</code></div>
+  </div>
+  <img src="uni_logo/UniversitaetTuebingen_WortBildMarke.png" alt="University of Tübingen">
+</header>
+
+<div class="main">
+  <!-- ================================================================ left column -->
+  <div class="col">
+    <section class="block">
+      <h2>Uses of German <i>ja</i></h2>
+      <div class="body obs">
+        <div class="ex"><div>a.&nbsp;<span class="sent">Wir haben <b>ja</b> gesagt, dass wir hingehen, aber brauchen wir das Auto?</span><br><span class="tr">‘We did say that we would go, but do we need the car?’</span><br>b.&nbsp;<span class="sent">?Wir haben gesagt, dass wir hingehen, aber brauchen wir das Auto?</span><br><span class="tr">‘We said that we would go, but do we need the car?’</span><br>Both know that they agreed to go; without <i>ja</i>, (1b) presents this as news <span class="src">(Kaufmann &amp; Kaufmann 2012)</span>.</div></div>
+        <div class="ex"><div>A: <i>Cedrick has not been in touch for years. What about you?</i><br>
+          B: <span class="sent">Cedrick hat <b>ja</b> Didi geheiratet, und jetzt haben sie zwei Kinder.</span><br><span class="tr">‘Cedrick married Didi, you know, and now they have two children.’</span><br>
+          B knows that A has not heard about the marriage <span class="src">(Viesel 2015)</span>.</div></div>
+        <div class="ex"><div>a.&nbsp;A: <i>Schmeckt gesüßter Mate-Tee gut?</i> &nbsp;B: <i>Nein, er schmeckt <b>ja</b> scheußlich.</i><br><span class="tr">‘Does sweetened mate tea taste good?’ – ‘No, it tastes awful, you know.’</span><br>
+          b.&nbsp;A: <i>Gesüßter Mate-Tee schmeckt gut.</i> &nbsp;B: <i>Nein, er schmeckt #<b>ja</b> scheußlich.</i><br><span class="tr">‘Sweetened mate tea tastes good.’ – ‘No, it tastes awful, you know.’</span><br>
+          <i>ja</i> is odd once A has asserted the opposite <span class="src">(Grosz 2020)</span>.</div></div>
+        <div class="ex"><div>A father to a passer-by: <span class="sent">#Ich habe <b>ja</b> eine Tochter.</span><br><span class="tr">‘I have a daughter, you know.’</span><br>
+          The passer-by has no reason to doubt him, yet <i>ja</i> is odd <span class="src">(Zimmermann 2011)</span>.</div></div>
+        <div class="ex"><div>A: <span class="sent">Maria ist nicht zu Hause, sie ist <b>ja</b> beim Yoga.</span><br><span class="tr">‘Maria is not at home, she is at yoga, you know.’</span><br>
+          B: <i>Woher soll ich das wissen?</i> / <i>#Nein.</i><br><span class="tr">‘How am I supposed to know that?’ / ‘No.’</span> <span class="src">(Döring 2016)</span></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Previous analyses</h2>
+      <div class="body">
+        <table class="cond">
+          <thead><tr><th>condition in the meaning of <i>ja</i></th><th>looks at</th><th class="c">(1a)</th><th class="c">(1b)</th><th class="c">(2)</th><th class="c">(3)</th><th class="c">(4)</th><th class="c">(5)</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m">p</span> is in the common ground <span class="src">Repp 2013</span></td><td>earlier moves</td><td class="c on">●</td><td></td><td class="c off">✗</td><td></td><td></td><td></td></tr>
+            <tr><td>an assertion presents <span class="m">p</span> as new <span class="src">Kaufmann &amp; Kaufmann 2012</span></td><td>current move</td><td></td><td class="c on">●</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>no reason to doubt <span class="m">p</span> <span class="src">Zimmermann 2011</span></td><td>listener's next move</td><td></td><td></td><td class="c on">●</td><td></td><td class="c off">✗</td><td></td></tr>
+            <tr><td>nothing contradicts <span class="m">p</span> <span class="src">Lindner 1991</span></td><td>listener's last move</td><td></td><td></td><td></td><td class="c on">●</td><td></td><td></td></tr>
+            <tr><td><span class="m">p</span> is background <span class="src">Viesel 2015</span></td><td>current move</td><td></td><td></td><td></td><td></td><td class="c on">●</td><td></td></tr>
+            <tr><td><i>ja</i> is expressive <span class="src">Döring 2016</span></td><td>listener's response</td><td></td><td></td><td></td><td></td><td></td><td class="c on">●</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">● the observation the condition was made for &nbsp; ✗ a counterexample to it</p>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Motivation and research aim</h2>
+      <div class="body">
+        
+        <p><b>Common ground as the object of modelling.</b> Discourse particles such as <i>ja</i> leave the propositional content of a sentence unchanged and constrain how this content relates to the common ground <span class="src">(Zimmermann 2011; Grosz 2020)</span>, so a model of <i>ja</i> requires a model of the common ground.</p>
+        <p><b>Models of common ground.</b> Existing models differ in what the common ground is and in how the speaker arrives at the listener's view.</p>
+        <table class="cmp lit">
+          <thead><tr><th></th><th>common ground is</th><th>S estimates L by</th><th>S's own belief</th></tr></thead>
+          <tbody>
+            <tr><td>Qing et al. 2016; Scontras &amp; Tonhauser 2025</td><td>a set of worlds S assumes</td><td>– (L infers S's assumption)</td><td>lies inside the assumed set</td></tr>
+            <tr><td>Anderson 2021; Bohn et al. 2021</td><td>a distribution from the shared history</td><td>the shared distribution</td><td>kept private</td></tr>
+            <tr><td>Hawkins et al. 2023</td><td>a partner lexicon, community prior</td><td>inference from community to partner</td><td>enters through earlier partners</td></tr>
+            <tr><td>Heller et al. 2016; Mozuraitis et al. 2018</td><td>the shared part of the context</td><td>a weighted mix of own and shared view</td><td>a fixed weight</td></tr>
+            <tr><td>Dawes 1989; Krueger &amp; Zeiger 1993</td><td>agreement within a group</td><td>own belief as one sample</td><td>projects more onto the in-group</td></tr>
+            <tr class="ours"><td>this model</td><td><i>P</i>(<i>p</i> | <i>π</i>, <i>h</i>), from the community</td><td>community tree and evidence</td><td>a sample, if L is presumed in-group</td></tr>
+          </tbody>
+        </table>
+        <div class="tbox"><span class="hl">Research aim.</span> We treat <i>ja</i> as a claim that <span class="m">p</span> is common ground. Since the speaker cannot observe the listener's belief, we model the use of <i>ja</i> as a bounded inference. The speaker estimates that belief egocentrically, from what the community accepts, from their own belief and from what they know of the listener, and the listener judges the claim against what they actually believe. The conditions proposed in previous analyses then correspond to different parts of this inference.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================ right column -->
+  <div class="col">
+    <section class="block">
+      <h2>A probabilistic model of estimating common ground</h2>
+      <div class="body">
+
+        <div class="sub">Overview</div>
+        <img src="figures/fig_overview.svg" alt="Overview of the model" style="width:100%; margin-bottom:4mm">
+        <div class="sub">Key ingredients</div>
+        <div class="mgrid">
+<div class="mlab">Common ground</div><div class="mmath"><i>CG</i>(<i>p</i>) = <i>P</i>(<i>p</i> | <i>π</i>, <i>h</i>) <span class="src">π: what the community accepts (communal); h: what the two have said (personal)</span></div>
+<div class="mlab">Community</div><div class="mmath"><i>μ</i><sub>x</sub> ~ Beta(<i>π</i>, <i>κ</i><sub>G</sub>), &nbsp; <i>b</i><sub>x</sub> ~ Beta(<i>μ</i><sub>x</sub>, <i>κ</i><sub>I</sub>) <span class="src">μ<sub>x</sub>: view of x's group; b<sub>x</sub>: x's belief; κ<sub>G</sub>, κ<sub>I</sub>: how closely groups follow society and members their group</span></div>
+<div class="mlab">Own belief</div><div class="mmath"><i>P</i>(<i>μ</i><sub>S</sub> | <i>b</i><sub>S</sub>) ∝ Beta(<i>μ</i><sub>S</sub> | <i>π</i>, <i>κ</i><sub>G</sub>) · Beta(<i>b</i><sub>S</sub> | <i>μ</i><sub>S</sub>, <i>κ</i><sub>I</sub>)<span class="src">self-sampling: S treats their own belief as one sample of their group</span></div>
+<div class="mlab">Membership</div><div class="mmath"><i>P</i><sub>S</sub>(<i>b</i><sub>L</sub>) = <i>q</i> · <i>P</i>(<i>b</i><sub>L</sub> | <i>μ</i><sub>S</sub>) + (1 − <i>q</i>) · <i>P</i>(<i>b</i><sub>L</sub> | <i>π</i>)<span class="src">q: probability that L's group is S's group</span></div>
+<div class="mlab">Estimate</div><div class="mmath"><i>P</i><sub>S</sub>(<i>b</i><sub>L</sub> | <i>e</i><sub>L</sub>) ∝ <i>P</i><sub>S</sub>(<i>b</i><sub>L</sub>) · Binomial(<i>k</i> | <i>m</i>, <i>b</i><sub>L</sub>)<span class="src">evidence e<sub>L</sub>: L agreed with p in k of m observed cases; m: how well S knows L</span></div>
+<div class="mlab">Cost of <i>ja</i></div><div class="mmath">E<sub>S</sub>[ −log <i>b</i><sub>L</sub> ] = ∫ <i>P</i><sub>S</sub>(<i>b</i><sub>L</sub> | <i>e</i><sub>L</sub>) · (−log <i>b</i><sub>L</sub>) d<i>b</i><sub>L</sub><span class="src">−log b<sub>L</sub>: surprisal of p for L (KL to accepting p), averaged over the estimate</span></div>
+        </div>
+        <div class="sub">Prototype predictions</div>
+        <p>Circle size shows the predicted difference in <i>P</i>(<i>ja</i>); an empty ring means that the model without the component named above it predicts no difference.</p>
+        <img src="figures/fig_components.svg" alt="Each intuition and the model component it needs" style="width:100%;display:block;margin:0 auto">
+        
+
+        <div class="sub">Fit to Wang, Guo &amp; Franke (2026)</div>
+        <img src="figures/fig_fit.svg" alt="Model comparison by leave-one-out prediction and predicted comprehension" style="width:82%;display:block;margin:0 auto">
+        
+
+        <div class="sub">Outlook</div>
+        <ul>
+          <li><span class="hl">Experiment.</span> A production experiment can vary the speaker's certainty, familiarity, the listener's last move and the controversy of <span class="m">p</span>.</li>
+          <li><span class="hl">World knowledge.</span> Community acceptance <i>π</i> can be estimated for each proposition by a language model calibrated on human norming <span class="src">(Guo &amp; Wang 2026)</span>.</li>
+          <li><span class="hl">Beliefs or commitments?</span> Belief and commitment theories of common ground <span class="src">(Geurts 2019, 2024)</span> come apart for a listener who is publicly committed to <i>p</i> but privately doubts it.</li>
+        </ul>
+      </div>
+
+    
+        </section>
+  </div>
+</div>
+
+<footer>
+  <div class="refs">
+    <p>Anderson (2021). Tell me everything you know: A conversation update system for the RSA framework. <i>SCiL 2021</i>.</p>
+    <p>Bohn, Tessler, Merrick &amp; Frank (2021). How young children integrate information sources to infer the meaning of words. <i>Nature Human Behaviour</i>.</p>
+    <p>Dawes (1989). Statistical criteria for establishing a truly false consensus effect. <i>Journal of Experimental Social Psychology</i>.</p>
+    <p>Döring (2016). <i>Modal particles, discourse structure and common ground management</i>. PhD thesis, HU Berlin.</p>
+    <p>Geurts (2019). Communication as commitment sharing. <i>Theoretical Linguistics</i>.</p>
+    <p>Geurts (2024). Common ground in pragmatics. <i>Stanford Encyclopedia of Philosophy</i>.</p>
+    <p>Grosz (2020). Discourse particles. <i>Wiley Blackwell Companion to Semantics</i>.</p>
+    <p>Guo &amp; Wang (2026). Beyond common ground: Knowledge-type preferences of German <i>ja</i>. <i>DGfS 2026</i>.</p>
+    <p>Hawkins et al. (2023). From partners to populations: A hierarchical Bayesian account of coordination and convention. <i>Psychological Review</i>.</p>
+    <p>Heller, Parisien &amp; Stevenson (2016). Perspective-taking behavior as the probabilistic weighing of multiple domains. <i>Cognition</i>.</p>
+    <p>Kaufmann, M. &amp; Kaufmann, S. (2012). Epistemic particles and performativity. <i>SALT 22</i>, 208–225.</p>
+    <p>Krueger &amp; Zeiger (1993). Social categorization and the truly false consensus effect. <i>Journal of Personality and Social Psychology</i>.</p>
+    <p>Lindner (1991). „Wir sind ja doch alte Bekannte“: The use of German <i>ja</i> and <i>doch</i> as modal particles. In Abraham (ed.), <i>Discourse particles</i>, 163–201. Benjamins.</p>
+    <p>Mozuraitis, Stevenson &amp; Heller (2018). Modeling reference production as the probabilistic combination of multiple perspectives. <i>Cognitive Science</i>.</p>
+    <p>Qing, Goodman &amp; Lassiter (2016). A rational speech-act model of projective content. <i>CogSci 2016</i>.</p>
+    <p>Repp (2013). Common ground management: Modal particles, illocutionary negation and VERUM. In Gutzmann &amp; Gärtner (eds.), <i>Beyond expressives</i>, 231–274. Brill.</p>
+    <p>Scontras &amp; Tonhauser (2025). Projection without lexically-specified presupposition: A model for <i>know</i>. <i>Sinn und Bedeutung 29</i>.</p>
+    <p>Viesel (2015). Discourse structure and syntactic embedding: The German discourse particle <i>ja</i>. <i>Proceedings of the 20th Amsterdam Colloquium</i>, 418–427.</p>
+    <p>Wang, Guo &amp; Franke (2026). From controversy to consensus. Talk at <i>Linguistic Evidence 2026</i>.</p>
+    <p>Zimmermann (2011). Discourse particles. In <i>Semantics</i> (HSK 33.2).</p>
+  </div>
+</footer>
+
+</body>
+</html>
