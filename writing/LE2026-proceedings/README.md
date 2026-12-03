@@ -7,7 +7,7 @@ converted with pandoc.
 ## Build
 
 ```sh
-./build.sh                              # paper/main.tex, ../pre-registration/references.bib
+./build.sh                              # paper/main.tex, paper/references.bib
 ./build.sh paper/main.tex other.bib     # explicit paths
 ```
 

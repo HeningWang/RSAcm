@@ -1,0 +1,102 @@
+% overview.tex — Figure 1 of the LE2026 proceedings paper (overview of the studies).
+% Vector redraw of writing/abstract/overview.png at print size: 14.2 cm wide,
+% all text 10 pt, so it can be included at \textwidth without scaling.
+% Build: cd figures && latexmk -pdf overview.tex
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+
+\definecolor{cspblue}{HTML}{7581B3}
+\definecolor{cspteal}{HTML}{66A3A3}
+\definecolor{cspred}{HTML}{C65353}
+\definecolor{panelgrey}{HTML}{575463}
+
+\newcommand{\figtext}{\fontsize{10pt}{12pt}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\task}[1]{\textcolor{cspblue}{\textbf{#1}}}
+
+\tikzset{
+  panel/.style={draw=panelgrey, rounded corners=6pt, line width=0.6pt,
+    inner sep=6pt, align=left, anchor=north west},
+  slot/.style={draw=panelgrey, line width=0.4pt, inner sep=2pt},
+  flow/.style={-{Stealth[length=6pt]}, line width=0.9pt, draw=panelgrey},
+  flowlabel/.style={font=\figtext\itshape, text=panelgrey, align=center},
+}
+
+\begin{document}
+\figtext
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% Full width 14.2 cm; panel text width = width - 2 * inner sep - line width.
+\def\fullw{13.7cm}
+\def\colw{5.5cm}
+
+% A. Scenario ---------------------------------------------------------------
+\node[panel, text width=\fullw] (A) at (0, 0) {%
+  \textbf{A.\ Scenario}\\[3pt]
+  \task{A speaker supports a recommendation \textit{q} with a claim \textit{p}.}\\[4pt]
+  \textbf{Claim \textit{p}:} A mainly plant-based diet promotes health.\\
+  \textbf{Recommendation \textit{q}:} Therefore, you should eat more plant-based food.\\[4pt]
+  \textbf{Utterance:} \textit{p} \,[\,\textit{soviel ich weiß} \,|\, \textit{ja} \,|\, \textit{bekanntlich}\,], therefore \textit{q}.
+};
+
+% B. Norming ----------------------------------------------------------------
+\node[panel, text width=\fullw] (B) at ($(A.south west) + (0, -0.45)$) {%
+  \textbf{B.\ Norming study} \ (\textit{N} = 102)\\[3pt]
+  \task{Rate how widely each of eight propositions is publicly accepted.}\\[3pt]
+  Slider from \textit{completely contested} (0) to \textit{universally accepted} (100).
+  The topic means give the \textbf{propositional controversy} of each proposition.
+};
+
+% C. Production -------------------------------------------------------------
+\node[panel, draw=none, text width=\colw] (C) at ($(B.south west) + (0, -1.3)$) {%
+  \textbf{C.\ Production} \ (\textit{N} = 80)\\[3pt]
+  \task{Choose a marker.}\\[4pt]
+  \textbf{Community controversy}\\
+  \quad low: most of your team agrees\\
+  \quad high: opinions differ widely\\[3pt]
+  \textbf{Goal strength}\\
+  \quad low: you just want to mention \textit{p}\\
+  \quad high: you want the addressee\\
+  \quad\phantom{high: }to accept \textit{p}\\[4pt]
+  \textbf{Response:} one of three markers
+};
+
+% D. Comprehension ----------------------------------------------------------
+\node[panel, draw=none, text width=\colw, anchor=north east] (D) at ($(B.south east) + (0, -1.3)$) {%
+  \textbf{D.\ Comprehension} \ (\textit{N} = 80)\\[3pt]
+  \task{Rate an utterance.}\\[4pt]
+  \textbf{Community controversy}\\
+  \quad low / high, as in production\\[3pt]
+  \textbf{Marker}\\
+  \quad \textit{soviel ich weiß}, \textit{ja}, \textit{bekanntlich}\\[4pt]
+  \textbf{Responses} (0--100)\\
+  \quad How strongly does the speaker\\
+  \quad want you to follow \textit{q}?\\
+  \quad How likely will you follow \textit{q}?
+};
+
+% Make C and D equally tall.
+\path let \p1 = (C.south), \p2 = (D.south) in
+  coordinate (bottom) at (0, {min(\y1, \y2)});
+\draw[panelgrey, rounded corners=6pt, line width=0.6pt]
+  (C.north west) rectangle (C.east |- bottom);
+\draw[panelgrey, rounded corners=6pt, line width=0.6pt]
+  (D.west |- bottom) rectangle (D.north east);
+
+% Flow ----------------------------------------------------------------------
+\coordinate (Bc) at ($(B.south west)!0.25!(B.south east)$);
+\coordinate (Bd) at ($(B.south west)!0.75!(B.south east)$);
+\draw[flow] (Bc) -- (Bc |- C.north);
+\draw[flow] (Bd) -- (Bd |- D.north);
+\node[flowlabel, fill=white, inner sep=2pt] at ($(B.south)!0.5!(B.south |- C.north)$)
+  {propositional controversy enters both analyses as a covariate};
+
+\coordinate (mid) at ($(C.east)!0.5!(D.west)$);
+\draw[flow] (C.east |- mid) ++(0, 0.6) -- ($(D.west |- mid) + (0, 0.6)$);
+\node[flowlabel, below=2pt] at ($(mid) + (0, 0.6)$) {assigns\\markers};
+
+\end{tikzpicture}
+\end{document}

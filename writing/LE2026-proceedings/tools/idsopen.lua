@@ -35,6 +35,7 @@ local HARMLESS = {
   ["\\maketitle"] = true, ["\\label"] = true, ["\\bibliography"] = true,
   ["\\bibliographystyle"] = true, ["\\printbibliography"] = true,
   ["\\noautomath"] = true, ["\\raggedbottom"] = true,
+  ["\\small"] = true, ["\\footnotesize"] = true,
 }
 
 local function warn(msg)
@@ -110,8 +111,10 @@ local function export_image(img, name)
   end
   if not figdir then return img end
   local tif = figdir .. "/" .. name .. ".tif"
+  -- Vector sources are rasterised at 600 dpi, so that a figure at the full
+  -- 14.2 cm type area stays above the required 300 dpi.
   run(string.format(
-    "magick -density 300 %s -background white -alpha remove -compress lzw %s",
+    "magick -density 600 %s -background white -alpha remove -compress lzw %s",
     shell_quote(src .. "[0]"), shell_quote(tif)))
   if src:lower():match("%.pdf$") then
     local png = figdir .. "/preview/" .. name .. ".png"

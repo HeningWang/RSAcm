@@ -11,10 +11,10 @@
 % Libertinus Serif, 11/14 pt (section 3)
 \RequirePackage[T1]{fontenc}
 \RequirePackage{libertinus}
-\RequirePackage[libertinus]{newtxmath}
-\renewcommand{\normalsize}{\fontsize{11pt}{14pt}\selectfont}
-\renewcommand{\small}{\fontsize{10pt}{12.5pt}\selectfont}
-\renewcommand{\footnotesize}{\fontsize{9pt}{11pt}\selectfont}
+\RequirePackage{libertinust1math}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{11pt}{14pt}}
+\renewcommand{\small}{\@setfontsize\small{10pt}{12.5pt}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{9pt}{11pt}}
 \normalsize
 
 % Justified, no indents (4.2); automatic hyphenation only (4.3)
@@ -41,7 +41,10 @@
 \RequirePackage{booktabs}
 
 % Examples with Leipzig glosses: gb4e (\begin{exe} \ex \gll ... \\ ... \\ \glt ...)
+% gb4e redefines \mathrm, \mathit and \reset@font for pre-NFSS LaTeX; keep the modern ones.
+\let\ids@mathrm\mathrm \let\ids@mathit\mathit \let\ids@resetfont\reset@font
 \RequirePackage{gb4e}
+\let\mathrm\ids@mathrm \let\mathit\ids@mathit \let\reset@font\ids@resetfont
 \noautomath
 
 % Author-year citations, "(Müller 2001: 12)" (6.1). The Word file formats

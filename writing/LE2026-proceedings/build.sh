@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the IDSopen submission from a LaTeX manuscript.
 #
-#   ./build.sh [paper/main.tex] [references.bib]   (default bib: ../pre-registration/references.bib)
+#   ./build.sh [paper/main.tex] [references.bib]   (default bib: paper/references.bib)
 #
 # Produces in build/<name>/:
 #   <name>.docx            the submission file (Word, IDSopen styles)
@@ -12,7 +12,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TOOLS="$HERE/tools"
 SRC="${1:-$HERE/paper/main.tex}"
-BIB="${2:-$HERE/../pre-registration/references.bib}"
+BIB="${2:-$HERE/paper/references.bib}"
 
 for cmd in pandoc magick pdftoppm latexmk python3; do
   command -v "$cmd" >/dev/null || { echo "missing tool: $cmd" >&2; exit 1; }
