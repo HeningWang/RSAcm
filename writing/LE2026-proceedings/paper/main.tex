@@ -22,9 +22,10 @@ We ask how speakers use these markers to support a recommendation and how listen
 Two experiments crossed the speaker's goal with whether the speaker's community agrees on the proposition.
 In production, speakers claimed broader acceptance when they wanted the addressee to accept the proposition, but mainly when their community agreed.
 In comprehension, listeners inferred a stronger goal from \textit{ja} and \textit{bekanntlich} than from \textit{soviel ich weiß}.
-A utility model that places the markers at graded thresholds on one scale captures both patterns, so consensus markers appear to form a graded scale rather than a set of categorical conditions.
-The model cannot explain, however, that only \textit{ja} reliably made listeners more willing to follow the recommendation, although \textit{bekanntlich} is the highest marker on the scale.
-We suggest that an appeal to public knowledge invites pragmatic reactance: listeners recognise the attempt to persuade them and resist it.
+A utility model that places the markers at graded thresholds on one scale accounts for the production pattern and for the stronger goal that listeners inferred from \textit{ja} and \textit{bekanntlich}.
+The scale does not predict, however, that the two markers conveyed equally strong goals and that only \textit{ja} reliably made listeners more willing to follow the recommendation, although \textit{bekanntlich} is the highest marker on the scale.
+We suggest that the markers also differ in whose acceptance of the premise they invoke.
+An appeal to the addressee's own knowledge persuades, whereas an appeal to public knowledge may invite pragmatic reactance.
 \end{abstract}
 
 \begin{keywords}
@@ -67,16 +68,16 @@ Information about consensus can make people more willing to accept a claim, as s
 Listeners also monitor whether a speaker tries to influence them \citep{sperber2010epistemic}, and pressure to adopt a view can provoke resistance, which \citet{brehm1966theory} called reactance.
 A marker that claims public acceptance might therefore persuade more than a marker that appeals to the listener's own knowledge, or it might be recognised as pressure and persuade less.
 
-We address these questions in three studies.
+We address these questions in three studies, each of which was preregistered before data collection.\footnote{The preregistration is available at \href{https://doi.org/10.17605/OSF.IO/FE9QT}{https://doi.org/10.17605/OSF.IO/FE9QT}.}
 A norming study measured how controversial each proposition is in German public discourse.
 A production experiment varied whether the speaker's community agreed about $p$ and how strongly the speaker wanted the addressee to accept $p$, and asked participants which marker they would use.
 A comprehension experiment presented utterances with a marker and asked listeners how strongly the speaker wanted them to follow the recommendation and how likely they were to follow it.
 Figure~\ref{fig:overview} gives an overview of the scenario and the three studies.
 
 Section~\ref{sec:model} introduces a utility model that formalises the graded view and motivates the hypotheses.
-Sections~\ref{sec:norming} to \ref{sec:comprehension} report the three studies, Section~\ref{sec:gd} discusses the results, and Section~\ref{sec:outlook} discusses the limits of the model and a model in which markers differ in the commitments they impose on the speaker.
+Sections~\ref{sec:norming} to \ref{sec:comprehension} report the three studies, and Section~\ref{sec:gd} discusses the results and what they imply for the meaning of consensus markers.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{../figures/overview.pdf}
   \caption{Overview of the studies. (A)~In each scenario, a speaker supports a recommendation $q$ with a claim $p$ and a consensus marker. (B)~The norming study measured propositional controversy, which entered the analyses of both experiments as a covariate. (C)~The production experiment manipulated community controversy and goal strength. (D)~The comprehension experiment manipulated community controversy and the marker, which was assigned on the basis of the production data.}
@@ -87,7 +88,7 @@ Sections~\ref{sec:norming} to \ref{sec:comprehension} report the three studies, 
 
 
 Probabilistic models of pragmatics treat language use as choice under uncertainty: a speaker chooses an utterance in proportion to its expected utility in the context, and a listener infers the context by reasoning about this choice \citep{frank2012predicting,goodman2016pragmatic,franke2016probabilistic,degen2023rational}.
-We used this logic to derive hypotheses about consensus markers from three factors that the introduction motivated.
+We followed this approach to derive hypotheses about consensus markers from three factors that the introduction motivated.
 
 \emph{Propositional controversy} ($pc_{\mathrm{prop}}$) is how controversial $p$ is in public discourse, independently of the conversation.
 \emph{Community-relative controversy} ($pc_{\mathrm{prag}}$) is whether $p$ is contested in the community the speaker and the addressee belong to.
@@ -99,10 +100,11 @@ U(pc, g) = -w_{pc}\, pc + w_g\, g - w_{\mathrm{int}}\, pc \cdot g.
 Perceived controversy lowers this utility and goal strength raises it.
 The interaction weight $w_{\mathrm{int}}$ expresses that invoking consensus for a contested proposition is costly in particular when the speaker visibly pushes for $q$.
 
-Each marker occupies an interval on this utility scale, with \textit{soviel ich weiß} at the low end, \textit{ja} in the middle and \textit{bekanntlich} at the high end.
+Each marker occupies an interval on this utility scale, and the order of the intervals is estimated from the production data rather than fixed in advance.
+From how widely accepted each marker presents $p$ to be, we expected \textit{soviel ich weiß} at the low end, \textit{ja} in the middle and \textit{bekanntlich} at the high end.
 The interval boundaries are noisy, so that neighbouring markers overlap.
 A speaker chooses a marker with a probability that increases with how well $U$ falls within its interval.
-A listener who hears a marker can invert this choice rule and infer which combinations of controversy and goal strength are likely to have produced it, as in rational speech act models of interpretation \citep{goodman2016pragmatic}.
+A listener who hears a marker can invert this choice rule and jointly infer which combinations of controversy and goal strength are likely to have produced it, as in rational speech act models of interpretation \citep{goodman2016pragmatic}.
 
 For production, the model predicts that speakers with a stronger goal choose markers higher on the scale, and that speakers whose community is divided about $p$ choose markers lower on the scale.
 Because of the interaction term, it also predicts that the effect of goal strength is smaller in a divided community than in an agreeing one.
@@ -115,16 +117,30 @@ These hypotheses were preregistered before data collection for each experiment.
 
 The norming study estimated propositional controversy for each of the eight propositions used in the experiments, so that it could enter the analyses as a measured covariate rather than a manipulated factor.
 
+How controversial a proposition is has long been difficult to measure, because people's estimates of how widely a view is shared depend on their own view.
+People who hold a view tend to overestimate how many others share it, which \citet{ross1977false} called the false consensus effect \citep[see also][]{marks1987ten}, and they can misjudge a norm that most others privately reject \citep{prentice1993pluralistic}.
+Studies of scientific consensus therefore often measure perceived consensus, that is, how widely people believe a claim to be accepted \citep{lewandowsky2013pivotal,vanderlinden2015scientific}.
+Perceived acceptance is also the relevant quantity for the present experiments, because speakers and listeners can judge how far $p$ may be presented as settled only from their own perception of public opinion.
+We therefore asked participants how widely each proposition is accepted, and the topic means serve as a baseline of how settled each proposition appears to German speakers, against which the experiments manipulate the agreement in the speaker's community.
+
 \subsection{Method}
 
 \subsubsection*{Participants}
 We recruited 102 native speakers of German via Prolific ($M_{\text{age}} = 33.6$ years, $SD = 9.5$, range 18--61).
-The study took a median of 1.4 minutes.
+The study took a median of 1.4 minutes, and participants were paid above the hourly rate recommended by Prolific.
 
 \subsubsection*{Materials and procedure}
 The eight propositions concerned everyday topics on which a recommendation can be based, for example \textit{Digitale Kompetenzen sind in der heutigen Arbeitswelt unverzichtbar} (`Digital skills are indispensable in today's working world').
 Appendix Table~\ref{tab:items} lists all propositions with their recommendations.
-Participants rated each proposition in random order on a slider from 0 (`completely contested') to 100 (`universally accepted') for how far it is accepted in German public discourse.
+Participants saw the propositions one at a time in random order and answered the question in (\ref{ex:norming}) on a slider from 0 to 100, which started at the midpoint.
+
+\begin{exe}
+\ex\label{ex:norming}
+\textit{Wie sehr gilt diese Aussage Ihrer Meinung nach als allgemein anerkannt?}
+\trans `In your opinion, how far is this statement generally accepted?'
+\end{exe}
+
+The endpoints of the slider were labelled \textit{überhaupt nicht anerkannt} (`not accepted at all') and \textit{vollständig anerkannt} (`fully accepted'), and the instructions asked participants to judge how far each statement is generally accepted in society.
 The study was run online with the magpie framework for browser-based experiments.
 
 \subsection{Results}
@@ -143,13 +159,13 @@ In both experiments, the topic means entered the analyses as a standardised cova
 
 \section{Production experiment}\label{sec:production}
 
-The production experiment placed participants in the speaker role and tested whether community-relative controversy and goal strength affect which consensus marker speakers choose (H1--H3).
+The production experiment placed participants in the speaker role and tested whether community-relative controversy and goal strength affect which consensus marker speakers choose.
 
 \subsection{Method}
 
 \subsubsection*{Participants}
 We recruited 80 native speakers of German via Prolific ($M_{\text{age}} = 39.3$ years, $SD = 13.7$, range 20--75), 20 per counterbalancing list.
-The experiment took a median of 5.0 minutes.
+The experiment took a median of 5.0 minutes, and participants were paid above the hourly rate recommended by Prolific.
 No participant was excluded.
 
 \subsubsection*{Design and materials}
@@ -189,6 +205,9 @@ We evaluated the hypotheses with posterior expected marker strength on a scale f
 
 Across conditions (Figure~\ref{fig:production}), participants chose \textit{bekanntlich} on 44\% of the critical trials, \textit{ja} on 33\% and \textit{soviel ich weiß} on 23\%.
 \textit{Bekanntlich} was chosen most often when the community agreed and the speaker's goal was strong (53\%), and \textit{soviel ich weiß} least often in this condition (14\%).
+The share of \textit{ja}, in contrast, stayed between 31\% and 37\% in all four conditions, so the manipulations shifted choices mainly between \textit{soviel ich weiß} and \textit{bekanntlich}.
+This stability is expected for the middle marker of a scale, because a higher expected position on the scale moves choices from \textit{soviel ich weiß} to \textit{ja} and from \textit{ja} to \textit{bekanntlich} at the same time.
+The cumulative model reported below accordingly predicted shares of \textit{ja} between 31\% and 36\%.
 
 \begin{figure}[htbp]
   \centering
@@ -197,41 +216,58 @@ Across conditions (Figure~\ref{fig:production}), participants chose \textit{beka
   \label{fig:production}
 \end{figure}
 
-Participants chose markers higher on the scale when their goal was strong, in line with H1.
+Participants chose markers higher on the scale when their goal was strong, as the model predicts.
 When the community agreed, \fac{high} \fac{goal strength} raised the expected marker strength from 2.11 to 2.38 (difference $0.28$, 95\% CrI $[0.11, 0.44]$, $P(> 0) > .99$).
 When the community was divided, the same manipulation raised it from 2.16 to 2.22 ($0.06$, $[-0.11, 0.23]$, $P(> 0) = .74$).
 
-Community-relative controversy lowered marker strength when the speaker's goal was strong, in line with H2.
+Community-relative controversy lowered marker strength when the speaker's goal was strong, in line with the predicted effect of a divided community.
 Under \fac{high} \fac{goal strength}, a divided community lowered the expected marker strength compared with an agreeing community ($-0.17$, $[-0.33, -0.01]$, $P(< 0) = .98$).
 Under \fac{low} \fac{goal strength}, the two levels of \fac{community controversy} did not differ ($0.05$, $[-0.12, 0.23]$).
 
-The goal effect was thus smaller in a divided than in an agreeing community (difference $-0.22$, $[-0.46, 0.02]$, $P(< 0) = .97$), the attenuation predicted by H3.
+The goal effect was thus smaller in a divided than in an agreeing community (difference $-0.22$, $[-0.46, 0.02]$, $P(< 0) = .97$), the attenuation that the interaction term predicts.
 A model with by-participant slopes for both manipulated factors and by-topic intercepts gave the same direction for this interaction on the latent scale ($\beta = -0.36$, $[-0.72, 0.00]$, $P(< 0) = .98$).
 
 Propositional controversy also affected the choice.
 More controversial propositions received markers lower on the scale ($\beta = -0.11$ per standard deviation, $[-0.21, -0.02]$).
 
 A direct fit of the utility model of Section~\ref{sec:model} to the production choices estimated a positive interaction weight ($w_{\mathrm{int}} = 0.62$).
+When the order of the marker intervals was left free, the best fit placed \textit{soviel ich weiß} lowest, \textit{ja} in the middle and \textit{bekanntlich} highest, as expected.
+Every other order fitted the choices worse, and the boundary of \textit{bekanntlich} lay credibly above that of \textit{ja} (difference $0.34$, $[0.04, 0.64]$), whereas the boundary between \textit{soviel ich weiß} and \textit{ja} was less precisely determined.
+Figure~\ref{fig:thresholds} shows the marker probabilities that this fit predicts along the utility scale.
+The conditions of the experiment fall into a narrow range of the scale, in which \textit{soviel ich weiß} gives way to \textit{bekanntlich} as the utility rises while the probability of \textit{ja} changes little.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_thresholds.pdf}
+  \caption{Marker probabilities along the utility scale, predicted by the utility model fitted with the order of the markers left free. Dashed lines mark the estimated lower boundary of each marker's interval. Points show the observed proportions in the four conditions at the mean utility of their topics, and ticks on the horizontal axis mark the utility of each topic in each condition.}
+  \label{fig:thresholds}
+\end{figure}
 In leave-one-topic-out prediction, the model predicted the choices for unseen topics as well as descriptive ordinal regression models with the same predictors, which served as a statistical benchmark.
 
 \subsection{Discussion}
 
 Speakers chose consensus markers according to their goal, the agreement in their community and the controversy of the proposition.
 A strong goal led to markers that present $p$ as more widely accepted, as long as the speaker's community agreed about $p$.
+This shift took place between \textit{soviel ich weiß} and \textit{bekanntlich}, while the share of \textit{ja} stayed stable.
 When the community was divided, the goal had little effect, and under a strong goal speakers avoided presenting $p$ as public knowledge.
 This pattern supports the three production hypotheses and the interaction term of the utility model.
 Because a model with a few interpretable parameters matched the descriptive benchmark, the choices are compatible with speakers treating the markers as graded options on one scale.
 
+The drop-down menu offered only the three markers, so participants could not assert $p$ without a marker.
+Because no option lies below \textit{soviel ich weiß} on the scale, the fitted model keeps it the most probable choice at low utilities (Figure~\ref{fig:thresholds}), where a bare assertion may be the more natural option.
+Future work can add a bare assertion as a further option, which would show how often speakers leave $p$ unmarked and where a bare assertion lies on the scale relative to the three markers.
+
 \section{Comprehension experiment}\label{sec:comprehension}
 
 The comprehension experiment placed participants in the listener role.
-It tested whether listeners infer the speaker's goal from the marker (H4), whether markers higher on the scale make listeners more willing to follow the recommendation (H5), and whether this effect is smaller in a divided community (H6).
+It tested whether listeners infer the speaker's goal from the marker, whether markers higher on the scale make listeners more willing to follow the recommendation, and whether this effect is smaller in a divided community.
 
 \subsection{Method}
 
 \subsubsection*{Participants}
 A new sample of 80 native speakers of German was recruited via Prolific ($M_{\text{age}} = 33.9$ years, $SD = 10.7$, range 18--69; one participant entered an implausible age), 20 per list.
-The experiment took a median of 4.8 minutes, and no participant was excluded.
+The experiment took a median of 4.8 minutes, and participants were paid above the hourly rate recommended by Prolific.
+No participant was excluded.
 
 \subsubsection*{Design and materials}
 Each trial described a conversation in which a colleague or friend addressed the participant, with the same topics and the same two levels of \fac{community controversy} as in the production experiment.
@@ -274,95 +310,73 @@ The posterior expected ratings for each marker and level of \fac{community contr
   \label{fig:comprehension}
 \end{figure}
 
-Listeners inferred a stronger speaker goal from \textit{ja} and \textit{bekanntlich} than from \textit{soviel ich weiß}, as predicted by H4 ($\textit{ja}$: $\beta = 0.49$, $[0.26, 0.71]$; \textit{bekanntlich}: $\beta = 0.46$, $[0.25, 0.66]$).
+Listeners inferred a stronger speaker goal from \textit{ja} and \textit{bekanntlich} than from \textit{soviel ich weiß}, as predicted ($\textit{ja}$: $\beta = 0.49$, $[0.26, 0.71]$; \textit{bekanntlich}: $\beta = 0.46$, $[0.25, 0.66]$).
 In agreeing communities, the expected rating was 65.6 after \textit{soviel ich weiß}, 72.8 after \textit{ja} and 74.3 after \textit{bekanntlich}.
 In divided communities, \textit{ja} raised the rating by 13.3 points over \textit{soviel ich weiß} ($[7.8, 18.9]$) and \textit{bekanntlich} by 10.7 points ($[3.8, 17.3]$).
 \textit{Ja} and \textit{bekanntlich} did not differ in either community (agreeing: $1.4$, $[-3.5, 6.5]$; divided: $-2.6$, $[-7.6, 2.2]$), and \fac{community controversy} did not affect the inferred goal by itself ($-0.8$, $[-3.5, 1.9]$).
 
 For adoption, the two stronger markers diverged.
 \textit{Ja} increased adoption relative to \textit{soviel ich weiß} ($\beta = 0.42$, $[0.13, 0.70]$, $P(> 0) > .99$), whereas the effect of \textit{bekanntlich} was smaller and less certain ($\beta = 0.17$, $[-0.09, 0.43]$, $P(> 0) = .90$).
-In agreeing communities, the expected adoption rating was 52.1 after \textit{soviel ich weiß}, 65.7 after \textit{ja} and 56.9 after \textit{bekanntlich}, so that \textit{ja} exceeded \textit{bekanntlich} by 8.8 points ($[1.2, 16.1]$, $P(> 0) = .99$).
-H5 is therefore supported for \textit{ja} and receives weak support for \textit{bekanntlich}.
+Averaged over the two communities, \textit{ja} exceeded \textit{bekanntlich} by 5.8 points ($[0.9, 10.9]$), and this difference kept its direction when any single topic was left out of the analysis.
+The predicted adoption advantage of markers higher on the scale thus holds for \textit{ja} and receives only weak support for \textit{bekanntlich}.
 
 A divided community lowered adoption overall ($-7.5$ points, $[-11.5, -3.7]$).
-The advantage of \textit{ja} over \textit{soviel ich weiß} was 13.6 points in agreeing communities ($[4.6, 22.5]$) and 6.4 points in divided communities ($[-1.5, 14.2]$, $P(> 0) = .94$), in the direction of H6.
-For \textit{bekanntlich}, the advantage over \textit{soviel ich weiß} did not differ between the two communities ($-1.3$, $[-11.7, 9.3]$), so that H6 is not supported for the marker highest on the scale.
+The advantage of \textit{ja} over \textit{soviel ich weiß} was 13.6 points in agreeing communities ($[4.6, 22.5]$) and 6.4 points in divided communities ($[-1.5, 14.2]$), in the predicted direction, but this difference between the communities depended on a single topic, the claim about climate change.
+For \textit{bekanntlich}, the advantage over \textit{soviel ich weiß} did not differ between the two communities ($-1.3$, $[-11.7, 9.3]$), so that the predicted loss of credibility in divided communities does not hold for the marker highest on the scale.
+
+We also asked whether the utility model fitted to the production data predicts the goal that listeners inferred, by inverting the speaker model as a listener.
+On topics left out of the fit, the inverted model, rescaled to the rating scale, predicted the mean goal ratings barely better than their overall mean (root-mean-square error 7.3 against 7.6 points).
+A statistical baseline that distinguishes only the three markers predicted them with an error of 4.5 points, and adding the inverted model to this baseline did not improve the prediction.
+For adoption, no model predicted the ratings of a left-out topic better than their overall mean.
 
 \subsection{Discussion}
 
 Listeners treated both \textit{ja} and \textit{bekanntlich} as signals of a speaker who wants them to follow the recommendation.
 The two markers differed, however, in their effect on adoption: \textit{ja} made listeners more willing to act on the recommendation than \textit{bekanntlich}, although both conveyed a strong goal to the same degree.
-A divided community made listeners less willing to follow the recommendation regardless of the marker, and reduced the adoption advantage of \textit{ja}.
-Because \textit{ja} occurred mostly in divided and \textit{bekanntlich} mostly in agreeing communities, the comparison between them in agreeing communities rests on fewer \textit{ja} trials, and a balanced design is needed to confirm it.
+A divided community made listeners less willing to follow the recommendation regardless of the marker.
+Because \textit{ja} occurred mostly in divided and \textit{bekanntlich} mostly in agreeing communities, the two markers met in the same topic and community for only three topics, and a fully crossed design is needed to estimate their difference within each community.
+Unlike in production, the utility model did not predict new topics better than a statistical baseline that distinguishes only the three markers, so the goal that listeners inferred is captured by the identity of the marker rather than by its position on the scale.
 
 \section{General discussion}\label{sec:gd}
 
-Speakers used consensus markers according to their goal and to the agreement about $p$ in their community, and listeners recognised the goal behind the marker.
-The production data supported the hypotheses derived from the utility model.
-A strong goal favoured \textit{bekanntlich} and disfavoured \textit{soviel ich weiß} when the community agreed, and this effect weakened when the community was divided.
-More controversial propositions received weaker markers across conditions.
+The present findings link the use of consensus markers to the speaker's goal and to the agreement in the speaker's community.
+We asked how speakers use these markers to support a recommendation and how listeners respond to them, and the results point to a graded scale in production and to a difference between \textit{ja} and \textit{bekanntlich} in comprehension that this scale does not capture.
+
+Speakers chose markers higher on the scale when they wanted the addressee to accept $p$, but mainly when their community agreed about $p$, and more controversial propositions received markers lower on the scale.
+This shift took place between \textit{soviel ich weiß} and \textit{bekanntlich}, whereas the share of \textit{ja} stayed stable, as expected for the middle marker of a scale.
 Marker choice thus reflects a trade-off between how much speakers want to persuade and how far the context licenses presenting $p$ as settled.
-The utility model captured this trade-off with graded thresholds on one scale and predicted unseen topics as well as a descriptive benchmark, so on the production side the markers behave as graded options.
+The utility model captured this trade-off with graded thresholds on one scale and predicted unseen topics as well as a descriptive benchmark.
+It also recovered the order of the markers from the choices, with \textit{soviel ich weiß} at the low end and \textit{bekanntlich} at the high end (Figure~\ref{fig:thresholds}), so that in production the three markers behave as graded options for the same communicative purpose.
+Listeners also recognised the goal behind the markers and inferred a stronger goal from \textit{ja} and \textit{bekanntlich} than from \textit{soviel ich weiß}.
 
-Listeners in the comprehension experiment inverted this trade-off for the speaker's goal, but the goal they inferred did not determine whether they adopted the recommendation.
-\textit{Ja} and \textit{bekanntlich} conveyed equally strong goals, whereas \textit{ja} led to more adoption.
-On the utility scale, \textit{bekanntlich} lies above \textit{ja}, so a listener who reasons only about the position of a marker on this scale should be at least as willing to adopt the recommendation after \textit{bekanntlich} as after \textit{ja}.
+How listeners responded to \textit{ja} and \textit{bekanntlich}, however, does not follow from their positions on the scale.
+Although \textit{bekanntlich} lies above \textit{ja}, the two markers conveyed equally strong goals, and only \textit{ja} reliably made listeners more willing to follow the recommendation.
+Inverted as a listener, the utility model fitted to production accordingly predicted the goal ratings for new topics no better than a baseline that distinguishes only the three markers.
+If listeners had discounted \textit{bekanntlich} because the community was divided, the marker should have persuaded at least in agreeing communities, but its adoption advantage was small in both.
 
-The pattern of \textit{bekanntlich} also speaks against a simple loss of credibility.
-If listeners discounted \textit{bekanntlich} because the community was divided, as H6 assumed, the marker should have persuaded in agreeing communities and failed only in divided ones.
-Instead, its adoption advantage was small in both communities.
-We suggest that \textit{bekanntlich} invites pragmatic reactance \citep{brehm1966theory}: a listener who recognises that the speaker wants to persuade them and hears an appeal to what everybody knows may experience the appeal as pressure and resist the recommendation.
-\textit{Ja}, in contrast, appeals to what the listener already accepts, so following the recommendation is consistent with the listener's own view rather than a concession to outside pressure.
+These differences suggest that the markers vary in whose acceptance of $p$ they invoke, as well as in how strongly they present $p$ as settled.
+\textit{Ja} appeals to what the listener already accepts, so following the recommendation is consistent with the listener's own view.
+\textit{Bekanntlich} appeals to what everybody knows, and a listener who recognises that the speaker wants to persuade them may experience this appeal as pressure and resist the recommendation, a response that \citet{brehm1966theory} called reactance.
 The advantage of \textit{ja} may also reflect its lexical status.
 As a modal particle, \textit{ja} contributes use-conditional rather than truth-conditional meaning \citep{gutzmann2015use}, so its claim about the common ground is not at issue and is harder for the listener to challenge than the adverb \textit{bekanntlich} or the parenthetical \textit{soviel ich weiß}.
-Our design cannot separate this lexical explanation from the appeal to the listener, because each marker combined one category with one source of acceptance.
-On this account, the markers differ not only in how strongly they present $p$ as settled but in whose acceptance of $p$ they invoke, which the utility model represents only as a position on one scale.
-The present experiments did not measure reactance directly, so this account remains a hypothesis for the experiments outlined below.
+Because each marker in our design combined one syntactic category with one source of acceptance, the two explanations remain to be separated.
 
-\section{Outlook: from utility thresholds to commitments}\label{sec:outlook}
-
-The utility model served its purpose of deriving testable hypotheses, and the production data showed the interaction it predicted.
-As a theory of consensus markers, however, it has limits that the present data make visible.
-
-The first concerns the scale itself.
-The model combines the three factors through a utility function whose form and weights are stipulated, and it represents each marker as an interval on this function.
-The order of the intervals and the noise around their boundaries are built into the parameterisation rather than derived from the meaning of the markers.
-Diagnostics of the fitted model showed that the threshold noise is confounded with the scale of the utility and that the production data barely constrain the lower boundary of \textit{soviel ich weiß}.
-The fitted thresholds are therefore a description of the choices rather than evidence for a particular decision process.
-
-The second concerns the listener.
-When the speaker model fitted to the production data was inverted to predict comprehension, the listener parameters remained weakly constrained, and the predicted goal ratings were too low and too compressed relative to the observed ratings.
-Because the markers differ in the model only by their position, the model cannot represent that \textit{ja} and \textit{bekanntlich} signal the same goal but differ in persuasiveness.
-
-The third concerns the design.
-Neither experiment included a bare assertion without a marker, so the meaning of each marker could be estimated only relative to the other two.
-In the comprehension experiment, the model-based assignment confounded the markers partly with community-relative controversy.
-
-A model that addresses these limits should derive the differences between markers from what each marker says rather than from its position on a scale.
-Recent work on the common ground distinguishes a mentalist view, on which the common ground consists of mutual beliefs, from a normative view, on which it consists of public commitments \citep{stalnaker2002common,geurts2019communication,krifka2015bias}, and calls for their synthesis \citep{geurts2024common}.
-We are developing a rational speech act model that combines both views.
-On this model, every marker commits the speaker to $p$, and the markers differ in whose acceptance of $p$ they claim as its standing: the speaker's own evidence for \textit{soviel ich weiß}, the addressee's acceptance for \textit{ja}, and public acceptance for \textit{bekanntlich}.
-A speaker is liable for this claim to the extent that the named party rejects $p$.
-The speaker trades persuasion against this liability, and the listener infers the speaker's beliefs and goal from the commitments the speaker took on.
-Following \citet{anderson2021tell}, the model represents the speaker's and the listener's views of the common ground separately and includes a bare assertion as an alternative.
-
-The model accounts for the difference between \textit{ja} and \textit{bekanntlich} in a principled way.
-A speaker who uses \textit{ja} claims that the addressee accepts $p$, and this claim conveys what the speaker believes about the addressee as well as what the speaker wants.
-A speaker who uses \textit{bekanntlich} claims public acceptance, which the addressee can doubt without contradicting their own beliefs.
-In simulations over a broad range of parameter settings, the variant of the model with both beliefs about the addressee and commitments derived the persuasive advantage of \textit{ja}.
-The same variant derived the patterns that the literature reports for challenges to \textit{ja}, such as an addressee who answers with \textit{Woher soll ich das wissen?} (`How should I know?') rather than rejecting $p$ \citep{doring2016modal}.
-
-The model also identifies the experiments that can distinguish the views of common ground.
-A production experiment can vary whether the addressee believes or doubts $p$ and whether the addressee has asserted $\neg p$ or asked about $p$.
-A comprehension experiment can compare \textit{ja}, \textit{bekanntlich} and bare assertions in a fully crossed design and ask listeners how they would respond, by accepting $p$, rejecting it or questioning the speaker's grounds, which also measures the resistance that pragmatic reactance predicts.
-Together with the present results, these experiments can show whether consensus markers depend on what speakers believe about their addressees, on what they commit to, or on both.
+The utility model represents each marker as an interval on one scale, whose order and boundaries are estimated from speakers' choices rather than derived from the meaning of the markers.
+A model that derives the differences between markers from what they say can build on the distinction between the common ground as mutual beliefs and as public commitments \citep{stalnaker2002common,geurts2019communication,geurts2024common}.
+On such a model, every marker commits the speaker to $p$, and the markers differ in whose acceptance of $p$ they claim: the speaker's own evidence for \textit{soviel ich weiß}, the addressee's acceptance for \textit{ja}, and public acceptance for \textit{bekanntlich}.
+We are developing a Rational Speech Act model of this kind, which in simulations derives the persuasive advantage of \textit{ja}.
+Experiments could test this model by adding bare assertions as an option in production and by comparing \textit{ja}, \textit{bekanntlich} and bare assertions in a fully crossed comprehension design.
+Asking listeners whether they would accept $p$, reject it or question the speaker's grounds would also measure the resistance that reactance predicts.
 
 \section*{Acknowledgements}
-TODO: funding and acknowledgements.
+The work of Hening Wang and Michael Franke on this project was supported by the project LMBayes (grant: Leibniz Collaborative Excellence 22-20, PI Anton Benz).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
 
 \section*{Appendix: Items}
 
-\begin{table}[htbp]
+\begin{table}[!h]
   \caption{Propositions $p$ and recommendations $q$ of the eight topics, with mean acceptance in the norming study (0--100).}
   \label{tab:items}
   \centering
@@ -385,10 +399,7 @@ TODO: funding and acknowledgements.
 
 \section*{Contact information}
 Hening Wang (corresponding author), Yuhan Guo, Michael Franke\\
-University of Tübingen\\
+University of Tübingen, Keplerstraße 2, Room 167, 72074 Tübingen, Germany\\
 \href{mailto:hening.wang@uni-tuebingen.de}{hening.wang@uni-tuebingen.de}
-
-\bibliographystyle{plainnat}
-\bibliography{references}
 
 \end{document}

@@ -1,7 +1,7 @@
 # make_figures.R — figures of the LE2026 proceedings paper at print size.
 #
 # Runs the existing analysis plotting scripts, captures their ggplot objects
-# instead of letting them write files, and re-exports the three paper figures
+# instead of letting them write files, and re-exports the paper figures
 # at the IDSopen type-area width (14.2 cm) with one text size, so that every
 # label prints at TEXT_PT (above the 9 pt footnote size) when the figure is
 # included at \textwidth without scaling.
@@ -112,6 +112,14 @@ fig_production <- fig_production +
   row_strips_horizontal +
   theme(axis.text.x = element_text(size = TEXT_PT, angle = 18, hjust = 1, vjust = 1))
 save_figure(fig_production, "fig_production", height_in = 4.2)
+
+# Utility scale with marker thresholds (fit with the marker order left free) ---
+run_capturing("analysis/production_exp", "09_rsa_threshold_order_check.R")
+fig_thresholds <- get_plot("fig20_threshold_scale") +
+  uniform_text +
+  guides(colour = guide_legend(order = 1, ncol = 1), shape = guide_legend(order = 2, ncol = 2)) +
+  theme(legend.position = "bottom", legend.box = "horizontal", legend.title.position = "top")
+save_figure(fig_thresholds, "fig_thresholds", height_in = 3.8)
 
 # Comprehension ----------------------------------------------------------
 run_capturing("analysis/comprehension_exp", "09_categorical_beta_contrasts.R")

@@ -433,6 +433,16 @@ local function pass_refs(doc)
     end,
     RawBlock = function(rb)
       if rb.format == "latex" then
+        -- The LaTeX reader keeps \bibliographystyle (it consumes \bibliography), so it
+        -- marks where citeproc places the references; material after it (appendix,
+        -- contact information) then stays after the references
+        if rb.text:match("\\bibliographystyle{") or rb.text:match("\\bibliography{") then
+          -- an explicit refs div suppresses reference-section-title, so add the heading
+          return {
+            pandoc.Header(1, "References", pandoc.Attr("references", { "unnumbered" })),
+            pandoc.Div({}, pandoc.Attr("refs")),
+          }
+        end
         note_dropped(rb.text)
         return {}
       end
