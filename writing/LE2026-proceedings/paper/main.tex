@@ -280,7 +280,7 @@ The speaker then uttered the target sentence with a marker and the recommendatio
 \end{exe}
 
 The marker on each trial was not chosen at random but derived from the production data, so that listeners heard markers that speakers would plausibly use in the context.
-For each topic and condition, the utility model fitted to the production data gave a probability for each marker, and we selected the assignment with the highest total probability under the constraint that the three markers occur about equally often.\footnote{The preregistered plan assigned the most probable marker to every cell. Because \textit{bekanntlich} was the most probable marker in most cells, often by small margins, this plan would have left too little variation between markers.}
+For each topic and condition, the utility model fitted to the production data gave a probability for each marker, and we selected the assignment with the highest total probability under the constraint that the three markers occur about equally often.\footnote{The preregistration planned to present, in each cell, the marker that the production model predicted as most likely. Because this was \textit{bekanntlich} in almost every cell, listeners would have heard \textit{bekanntlich} on most trials, so we balanced the three markers instead.}
 As a consequence, the markers were not balanced across the levels of \fac{community controversy}.
 \textit{Bekanntlich} occurred mainly in agreeing communities (160 of 221 trials), \textit{ja} mainly in divided communities (154 of 216 trials), and \textit{soviel ich weiß} about equally often in both (98 and 105 trials).
 The Latin square, fillers and counterbalancing followed the production experiment.
@@ -296,7 +296,7 @@ Practice trial, trial order and questionnaire followed the production experiment
 \subsubsection*{Analysis}
 We analysed each rating with a Bayesian beta regression with a logit link, with ratings rescaled to the open unit interval.
 The predictors were \fac{marker} (treatment-coded with \textit{soviel ich weiß} as reference), \fac{community controversy} (coded $-0.5$, $+0.5$), their interaction, and the standardised propositional controversy, with by-participant and by-topic random intercepts.
-This specification treats the markers as unordered categories, which the preregistration listed as the secondary specification.\footnote{The preregistered primary model coded marker strength as a linear predictor in a zero--one-inflated beta regression. It gave the same effect of the marker on inferred goal strength ($\beta = 0.24$, $[0.16, 0.33]$), whereas its linear coding averaged over the difference between \textit{ja} and \textit{bekanntlich} in adoption reported below.}
+This specification treats the markers as unordered categories, which the preregistration listed as the secondary specification.\footnote{The preregistration named a different main analysis, in which the markers were coded as the numbers 1, 2 and 3. This coding assumes that each step from one marker to the next has the same effect, so it cannot show that \textit{ja} led to more adoption than \textit{bekanntlich}. For inferred goal strength, it gave the same result as the analysis reported here.}
 Hypotheses were evaluated with posterior expected ratings on the 0--100 scale.
 
 \subsection{Results}
